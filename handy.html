@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>NameYourFrame: Handy-Ansicht</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noai,noimageai">
+<meta name="theme-color" content="#ffcf1a">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=24">
+<style>
+body{background:var(--gelb);min-height:100dvh;margin:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:40px;padding:20px clamp(16px,4vw,48px);box-sizing:border-box}
+.links{justify-self:end;text-align:right}.links h1{font-size:clamp(1.6rem,2.6vw,2.6rem);margin:0 0 20px}.links .marke{display:inline-flex;margin-bottom:26px}
+.telefon{--k:1;width:calc(422px*var(--k));height:calc(876px*var(--k))}.telefon div{box-sizing:content-box;width:390px;height:844px;padding:16px;background:var(--tinte);border-radius:52px;transform:scale(var(--k));transform-origin:0 0;position:relative}
+.telefon div::before{content:"";position:absolute;left:50%;top:6px;width:64px;height:4px;margin-left:-32px;background:var(--gelb);border-radius:2px}iframe{display:block;width:390px;height:844px;border:0;border-radius:38px;background:var(--gelb)}
+@media (max-width:760px){body{grid-template-columns:1fr;justify-items:center;gap:16px}.links{justify-self:center;text-align:center}.links .marke{display:none}.links h1{display:none}}
+</style>
+</head>
+<body>
+<main class="links"><a class="marke" href="./?direkt#start" aria-label="NameYourFrame"><img src="img/biene.svg" alt="" width="60" height="44"><span class="schnitt" style="--c:61.1%" data-t="NameYourFrame" aria-hidden="true"></span></a><h1>Handy-Ansicht</h1><a class="knopf" id="zurueck" href="./?direkt#start">Zur Desktop-Ansicht</a></main>
+<div class="telefon"><div><iframe title="NameYourFrame auf dem Smartphone"></iframe></div></div>
+<script>
+(function () {
+  var d = document, EN = /[?&]en/.test(location.search), f = d.querySelector('iframe'), z = d.getElementById('zurueck'), t = d.querySelector('.telefon');
+  if (EN) { d.documentElement.lang = 'en'; d.title = 'NameYourFrame: phone view'; d.querySelector('h1').textContent = 'Phone view'; z.textContent = 'Back to desktop view'; f.title = 'NameYourFrame on a smartphone'; }
+  f.src = (EN ? 'en.html' : 'index.html') + '?handy' + (location.hash || '#start');
+  function mass() { t.style.setProperty('--k', Math.min(1, (window.innerHeight - 40) / 876, (window.innerWidth - 32) / 422).toFixed(3)); } mass(); window.addEventListener('resize', mass);
+  z.onclick = function (e) { var l = null; try { l = f.contentWindow.location; } catch (x) {} if (!l) return; e.preventDefault(); location.href = (/en\.html$/.test(l.pathname) ? 'en.html' : './') + '?direkt' + (l.hash || '#start'); };
+})();
+</script>
+</body>
+</html>
