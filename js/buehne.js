@@ -55,15 +55,15 @@
     box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up); box.addEventListener('pointerleave', function (e) { if (!ptr[e.pointerId] && (hover || zeig)) { hover = false; zeig = null; quick(); } });
     box.addEventListener('keydown', function (e) { var k = e.key; if (k === '+' || k === '=') zoomAt(1.3, W / 2, H / 2); else if (k === '-') zoomAt(1 / 1.3, W / 2, H / 2); else if (k === '0') reset(true); else if (sc && sc.move && /^Arrow/.test(k)) { var s = e.shiftKey ? 2 : 0.5; o.onStart && o.onStart(); o.onMove(k === 'ArrowLeft' ? -s : k === 'ArrowRight' ? s : 0, k === 'ArrowUp' ? -s : k === 'ArrowDown' ? s : 0, false); o.onMove(0, 0, true); render(); } else return; e.preventDefault(); });
 
-    /* ---- Farbklecks über dem Entwurf: fällt als Tropfen, platzt auf und bleibt in Bewegung ---- */
-    var fl = o.klecks || null, fT = 0, fR = 0, fZ = 0;
-    function klecksNeu() { fT = performance.now(); klecksAn(); }
-    function klecksAn() { if (fl && !fR && !fZ) fR = requestAnimationFrame(klecksBild); }
-    function klecksBild(now) {
-      fR = 0; if (!fT) fT = now; var x = fl.getContext('2d'), q = sc && sc.klecks ? sc.klecks() : null; if (fl.width !== W || fl.height !== H) { fl.width = Math.max(1, W); fl.height = Math.max(1, H); } x.clearRect(0, 0, W, H); if (!q) return;
-      if (document.hidden || !box.offsetParent || playing || !last) { fZ = setTimeout(function () { fZ = 0; klecksAn(); }, playing ? 60 : 350); return; }
-      var v = view(), X = (q.x - v.x) * v.k, Y = (q.y - v.y) * v.k, R = q.r * v.k, t = (now - fT) / 1000 - .36; if (ruhig()) Klecks.male(x, X, Y, R, {}); else if (t < 0) Klecks.fall(x, X, Y, R, 1 + t / .36); else Klecks.male(x, X, Y, R, { t: t });
-      if (t < 1.4 && !ruhig()) fR = requestAnimationFrame(klecksBild); else fZ = setTimeout(function () { fZ = 0; klecksAn(); }, ruhig() ? 160 : 34);
+    /* ---- Dartpfeil über dem Entwurf: fliegt an, schlägt ein, schwingt aus und wippt leicht ---- */
+    var fl = o.pfeil || null, fT = 0, fR = 0, fZ = 0;
+    function pfeilNeu() { fT = performance.now(); pfeilAn(); }
+    function pfeilAn() { if (fl && !fR && !fZ) fR = requestAnimationFrame(pfeilBild); }
+    function pfeilBild(now) {
+      fR = 0; if (!fT) fT = now; var x = fl.getContext('2d'), q = sc && sc.pfeil ? sc.pfeil() : null; if (fl.width !== W || fl.height !== H) { fl.width = Math.max(1, W); fl.height = Math.max(1, H); } x.clearRect(0, 0, W, H); if (!q) return;
+      if (document.hidden || !box.offsetParent || playing || !last) { fZ = setTimeout(function () { fZ = 0; pfeilAn(); }, playing ? 60 : 350); return; }
+      var v = view(), X = (q.x - v.x) * v.k, Y = (q.y - v.y) * v.k, R = q.r * v.k, t = (now - fT) / 1000 - .5; if (ruhig()) Pfeil.male(x, X, Y, R, {}); else if (t < 0) Pfeil.flug(x, X, Y, R, 1 + t / .5); else Pfeil.male(x, X, Y, R, { t: t });
+      if (t < 1.9 && !ruhig()) fR = requestAnimationFrame(pfeilBild); else fZ = setTimeout(function () { fZ = 0; pfeilAn(); }, ruhig() ? 160 : 34);
     }
     /* ---- Namen fliegen an ihren Platz ---- */
     function reveal(D, st, back, dur, ueber) { // Motivansicht; gibt ein Versprechen zurück
@@ -72,7 +72,7 @@
       var seed = P.map(function (_, i) { return Math.sin(i * 12.9898) * 43758.5453 % 1; }), cx = D.S.W / 2, cy = D.S.H / 2, T = dur || (rille ? 2100 : 1500), each = rille ? 0.16 : 0.42, tmp = mk(W, H), tx = tmp.getContext('2d'), x = cv.getContext('2d'); o.grip.getContext('2d').clearRect(0, 0, W, H); var deck = null; if (ueber) { deck = mk(W, H); ueber(deck.getContext('2d'), v); }
       return new Promise(function (ok) {
         var t0 = performance.now(); (function run(now) {
-          var t = (now - t0) / T; if (me.stop || t >= 1 || cv.width !== W) { if (playing === me) playing = null; if (!me.stop) klecksNeu(); ok(!me.stop); return; }
+          var t = (now - t0) / T; if (me.stop || t >= 1 || cv.width !== W) { if (playing === me) playing = null; if (!me.stop) pfeilNeu(); ok(!me.stop); return; }
           x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.drawImage(base, 0, 0); x.setTransform(v.k, 0, 0, v.k, -v.x * v.k, -v.y * v.k); x.lineJoin = 'round';
           for (var i = 0; i < n; i++) { var q = (t - rank[i] * (1 - each)) / each; if (q <= 0) continue; q = Math.min(1, q); var w = P[i], e = 1 - Math.pow(1 - q, 3), mx = (w.x0 + w.x1) / 2, my = (w.y0 + w.y1) / 2; x.save(); if (rille) { x.globalAlpha = e; } else { var dx = mx - cx, dy = my - cy, l = Math.hypot(dx, dy) || 1, far = (1 - e) * (260 + 200 * Math.abs(seed[i])), s = 0.55 + 0.45 * e; x.globalAlpha = Math.min(1, q * 2.2); x.translate(mx + dx / l * far, my + dy / l * far); x.rotate((1 - e) * seed[i] * 1.1); x.scale(s, s); x.translate(-mx, -my); } x.fillStyle = Motif.color(st, w); x.fill(w.path); x.restore(); }
           if (deck) { x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(deck, 0, 0); }
@@ -82,7 +82,7 @@
     }
     new ResizeObserver(function () { if (sc) { last = null; render(); } }).observe(box);
     return {
-      show: function (s, opt) { var neu = !sc || sc.id !== s.id; sc = s; if (neu) { z = 1; px = py = 0; if (hover) hover = false; zeig = fest = null; } label(); klecksAn(); return render(opt); },
+      show: function (s, opt) { var neu = !sc || sc.id !== s.id; sc = s; if (neu) { z = 1; px = py = 0; if (hover) hover = false; zeig = fest = null; } label(); pfeilAn(); return render(opt); },
       render: render, reset: reset, marke: function (q) { if (String(q) === String(fest)) return; fest = q; quick(); }, zoom: function (f) { zoomAt(f, W / 2, H / 2); }, reveal: reveal, stop: function () { if (playing) playing.stop = true; }, playing: function () { return !!playing; }, size: function () { return [W, H]; }
     };
   }

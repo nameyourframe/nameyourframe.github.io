@@ -23,12 +23,12 @@
 <script>(function(){var d=document.documentElement,q=location.search;if(/[?&]handy/.test(q)&&window.top!==window)d.classList.add('handy');if(/[?&]direkt/.test(q)){history.replaceState(null,'',location.pathname+q.replace(/([?&])direkt&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if((!location.hash||location.hash==='#start')&&location.protocol!=='file:'&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mit-film')})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/dela-gothic-one-400.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=26">
-<link rel="stylesheet" href="css/studio.css?v=26">
+<link rel="stylesheet" href="css/style.css?v=27">
+<link rel="stylesheet" href="css/studio.css?v=27">
 </head>
 <body>
 <div id="startfilm"></div>
-<script src="js/startfilm.js?v=26"></script>
+<script src="js/startfilm.js?v=27"></script>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <div class="hinweis-datei" id="dateihinweis" hidden>Du hast die Seite direkt als Datei geöffnet. Der Generator läuft nur über eine Internetadresse, zum Beispiel über GitHub Pages. Wie das geht, steht in der Datei README.md.</div>
 
@@ -57,7 +57,7 @@
     <div class="fragenliste">
     <details id="fragerechte"><summary>Darf ich fremde Logos, Figuren oder Bandnamen verwenden?</summary><p>Einzelne Ausdrucke für Dich zu Hause sind oft erlaubt. Willst Du Drucke verkaufen, ins Internet stellen oder damit werben, brauchst Du bei geschützten Inhalten in der Regel die Erlaubnis. Das betrifft zum Beispiel Markenlogos, Vereinswappen, Filmfiguren, Albumcover und fremde Fotos. Eine Druckerei darf den Auftrag ablehnen.</p><p>NameYourFrame prüft Deine Bilder nicht, denn sie bleiben auf Deinem Gerät. Verantwortlich bist Du. Mehr steht in den <a href="#nutzungsbedingungen">Nutzungsbedingungen</a>. Das hier ist keine Rechtsberatung.</p></details>
     <details><summary>Werden meine Namen oder Fotos übertragen?</summary><p>Nein. Alles wird in Deinem Browser berechnet, auch das Freistellen Deiner Fotos. Beim ersten eigenen Foto lädt die Seite dafür einmalig etwa 46 MB nach. Mehr steht im <a href="#datenschutz">Datenschutz</a>.</p></details>
-    <details><summary>Warum liegt ein bunter Farbklecks auf meinem Motiv?</summary><p>Er schützt Deinen Entwurf vor dem Kopieren. Unter dem Klecks wird Dein Motiv gar nicht erst gezeichnet, auch eine KI kann es dort nicht freilegen. In der Originaldatei, die Du nach dem Bezahlen bekommst, gibt es keinen Klecks. Sie ist vollständig und scharf.</p></details>
+    <details><summary>Warum steckt ein Dartpfeil in meinem Motiv?</summary><p>Er schützt Deinen Entwurf vor dem Kopieren. Unter Pfeil und Schild wird Dein Motiv gar nicht erst gezeichnet, auch eine KI kann es dort nicht freilegen. In der Originaldatei, die Du nach dem Bezahlen bekommst, gibt es keinen Dartpfeil. Sie ist vollständig und scharf.</p></details>
     <details><summary>Wie bekomme ich das Original?</summary><p>Du gestaltest kostenlos und bestellst erst, wenn Dir alles gefällt. Nach der Zahlung mit PayPal oder Kreditkarte kommen die Dateien und die Rechnung automatisch an Deine E-Mail-Adresse.</p></details>
     <details><summary>Was ist mit KI entstanden?</summary><p>Die Räume, die Personen und ein großer Teil der Silhouetten. Die Anordnung Deiner Namen ist reine Rechnung, ohne KI. Alles Weitere steht in den <a href="#ki">KI-Hinweisen</a>.</p></details>
     <details><summary>Welche Datei braucht die Druckerei?</summary><p>Für Shirts, durchsichtiges Acrylglas und gebürstetes Metall das transparente PNG, für Poster und Leinwand das PNG mit Hintergrund. 300 dpi sind der übliche Wert. NameYourFrame verkauft keine Drucke, die Druckerei suchst Du selbst aus.</p></details>
@@ -262,7 +262,7 @@
         <label class="haken zustimmung" id="agbzeile"><input type="checkbox" id="agbja"><span>Ich stimme den <a href="#nutzungsbedingungen" target="_blank" rel="noopener">Nutzungsbedingungen</a> zu. Für die Rechte an Namen, Logos und Bildern in meinem Motiv bin ich selbst verantwortlich.</span></label>
         <button type="button" class="knopf breit" id="speichern">Original bestellen</button>
         <p class="klein" id="agbhinweis">Bestellen geht, sobald Du den Haken setzt.</p>
-        <button type="button" class="knopf rand breit" id="entwurf">Entwurf mit Farbklecks speichern</button>
+        <button type="button" class="knopf rand breit" id="entwurf">Entwurf mit Dartpfeil speichern</button>
         <button type="button" class="knopf rand breit" id="teilen" hidden>Bild der Szene teilen</button>
         <p class="meldung" id="ladenmeldung" role="status"></p>
         <details class="fach" data-wenn="art=wand"><summary>Für die Druckerei: Beschnitt</summary>
@@ -295,8 +295,8 @@
         <div class="zoom" role="group" aria-label="Zoom"><button type="button" class="ikon" id="zoomminus" aria-label="Kleiner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" class="zoomwert" id="zoomwert" title="Ganz zeigen">100 %</button><button type="button" class="ikon" id="zoomplus" aria-label="Größer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
         <button type="button" class="ikon" id="vollbild" aria-label="Vorschau groß zeigen" title="Vorschau groß zeigen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       </div>
-      <div class="bildflaeche laedt" id="bildflaeche" tabindex="0" role="group" aria-label="Vorschau. Plus und Minus zoomen, Null zeigt alles."><canvas id="bild" role="img" aria-label="Vorschau Deines Motivs"></canvas><canvas id="klecks" aria-hidden="true"></canvas><canvas id="griff" aria-hidden="true"></canvas><button type="button" class="knopf rand klein" id="wandmitte" hidden>In die Mitte</button><a class="kitag" id="kitag" href="#ki" target="_blank" rel="noopener" hidden><b>KI</b>Szene mit KI erzeugt</a><div class="warten" id="warten" hidden><canvas id="wartebild" aria-hidden="true"></canvas><p id="wartetext">Namen werden angeordnet …</p></div></div>
-      <p class="schutzzeile"><b>Entwurf</b><span>Der Klecks ist nur im Entwurf, nie im Original nach dem Bezahlen.</span></p>
+      <div class="bildflaeche laedt" id="bildflaeche" tabindex="0" role="group" aria-label="Vorschau. Plus und Minus zoomen, Null zeigt alles."><canvas id="bild" role="img" aria-label="Vorschau Deines Motivs"></canvas><canvas id="pfeil" aria-hidden="true"></canvas><canvas id="griff" aria-hidden="true"></canvas><button type="button" class="knopf rand klein" id="wandmitte" hidden>In die Mitte</button><a class="kitag" id="kitag" href="#ki" target="_blank" rel="noopener" hidden><b>KI</b>Szene mit KI erzeugt</a><div class="warten" id="warten" hidden><canvas id="wartebild" aria-hidden="true"></canvas><p id="wartetext">Namen werden angeordnet …</p></div></div>
+      <p class="schutzzeile"><b>Entwurf</b><span>Der Dartpfeil ist nur im Entwurf, nie im Original nach dem Bezahlen.</span></p>
       <p class="bildmeldung" id="bildunterschrift" role="status"></p>
       <div class="szenenwahl" id="szenenwahl"><p class="blattkopf"><b id="blatttitel">Szene</b><span id="blattzahl" role="status"></span></p><button type="button" class="blatt" id="blattzurueck" aria-label="Vorherige zwei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3L7 12l9 9"/></svg></button><button type="button" class="blatt" id="blattvor" aria-label="Nächste zwei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l9 9-9 9"/></svg></button><div class="raumwahl" id="raumwahl" role="radiogroup" aria-label="Raum" data-wenn="art=wand"></div><div class="groessenreihe" id="vergleich" role="group" aria-label="Kleidergrößen im Vergleich" data-wenn="art=kleidung"></div></div>
     </div>
@@ -356,7 +356,7 @@
 <div id="ansicht-nutzungsbedingungen" class="ansicht text" hidden>
   <h1>Nutzungsbedingungen</h1>
   <p>Stand: 27. Dezember 2026</p>
-  <h2>1. Wer dahintersteht</h2><p>NameYourFrame ist ein Angebot von Max Kober. Anschrift und E-Mail stehen im <a href="#impressum">Impressum</a>. Diese Bedingungen gelten, wenn Du mit NameYourFrame ein Motiv gestaltest. Vor dem Bestellen oder Speichern bestätigst Du sie mit einem Haken. Gestalten und der Entwurf mit Farbklecks sind kostenlos. Das Original ohne Farbklecks kostet Geld. Dafür gelten zusätzlich die Bestellbedingungen, die Du vor dem Bezahlen siehst.</p>
+  <h2>1. Wer dahintersteht</h2><p>NameYourFrame ist ein Angebot von Max Kober. Anschrift und E-Mail stehen im <a href="#impressum">Impressum</a>. Diese Bedingungen gelten, wenn Du mit NameYourFrame ein Motiv gestaltest. Vor dem Bestellen oder Speichern bestätigst Du sie mit einem Haken. Gestalten und der Entwurf mit Dartpfeil sind kostenlos. Das Original ohne Dartpfeil kostet Geld. Dafür gelten zusätzlich die Bestellbedingungen, die Du vor dem Bezahlen siehst.</p>
   <h2>2. Was NameYourFrame macht</h2><p>NameYourFrame ist ein Werkzeug, das in Deinem Browser läuft. Deine Namen, Bilder und fertigen Motive bleiben auf Deinem Gerät. Ich bekomme sie nicht zu sehen, speichere sie nicht und veröffentliche sie nicht. Deshalb kann ich sie auch nicht prüfen. Drucke verkaufe ich nicht.</p>
   <h2>3. Wofür Du verantwortlich bist</h2><p>Du entscheidest, welche Namen, Texte und Bilder Du verwendest und was Du mit dem fertigen Motiv machst. Verwende nur Inhalte, für die Du die nötigen Rechte hast oder deren Nutzung das Gesetz erlaubt. Achte besonders auf:</p>
   <ul><li>Logos, Marken und Vereinswappen</li><li>Figuren und Bilder aus Filmen, Serien, Spielen und Comics</li><li>fremde Fotos, Kunstwerke, Buch- und Albumcover</li><li>Fotos und Namen anderer Menschen</li></ul>
@@ -364,7 +364,7 @@
   <h2>4. Privat drucken, verkaufen, zeigen</h2><p>Einzelne Ausdrucke für Dich privat können auch bei geschützten Inhalten erlaubt sein. Willst Du ein Motiv verkaufen, damit werben oder es öffentlich zeigen, brauchst Du für geschützte Inhalte in der Regel die Erlaubnis der Rechteinhaber. Kläre das vorher. Eine Druckerei darf einen Auftrag ablehnen.</p>
   <h2>5. Was an NameYourFrame geschützt ist</h2><p>Name, Logo, Texte, Gestaltung, Programmcode, Film und die bearbeiteten Silhouetten dieser Seite gehören Max Kober, soweit sie nicht unter den Lizenzen anderer stehen. Dein fertiges Motiv darfst Du drucken lassen, verschenken und zeigen. Punkt 4 gilt auch dabei.</p>
   <p>Ohne meine schriftliche Erlaubnis nicht gestattet ist:</p>
-  <ul><li>den Farbklecks und die Abdeckung der Vorschau zu entfernen oder zu umgehen, auch nicht mit KI</li><li>Vorschauen, Bildschirmfotos oder Silhouetten zu nutzen, um sie von Hand, mit Software oder mit KI nachzubauen</li><li>die Silhouetten herauszulösen, zu sammeln, weiterzugeben oder zu verkaufen</li><li>die Seite oder wesentliche Teile davon zu kopieren oder als eigenes Angebot zu betreiben</li><li>Inhalte automatisiert auszulesen oder zum Training von KI zu verwenden</li></ul>
+  <ul><li>den Dartpfeil und die Abdeckung der Vorschau zu entfernen oder zu umgehen, auch nicht mit KI</li><li>Vorschauen, Bildschirmfotos oder Silhouetten zu nutzen, um sie von Hand, mit Software oder mit KI nachzubauen</li><li>die Silhouetten herauszulösen, zu sammeln, weiterzugeben oder zu verkaufen</li><li>die Seite oder wesentliche Teile davon zu kopieren oder als eigenes Angebot zu betreiben</li><li>Inhalte automatisiert auszulesen oder zum Training von KI zu verwenden</li></ul>
   <p>Ich behalte mir die Nutzung für Text und Data Mining nach § 44b Absatz 3 UrhG und Artikel 4 Absatz 3 der Richtlinie (EU) 2019/790 ausdrücklich vor. Der Vorbehalt steht auch maschinenlesbar in dieser Seite. Was das Gesetz zwingend erlaubt, bleibt unberührt.</p>
   <h2>6. KI-Kennzeichnung</h2><p>Räume und Personen in den Szenen sind mit KI erzeugt. Das Bild der Szene trägt deshalb ein KI-Zeichen. Entferne es nicht, wenn Du das Bild weitergibst oder veröffentlichst. Einzelheiten stehen in den <a href="#ki">KI-Hinweisen</a>.</p>
   <h2>7. Keine Verbindung zu Marken</h2><p>NameYourFrame steht in keiner geschäftlichen Verbindung zu den Unternehmen, Bands, Vereinen oder Personen, deren Namen oder Zeichen Nutzer eingeben.</p>
@@ -422,26 +422,26 @@
 
 <footer class="fuss"><p>© 2026 Max Kober. <a href="#ki">Räume und Personen sind mit KI erzeugt.</a></p><nav aria-label="Rechtliches"><button type="button" class="linkknopf" id="filmnochmal">Startfilm ansehen</button><a href="#nutzungsbedingungen">Nutzungsbedingungen</a><a href="#ki">KI-Hinweise</a><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></nav></footer>
 
-<script src="js/vendor/opentype.min.js?v=26"></script>
-<script src="js/vendor/fflate.js?v=26"></script>
-<script src="js/formen.js?v=26"></script>
-<script src="js/shapes.js?v=26"></script>
-<script src="js/kontur.js?v=26"></script>
-<script src="js/schriftzug.js?v=26"></script>
-<script src="js/motif.js?v=26"></script>
-<script src="js/export.js?v=26"></script>
-<script src="js/scene.js?v=26"></script>
-<script src="js/core.js?v=26"></script>
-<script src="js/ideen.js?v=26"></script>
-<script src="js/farben.js?v=26"></script>
-<script src="js/grund.js?v=26"></script>
-<script src="js/gesicht.js?v=26"></script>
-<script src="js/eigen.js?v=26"></script>
-<script src="js/buehne.js?v=26"></script>
-<script src="js/klecks.js?v=26"></script>
-<script src="js/schutz.js?v=26"></script>
-<script src="js/zaehler.js?v=26"></script>
-<script src="js/kasse.js?v=26" data-server=""></script>
-<script src="js/app.js?v=26"></script>
+<script src="js/vendor/opentype.min.js?v=27"></script>
+<script src="js/vendor/fflate.js?v=27"></script>
+<script src="js/formen.js?v=27"></script>
+<script src="js/shapes.js?v=27"></script>
+<script src="js/kontur.js?v=27"></script>
+<script src="js/schriftzug.js?v=27"></script>
+<script src="js/motif.js?v=27"></script>
+<script src="js/export.js?v=27"></script>
+<script src="js/scene.js?v=27"></script>
+<script src="js/core.js?v=27"></script>
+<script src="js/ideen.js?v=27"></script>
+<script src="js/farben.js?v=27"></script>
+<script src="js/grund.js?v=27"></script>
+<script src="js/gesicht.js?v=27"></script>
+<script src="js/eigen.js?v=27"></script>
+<script src="js/buehne.js?v=27"></script>
+<script src="js/pfeil.js?v=27"></script>
+<script src="js/schutz.js?v=27"></script>
+<script src="js/zaehler.js?v=27"></script>
+<script src="js/kasse.js?v=27" data-server=""></script>
+<script src="js/app.js?v=27"></script>
 </body>
 </html>

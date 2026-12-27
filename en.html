@@ -23,12 +23,12 @@
 <script>(function(){var d=document.documentElement,q=location.search;if(/[?&]handy/.test(q)&&window.top!==window)d.classList.add('handy');if(/[?&]direkt/.test(q)){history.replaceState(null,'',location.pathname+q.replace(/([?&])direkt&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if((!location.hash||location.hash==='#start')&&location.protocol!=='file:'&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mit-film')})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/dela-gothic-one-400.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=26">
-<link rel="stylesheet" href="css/studio.css?v=26">
+<link rel="stylesheet" href="css/style.css?v=27">
+<link rel="stylesheet" href="css/studio.css?v=27">
 </head>
 <body>
 <div id="startfilm"></div>
-<script src="js/startfilm.js?v=26"></script>
+<script src="js/startfilm.js?v=27"></script>
 <a class="skip" href="#inhalt">Skip to content</a>
 <div class="hinweis-datei" id="dateihinweis" hidden>You opened this page directly as a file. The generator only runs from a web address, for example on GitHub Pages. The file README.md explains how to do that.</div>
 
@@ -57,7 +57,7 @@
     <div class="fragenliste">
     <details id="fragerechte"><summary>May I use logos, characters or band names of others?</summary><p>Single prints for yourself at home are often allowed. If you want to sell prints, post them online or advertise with them, you usually need permission for protected content. That includes brand logos, club crests, movie characters, album covers and other people’s photos. A print shop may turn down the order.</p><p>NameYourFrame does not check your images, because they stay on your device. You are responsible. Read more in the <a href="#nutzungsbedingungen">terms of use</a>. This is not legal advice.</p></details>
     <details><summary>Are my names or photos transmitted?</summary><p>No. Everything is computed in your browser, including the cutout of your photos. For your first own photo the page downloads about 46 MB once. Read more under <a href="#datenschutz">privacy</a>.</p></details>
-    <details><summary>Why is there a colorful paint splash on my design?</summary><p>It protects your draft from being copied. Your design is not drawn at all beneath the splash, so not even an AI can uncover it. The original file you get after paying has no splash. It is complete and sharp.</p></details>
+    <details><summary>Why is there a dart in my design?</summary><p>It protects your draft from being copied. Your design is not drawn at all beneath the dart and its sign, so not even an AI can uncover it. The original file you get after paying has no dart. It is complete and sharp.</p></details>
     <details><summary>How do I get the original?</summary><p>You design for free and order only when you like everything. After you pay with PayPal or credit card, the files and the invoice are sent to your e-mail address automatically.</p></details>
     <details><summary>What was made with AI?</summary><p>The rooms, the people and a large part of the silhouettes. Arranging your names is pure math, without AI. Everything else is in the <a href="#ki">AI notes</a>.</p></details>
     <details><summary>Which file does the print shop need?</summary><p>For shirts, clear acrylic glass and brushed metal use the transparent PNG, for posters and canvas the PNG with background. 300 dpi is the usual value. NameYourFrame does not sell prints, you pick the print shop yourself.</p></details>
@@ -262,7 +262,7 @@
         <label class="haken zustimmung" id="agbzeile"><input type="checkbox" id="agbja"><span>I agree to the <a href="#nutzungsbedingungen" target="_blank" rel="noopener">terms of use</a>. I am responsible for the rights to names, logos and images in my design.</span></label>
         <button type="button" class="knopf breit" id="speichern">Order the original</button>
         <p class="klein" id="agbhinweis">You can order as soon as you tick the box.</p>
-        <button type="button" class="knopf rand breit" id="entwurf">Save draft with paint splash</button>
+        <button type="button" class="knopf rand breit" id="entwurf">Save draft with dart</button>
         <button type="button" class="knopf rand breit" id="teilen" hidden>Share scene image</button>
         <p class="meldung" id="ladenmeldung" role="status"></p>
         <details class="fach" data-wenn="art=wand"><summary>For the print shop: bleed</summary>
@@ -295,8 +295,8 @@
         <div class="zoom" role="group" aria-label="Zoom"><button type="button" class="ikon" id="zoomminus" aria-label="Smaller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" class="zoomwert" id="zoomwert" title="Show all">100 %</button><button type="button" class="ikon" id="zoomplus" aria-label="Larger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
         <button type="button" class="ikon" id="vollbild" aria-label="Show large preview" title="Show large preview" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       </div>
-      <div class="bildflaeche laedt" id="bildflaeche" tabindex="0" role="group" aria-label="Preview. Plus and minus zoom, zero shows everything."><canvas id="bild" role="img" aria-label="Preview of your design"></canvas><canvas id="klecks" aria-hidden="true"></canvas><canvas id="griff" aria-hidden="true"></canvas><button type="button" class="knopf rand klein" id="wandmitte" hidden>Center</button><a class="kitag" id="kitag" href="#ki" target="_blank" rel="noopener" hidden><b>AI</b>Scene made with AI</a><div class="warten" id="warten" hidden><canvas id="wartebild" aria-hidden="true"></canvas><p id="wartetext">Arranging names …</p></div></div>
-      <p class="schutzzeile"><b>Draft</b><span>The splash is only in the draft, never in the original you get after paying.</span></p>
+      <div class="bildflaeche laedt" id="bildflaeche" tabindex="0" role="group" aria-label="Preview. Plus and minus zoom, zero shows everything."><canvas id="bild" role="img" aria-label="Preview of your design"></canvas><canvas id="pfeil" aria-hidden="true"></canvas><canvas id="griff" aria-hidden="true"></canvas><button type="button" class="knopf rand klein" id="wandmitte" hidden>Center</button><a class="kitag" id="kitag" href="#ki" target="_blank" rel="noopener" hidden><b>AI</b>Scene made with AI</a><div class="warten" id="warten" hidden><canvas id="wartebild" aria-hidden="true"></canvas><p id="wartetext">Arranging names …</p></div></div>
+      <p class="schutzzeile"><b>Draft</b><span>The dart is only in the draft, never in the original you get after paying.</span></p>
       <p class="bildmeldung" id="bildunterschrift" role="status"></p>
       <div class="szenenwahl" id="szenenwahl"><p class="blattkopf"><b id="blatttitel">Scene</b><span id="blattzahl" role="status"></span></p><button type="button" class="blatt" id="blattzurueck" aria-label="Previous two"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3L7 12l9 9"/></svg></button><button type="button" class="blatt" id="blattvor" aria-label="Next two"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l9 9-9 9"/></svg></button><div class="raumwahl" id="raumwahl" role="radiogroup" aria-label="Room" data-wenn="art=wand"></div><div class="groessenreihe" id="vergleich" role="group" aria-label="Clothing sizes compared" data-wenn="art=kleidung"></div></div>
     </div>
@@ -356,7 +356,7 @@
 <div id="ansicht-nutzungsbedingungen" class="ansicht text" hidden>
   <h1>Terms of use</h1>
   <p>As of December 27, 2026</p>
-  <h2>1. Who is behind this</h2><p>NameYourFrame is a service by Max Kober. Address and e-mail are in the <a href="#impressum">legal notice</a>. These terms apply when you create a design with NameYourFrame. You confirm them with a checkmark before ordering or saving. Designing and the draft with the paint splash are free. The original without the paint splash costs money. The terms of sale, which you see before paying, apply to it as well.</p>
+  <h2>1. Who is behind this</h2><p>NameYourFrame is a service by Max Kober. Address and e-mail are in the <a href="#impressum">legal notice</a>. These terms apply when you create a design with NameYourFrame. You confirm them with a checkmark before ordering or saving. Designing and the draft with the dart are free. The original without the dart costs money. The terms of sale, which you see before paying, apply to it as well.</p>
   <h2>2. What NameYourFrame does</h2><p>NameYourFrame is a tool that runs in your browser. Your names, images and finished designs stay on your device. I never see them, I do not store them and I do not publish them. That is why I cannot check them either. I do not sell prints.</p>
   <h2>3. What you are responsible for</h2><p>You decide which names, texts and images you use and what you do with the finished design. Only use content for which you have the necessary rights or whose use is permitted by law. Pay special attention to:</p>
   <ul><li>Logos, brands and club crests</li><li>characters and images from movies, series, games and comics</li><li>other people’s photos, works of art, book and album covers</li><li>photos and names of other people</li></ul>
@@ -364,7 +364,7 @@
   <h2>4. Printing privately, selling, showing</h2><p>Single prints for your private use can be allowed even with protected content. If you want to sell a design, advertise with it or show it in public, you usually need permission from the rights holders for protected content. Clarify this first. A print shop may refuse an order.</p>
   <h2>5. What is protected about NameYourFrame</h2><p>Name, logo, texts, design, program code, film and the edited silhouettes of this page belong to Max Kober, unless they are under the licenses of others. You may have your finished design printed, give it away and show it. Section 4 applies here too.</p>
   <p>Without my written permission the following is not allowed:</p>
-  <ul><li>removing or bypassing the paint splash or the cover of the preview, not even with AI</li><li>using previews, screenshots or silhouettes to rebuild them by hand, with software or with AI</li><li>extracting, collecting, passing on or selling the silhouettes</li><li>copying the page or essential parts of it or running it as your own service</li><li>automatically reading out content or using it to train AI</li></ul>
+  <ul><li>removing or bypassing the dart or the cover of the preview, not even with AI</li><li>using previews, screenshots or silhouettes to rebuild them by hand, with software or with AI</li><li>extracting, collecting, passing on or selling the silhouettes</li><li>copying the page or essential parts of it or running it as your own service</li><li>automatically reading out content or using it to train AI</li></ul>
   <p>I expressly reserve the use for text and data mining under Section 44b (3) of the German Copyright Act (UrhG) and Article 4 (3) of Directive (EU) 2019/790. The reservation is also stated in machine-readable form in this page. Whatever the law allows mandatorily remains unaffected.</p>
   <h2>6. AI labeling</h2><p>Rooms and people in the scenes are made with AI. That is why the scene image carries an AI label. Do not remove it when you pass on or publish the image. Details are in the <a href="#ki">AI notes</a>.</p>
   <h2>7. No connection to brands</h2><p>NameYourFrame has no business connection with the companies, bands, clubs or people whose names or signs users enter.</p>
@@ -422,27 +422,27 @@
 
 <footer class="fuss"><p>© 2026 Max Kober. <a href="#ki">Rooms and people are made with AI.</a></p><nav aria-label="Legal"><button type="button" class="linkknopf" id="filmnochmal">Watch the intro</button><a href="#nutzungsbedingungen">Terms of use</a><a href="#ki">AI notes</a><a href="#impressum">Legal notice</a><a href="#datenschutz">Privacy</a></nav></footer>
 
-<script src="js/vendor/opentype.min.js?v=26"></script>
-<script src="js/vendor/fflate.js?v=26"></script>
-<script src="js/formen.js?v=26"></script>
-<script src="js/shapes.js?v=26"></script>
-<script src="js/kontur.js?v=26"></script>
-<script src="js/schriftzug.js?v=26"></script>
-<script src="js/motif.js?v=26"></script>
-<script src="js/export.js?v=26"></script>
-<script src="js/scene.js?v=26"></script>
-<script src="js/core.js?v=26"></script>
-<script src="js/ideen.js?v=26"></script>
-<script src="js/farben.js?v=26"></script>
-<script src="js/grund.js?v=26"></script>
-<script src="js/gesicht.js?v=26"></script>
-<script src="js/eigen.js?v=26"></script>
-<script src="js/buehne.js?v=26"></script>
-<script src="js/klecks.js?v=26"></script>
-<script src="js/schutz.js?v=26"></script>
-<script src="js/zaehler.js?v=26"></script>
-<script src="js/kasse.js?v=26" data-server=""></script>
-<script src="js/en.js?v=26"></script>
-<script src="js/app.js?v=26"></script>
+<script src="js/vendor/opentype.min.js?v=27"></script>
+<script src="js/vendor/fflate.js?v=27"></script>
+<script src="js/formen.js?v=27"></script>
+<script src="js/shapes.js?v=27"></script>
+<script src="js/kontur.js?v=27"></script>
+<script src="js/schriftzug.js?v=27"></script>
+<script src="js/motif.js?v=27"></script>
+<script src="js/export.js?v=27"></script>
+<script src="js/scene.js?v=27"></script>
+<script src="js/core.js?v=27"></script>
+<script src="js/ideen.js?v=27"></script>
+<script src="js/farben.js?v=27"></script>
+<script src="js/grund.js?v=27"></script>
+<script src="js/gesicht.js?v=27"></script>
+<script src="js/eigen.js?v=27"></script>
+<script src="js/buehne.js?v=27"></script>
+<script src="js/pfeil.js?v=27"></script>
+<script src="js/schutz.js?v=27"></script>
+<script src="js/zaehler.js?v=27"></script>
+<script src="js/kasse.js?v=27" data-server=""></script>
+<script src="js/en.js?v=27"></script>
+<script src="js/app.js?v=27"></script>
 </body>
 </html>

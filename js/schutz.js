@@ -1,4 +1,4 @@
-/* NameYourFrame – Kennzeichnung und Abdeckung: KI-Zeichen in Szenen, Hinweise in Bilddateien, verdeckte Vorschau. Der Farbklecks steht in klecks.js */
+/* NameYourFrame – Kennzeichnung und Abdeckung: KI-Zeichen in Szenen, Hinweise in Bilddateien, verdeckte Vorschau. Der Dartpfeil steht in pfeil.js */
 (function (root) {
   'use strict';
   var WORT = 'NameYourFrame', FONT = "Dela,'Archivo Black',Arial Black,sans-serif";

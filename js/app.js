@@ -618,7 +618,7 @@
   /* ---------- Bühne ---------- */
   var dragFrom = null, stage = Buehne.create({
     onTap: function (x, y, cx, cy) { tippeAufBild(x, y, cx, cy); }, onHover: function (x, y) { return R.view === 'motiv' ? treffer(x, y) : null; },
-    box: $('#bildflaeche'), cv: $('#bild'), klecks: $('#klecks'), grip: $('#griff'), label: function (p) { $('#zoomwert').textContent = p + ' %'; $('#zoomminus').disabled = p <= 100; },
+    box: $('#bildflaeche'), cv: $('#bild'), pfeil: $('#pfeil'), grip: $('#griff'), label: function (p) { $('#zoomwert').textContent = p + ' %'; $('#zoomminus').disabled = p <= 100; },
     onStart: function () { var D = current(); if (!D) return; if (isCloth()) { clampPos(); dragFrom = S.pos[S.side].slice(); } else dragFrom = S.wall.slice(); dragFrom.w = S.printW; },
     onMove: function (dx, dy, end) { if (!dragFrom) return; if (end) { if (isCloth()) clampPos(); else clampWall(); dragFrom = null; changed(); return; } if (isCloth()) { var x = dragFrom[0] + dx; if (Math.abs(x) < 0.7) x = 0; S.pos[S.side] = [x, dragFrom[1] + dy]; } else S.wall = [dragFrom[0] + dx, dragFrom[1] + dy]; },
     onSize: function (w, end) { if (end) { clampPos(); changed(); return; } var g = Scene.garment(clothOpts()); S.printW = Math.round(Math.min(g.maxW, Math.max(5, w)) * 2) / 2; S.printAuto = false; }
@@ -628,7 +628,7 @@
   $('#zoomplus').onclick = function () { stage.zoom(1.5); }; $('#zoomminus').onclick = function () { stage.zoom(1 / 1.5); }; $('#zoomwert').onclick = function () { stage.reset(true); };
   var art = {};
   /* Motiv (auf Kleidung samt Hintergrundfläche) als Bild, px = längste Seite */
-  function artwork(D, px) { var st = style(), m = layout(D), key = JSON.stringify([st, m.m, px, isCloth() && S.out !== 'ohne' ? [backKey(), S.oRund] : 0]); if (art.D === D && art.key === key && art.img === R.img) return art.c; var q = px / Math.max(m.W, m.H), c = document.createElement('canvas'); c.width = Math.round(m.W * q); c.height = Math.round(m.H * q); var x = c.getContext('2d'), t = Klecks.mk(c.width, c.height), p = (m.m + m.p) * q; if (isCloth() && S.out !== 'ohne') back(x, 0, 0, c.width, c.height, S.oRund / 100 * Math.min(c.width, c.height)); Motif.draw(t.getContext('2d'), D, st, p, p, q); verdecke(t, D, p, p, q); x.drawImage(t, 0, 0); kleckse(c, D, p, p, q); art = { D: D, key: key, img: R.img, c: c }; return c; }
+  function artwork(D, px) { var st = style(), m = layout(D), key = JSON.stringify([st, m.m, px, isCloth() && S.out !== 'ohne' ? [backKey(), S.oRund] : 0]); if (art.D === D && art.key === key && art.img === R.img) return art.c; var q = px / Math.max(m.W, m.H), c = document.createElement('canvas'); c.width = Math.round(m.W * q); c.height = Math.round(m.H * q); var x = c.getContext('2d'), t = Pfeil.mk(c.width, c.height), p = (m.m + m.p) * q; if (isCloth() && S.out !== 'ohne') back(x, 0, 0, c.width, c.height, S.oRund / 100 * Math.min(c.width, c.height)); Motif.draw(t.getContext('2d'), D, st, p, p, q); verdecke(t, D, p, p, q); x.drawImage(t, 0, 0); pfeile(c, D, p, p, q); art = { D: D, key: key, img: R.img, c: c }; return c; }
   function sceneOpts(D) {
     var m = layout(D), o; if (isCloth()) { o = clothOpts(); o.kind = 'person'; o.color = S.gcolor; o.artW = m.w; o.artH = m.h; return o; }
     var f = S.product === 'poster' && S.frame !== 'ohne' ? 2 * Math.max(1.1, Math.min(2.2, Math.min(S.wcm, S.hcm) * 0.03)) : 0; o = { kind: 'wand', product: S.product, room: S.room, frame: S.frame, wall: S.wall, wcm: S.wcm + f, hcm: S.hcm + f, artW: m.w, artH: m.h, back: S.out === 'ohne' ? null : back, klar: klar(), backKey: backKey() }; return o;
@@ -637,15 +637,15 @@
     return { id: 'szene' + S.product + S.room, fit: function (W, H) { return Scene.fit(sceneOpts(D), W, H, 1); }, rect: function () { return Scene.printRect(sceneOpts(D)); }, move: true, size: isCloth(), hint: function () { return S.step === 'produkt' && S.pw; }, guide: isCloth() ? function () { return Math.abs(S.pos[S.side][0]) < 0.05; } : null,
       paint: function (c, v, fast) { var o = sceneOpts(D), big = Math.max(o.artW, o.artH), px = v.k * (isCloth() ? Scene.printRect(o).cm : Scene.room(S.room).px) * big; o.art = artwork(D, fast && art.c ? Math.max(art.c.width, art.c.height) : SCHARF); return Scene.paint(c, o, v); } };
   }
-  /* Raster der Form: Danach richten sich Platz und Größe des Farbkleckses */
+  /* Raster der Form: Danach richten sich Platz und Größe des Dartpfeils */
   function kaesten(D) {
     if (D._k) return D._k; var q = 96 / Math.max(D.S.W, D.S.H), c = Schutz.mk(D.S.W * q, D.S.H * q), x = c.getContext('2d', { willReadFrequently: true }); x.scale(c.width / D.S.W, c.height / D.S.H); D.S.out.forEach(function (o) { x.fill(o, D.S.rule); }); var p = x.getImageData(0, 0, c.width, c.height).data, a = new Uint8Array(c.width * c.height); for (var i = 0; i < a.length; i++) a[i] = p[i * 4 + 3] > 40 ? 1 : 0; return (D._k = { W: c.width, H: c.height, a: a });
   }
-  function fleckOrt(D, ox, oy, k, f) { var p = Klecks.ort(kaesten(D), ox, oy, D.S.W * k, D.S.H * k); if (f) p.r *= f; return p; }
-  /* Unter dem Klecks stehen keine Namen: Dort liegt nur die leere Form. t enthält das Motiv, versetzt um ox, oy */
-  function verdecke(t, D, ox, oy, k, f) { var p = fleckOrt(D, ox, oy, k, f), u = Klecks.mk(t.width, t.height), y = u.getContext('2d'), x = t.getContext('2d'); Motif.draw(y, D, style(), ox, oy, k, { ohneText: true }); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; Klecks.pfad(x, p.x, p.y, p.r); x.clip(); x.clearRect(0, 0, t.width, t.height); x.drawImage(u, 0, 0); x.restore(); }
-  /* ruhender Klecks, fest im Bild: für Szenen, kleine Bilder und den gespeicherten Entwurf */
-  function kleckse(c, D, ox, oy, k, f) { var p = fleckOrt(D, ox, oy, k, f), x = c.getContext('2d'); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; Klecks.male(x, p.x, p.y, p.r, { text: !f }); x.restore(); }
+  function fleckOrt(D, ox, oy, k, f) { var p = Pfeil.ort(kaesten(D), ox, oy, D.S.W * k, D.S.H * k); if (f) p.r *= f; return p; }
+  /* Unter dem Pfeil stehen keine Namen: Dort liegt nur die leere Form. t enthält das Motiv, versetzt um ox, oy */
+  function verdecke(t, D, ox, oy, k, f) { var p = fleckOrt(D, ox, oy, k, f), u = Pfeil.mk(t.width, t.height), y = u.getContext('2d'), x = t.getContext('2d'); Motif.draw(y, D, style(), ox, oy, k, { ohneText: true }); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; Pfeil.pfad(x, p.x, p.y, p.r); x.clip(); x.clearRect(0, 0, t.width, t.height); x.drawImage(u, 0, 0); x.restore(); }
+  /* ruhender Pfeil, fest im Bild: für Szenen, kleine Bilder und den gespeicherten Entwurf */
+  function pfeile(c, D, ox, oy, k, f) { var p = fleckOrt(D, ox, oy, k, f), x = c.getContext('2d'); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; Pfeil.male(x, p.x, p.y, p.r, { text: !f }); x.restore(); }
   var SCHARF = 1000; /* längste Seite des Motivs in jeder Vorschau, in Pixeln */
   /* Motivansicht: die ganze Druckfläche in Einheiten des Motivs */
   function area(D) { var m = layout(D), p = m.p; if (isCloth()) return { x: -p - m.m, y: -p - m.m, w: m.W, h: m.H, panel: S.out !== 'ohne' }; var w = S.wcm / m.k, h = S.hcm / m.k; return { x: D.S.W / 2 - w / 2, y: D.S.H / 2 - h / 2, w: w, h: h, panel: true }; }
@@ -654,12 +654,12 @@
     x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, H); x.save(); x.shadowColor = 'rgba(27,26,31,.28)'; x.shadowBlur = 26; x.shadowOffsetY = 8; x.fillStyle = '#fff'; x.fillRect(X, Y, w, h); x.restore();
     if (S.out === 'ohne' || klar()) { if (S.product === 'metall') { x.fillStyle = '#c6c9cc'; x.fillRect(X, Y, w, h); } else { x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip(); x.fillStyle = S.product === 'acryl' ? '#e2e2e6' : '#efeff1'; for (var i = 0, s = 14; i * s < w; i++) for (var j = 0; j * s < h; j++) if ((i + j) % 2) x.fillRect(X + i * s, Y + j * s, s, s); x.restore(); } } if (S.out !== 'ohne') back(x, X, Y, w, h);
   }; }
-  /* Auch während die Namen einfliegen, bleibt die Stelle unter dem Klecks frei */
-  function deck(D) { return function (x, v) { var q = v.k, c = x.canvas, t = Klecks.mk(c.width, c.height), p = fleckOrt(D, -v.x * q, -v.y * q, q); motifBack(D)(t.getContext('2d'), v); Motif.draw(t.getContext('2d'), D, style(), -v.x * q, -v.y * q, q, { ohneText: true }); x.setTransform(1, 0, 0, 1, 0, 0); x.save(); Klecks.pfad(x, p.x, p.y, p.r); x.clip(); x.drawImage(t, 0, 0); x.restore(); }; }
+  /* Auch während die Namen einfliegen, bleibt die Stelle unter dem Pfeil frei */
+  function deck(D) { return function (x, v) { var q = v.k, c = x.canvas, t = Pfeil.mk(c.width, c.height), p = fleckOrt(D, -v.x * q, -v.y * q, q); motifBack(D)(t.getContext('2d'), v); Motif.draw(t.getContext('2d'), D, style(), -v.x * q, -v.y * q, q, { ohneText: true }); x.setTransform(1, 0, 0, 1, 0, 0); x.save(); Pfeil.pfad(x, p.x, p.y, p.r); x.clip(); x.drawImage(t, 0, 0); x.restore(); }; }
   function motifView(D, fest) {
-    return { id: 'motiv', klecks: function () { return fleckOrt(D, 0, 0, 1); }, fit: function (W, H) { var a = area(D), g = isCloth() && !a.panel ? 0.86 : 0.92, k = Math.min(W * g / a.w, H * g / a.h), w = W / k, h = H / k; return { k: k, x: a.x + a.w / 2 - w / 2, y: a.y + a.h / 2 - h / 2, base: { x: a.x + a.w / 2 - w / 2, y: a.y + a.h / 2 - h / 2, w: w, h: h } }; },
+    return { id: 'motiv', pfeil: function () { return fleckOrt(D, 0, 0, 1); }, fit: function (W, H) { var a = area(D), g = isCloth() && !a.panel ? 0.86 : 0.92, k = Math.min(W * g / a.w, H * g / a.h), w = W / k, h = H / k; return { k: k, x: a.x + a.w / 2 - w / 2, y: a.y + a.h / 2 - h / 2, base: { x: a.x + a.w / 2 - w / 2, y: a.y + a.h / 2 - h / 2, w: w, h: h } }; },
       paint: function (c, v) {
-        var x = c.getContext('2d'), q = Math.min(1, SCHARF / (v.k * Math.max(D.S.W, D.S.H))), t = Klecks.mk(c.width * q, c.height * q), k = v.k * q; motifBack(D)(x, v); Motif.draw(t.getContext('2d'), D, style(), -v.x * k, -v.y * k, k); verdecke(t, D, -v.x * k, -v.y * k, k); x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingQuality = 'high'; x.drawImage(t, 0, 0, c.width, c.height); if (fest) kleckse(c, D, -v.x * v.k, -v.y * v.k, v.k);
+        var x = c.getContext('2d'), q = Math.min(1, SCHARF / (v.k * Math.max(D.S.W, D.S.H))), t = Pfeil.mk(c.width * q, c.height * q), k = v.k * q; motifBack(D)(x, v); Motif.draw(t.getContext('2d'), D, style(), -v.x * k, -v.y * k, k); verdecke(t, D, -v.x * k, -v.y * k, k); x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingQuality = 'high'; x.drawImage(t, 0, 0, c.width, c.height); if (fest) pfeile(c, D, -v.x * v.k, -v.y * v.k, v.k);
       } };
   }
   var raf = 0, wantFade = false; function redraw(fade) { wantFade = wantFade || fade; if (raf) return; raf = requestAnimationFrame(function () { raf = 0; var f = wantFade; wantFade = false; paint(f); }); }
@@ -690,7 +690,7 @@
     function done() { $('#vorschauknopf').classList.remove('rechnet'); generate.sig = ''; clearInterval(generate.t); if (stopCut) { stopCut(); stopCut = null; } $('#warten').hidden = true; $('#neuanordnen').disabled = false; sync(); }
   }
   $('#neuanordnen').onclick = function () { S.seed++; thumbs(); generate(); if (!breit.matches && R.vor) window.scrollTo(0, 0); };
-  function thumbs() { var sh = shape(), b = $('#variantenwahl'); if (!sh) return; var ks = Core.variantsOf(sh), sig = ks.join() + sh.id, da = R.res && R.sig === sigOf(); b.classList.toggle('laedt', !da); if (b._s !== sig) { b._s = sig; b.onchange = function () { S.va = 0; }; b.innerHTML = ''; b.classList.toggle('vier', ks.length === 4); ks.forEach(function (v) { b.appendChild(el('label', {}, '<input type="radio" name="variant" data-k="variant" value="' + v + '"><span>' + (sh.out && sh.out[0].length < 60000 ? icon(sh) : '') + '<canvas data-v="' + v + '"></canvas>' + VARIANTS[v][0] + '</span>')); }); } if (da) $$('canvas', b).forEach(function (c) { var D = R.res[c.dataset.v]; if (!D) return; var st = style(), q = 300 / Math.max(D.S.W, D.S.H), a = Motif.toCanvas(D, st, q), p = (Motif.pad(st) + 1) * q; verdecke(a, D, p, p, q, .5); kleckse(a, D, p, p, q, .5); c.width = a.width; c.height = a.height; c.getContext('2d').drawImage(a, 0, 0); }); $$('[data-k=variant]').forEach(function (i) { i.checked = i.value === S.variant; }); }
+  function thumbs() { var sh = shape(), b = $('#variantenwahl'); if (!sh) return; var ks = Core.variantsOf(sh), sig = ks.join() + sh.id, da = R.res && R.sig === sigOf(); b.classList.toggle('laedt', !da); if (b._s !== sig) { b._s = sig; b.onchange = function () { S.va = 0; }; b.innerHTML = ''; b.classList.toggle('vier', ks.length === 4); ks.forEach(function (v) { b.appendChild(el('label', {}, '<input type="radio" name="variant" data-k="variant" value="' + v + '"><span>' + (sh.out && sh.out[0].length < 60000 ? icon(sh) : '') + '<canvas data-v="' + v + '"></canvas>' + VARIANTS[v][0] + '</span>')); }); } if (da) $$('canvas', b).forEach(function (c) { var D = R.res[c.dataset.v]; if (!D) return; var st = style(), q = 300 / Math.max(D.S.W, D.S.H), a = Motif.toCanvas(D, st, q), p = (Motif.pad(st) + 1) * q; verdecke(a, D, p, p, q, .5); pfeile(a, D, p, p, q, .5); c.width = a.width; c.height = a.height; c.getContext('2d').drawImage(a, 0, 0); }); $$('[data-k=variant]').forEach(function (i) { i.checked = i.value === S.variant; }); }
   function variantText() {
     $('#variantentext').textContent = VARIANTS[S.variant][1]; var D = R.res && R.sig === sigOf() && R.res[S.variant], f = $('#fehlend'), m = D ? D.used : [], b = D ? D.bad : [], t = '';
     if (m.length) t = (m.length === 1 ? 'Ein Name hat keinen Platz gefunden: ' : m.length + ' Namen haben keinen Platz gefunden: ') + m.slice(0, 6).join(', ') + '. Nimm eine breitere Form, weniger Namen oder misch neu. ';
@@ -711,9 +711,9 @@
   $('#dpiwahl').addEventListener('change', function () { this._own = this.value === 'eigen'; if (!this._own) S.dpi = +this.value; sync(); save(); });
   function fname(x) { var s = shape(), n = ((s.gn && s.gn !== s.name ? s.gn + ' ' : '') + (s.name || 'motiv')).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'motiv'; return 'nameyourframe-' + n + T('-' + S.variant + x); }
   function msg(t, bad) { var m = $('#ladenmeldung'); m.className = 'meldung' + (bad ? ' fehler' : ''); m.textContent = t; }
-  /* Entwurf: klein und mit Farbklecks. Eine Datei ohne Klecks erzeugt nur der Bestellserver nach der Zahlung */
+  /* Entwurf: klein und mit Dartpfeil. Eine Datei ohne Pfeil erzeugt nur der Bestellserver nach der Zahlung */
   function entwurf() {
-    var D = current(); if (!D) return; var a = area(D), k = SCHARF / Math.max(a.w, a.h), c = Klecks.mk(a.w * k, a.h * k); motifView(D, true).paint(c, { k: k, x: a.x, y: a.y }); c.toBlob(function (b) { var n = fname('-entwurf.png'); Export.save(b, n); msg('Entwurf gespeichert: ' + n); zaehlen('Entwurf'); }, 'image/png');
+    var D = current(); if (!D) return; var a = area(D), k = SCHARF / Math.max(a.w, a.h), c = Pfeil.mk(a.w * k, a.h * k); motifView(D, true).paint(c, { k: k, x: a.x, y: a.y }); c.toBlob(function (b) { var n = fname('-entwurf.png'); Export.save(b, n); msg('Entwurf gespeichert: ' + n); zaehlen('Entwurf'); }, 'image/png');
   }
   /* Nur Form, Produkt und Dateiart, nie eigene Eingaben */
   function zaehlen(datei) { var s = shape(); Zaehler.gespeichert(S.shape === 'eigene' ? 'Eigenes Foto' : S.shape === 'text' ? 'Eigener Text' : (s.gn && s.gn !== s.name ? s.gn + ' ' : '') + s.name, prod(S.product).name, datei); }
@@ -722,7 +722,7 @@
   function asJpg(im) { var k = Math.min(1, 3000 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.92); }
   function szenenJpg(D) {
     var cv = document.createElement('canvas'), o = sceneOpts(D), cl = isCloth(); cv.width = cl ? 1600 : 1800; cv.height = 1800; o.art = artwork(D, SCHARF); var f = Scene.fit(o, cv.width, cv.height); if (!cl) { cv.height = Math.round(f.base.h * f.k); cv.width = Math.round(f.base.w * f.k); f = Scene.fit(o, cv.width, cv.height); }
-    return Scene.paint(cv, o, f).then(function () { Schutz.ki(cv, T('Szene mit KI erzeugt. Farbklecks nur im Entwurf.')); return new Promise(function (ok) { cv.toBlob(ok, 'image/jpeg', 0.92); }); }).then(Schutz.jpg);
+    return Scene.paint(cv, o, f).then(function () { Schutz.ki(cv, T('Szene mit KI erzeugt. Dartpfeil nur im Entwurf.')); return new Promise(function (ok) { cv.toBlob(ok, 'image/jpeg', 0.92); }); }).then(Schutz.jpg);
   }
   /* Teilen über das Menü des Geräts, zum Beispiel an einen Messenger. Nur dort sichtbar, wo es das gibt. */
   (function () {
@@ -735,7 +735,7 @@
     if (b && voll && !isCloth() && S.bleed) { var q = S.bleed / (m.k * 10); b.x -= q; b.y -= q; b.w += 2 * q; b.h += 2 * q; if (b.box) { var kx = b.w / (b.w - 2 * q), ky = b.h / (b.h - 2 * q); b.box = { x: b.box.x * kx, y: b.box.y * ky, w: b.box.w * kx, h: b.box.h * ky }; } }
     return Motif.toSVG(D, st, m.k * 10, st.img ? asJpg(st.img) : null, b);
   }
-  /* Bestellen: Das Motiv geht als Vektorgrafik an den Bestellserver. Die Vorschau im Fenster trägt den Farbklecks. */
+  /* Bestellen: Das Motiv geht als Vektorgrafik an den Bestellserver. Die Vorschau im Fenster trägt den Dartpfeil. */
   function bestelldaten(nurSchau) {
     var D = current(), s = shape(), m = layout(D), d = { titel: s.gn && s.gn !== s.name && S.shape !== 'eigene' ? s.gn + ' ' + s.name : S.shape === 'eigene' ? T('Eigenes Foto') : s.name || 'Motiv', masse: isCloth() ? de(m.w) + ' × ' + de(m.h) + ' cm' : de(S.wcm) + ' × ' + de(S.hcm) + ' cm', dpi: S.dpi, datei: fname('').replace(/^nameyourframe-/, '') };
     if (nurSchau) { d.vorschau = artwork(D, 480); return d; } var alt = S.out; d.svgHintergrund = svgText(D, true); S.out = 'ohne'; try { d.svg = svgText(D); } finally { S.out = alt; } return d;
