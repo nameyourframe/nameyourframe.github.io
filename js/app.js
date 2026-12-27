@@ -79,7 +79,7 @@
   function loadShape() { if ((S.shape === 'eigene' || S.shape === 'text') && S.custom) { R.s = S.custom; return Promise.resolve(R.s); } var id = S.shape; return SHAPES.need(id).then(function (s) { if (S.shape === id) { R.s = s; S.shape = s.id; } return s; }); }
   function isCloth() { return prod(S.product).art === 'kleidung'; }
   function form() { return { rot: isCloth() ? 0 : S.rot, tilt: S.tilt, flip: S.flip, stretch: S.stretch, grow: S.grow }; }
-  function own() { return S.words.filter(function (w) { return w.t.trim(); }); }
+  function own() { return S.words.filter(function (w) { return w.t.trim() && !Sperre.treffer(w.t); }); }
   /* Farbe eines Namens: selbst gewählt oder nach Größe aus dem Muster */
   function farbe(w) { return w.f && w.c ? w.c : S['t' + w.p]; }
   function schrift(w) { return w.s || S.font; }
@@ -393,7 +393,7 @@
   /* Eigenes Wort als Form */
   function wordFonts() { var b = $('#wortschriften'); if (!b.children.length) Motif.formFonts.forEach(function (f) { b.appendChild(el('label', {}, '<input type="radio" name="wf" data-k="wf" value="' + f[0] + '"><span style="font-family:\'W-' + f[0] + '\',Figtree">' + esc(f[1]) + '</span>')); }); }
   function loadWordFonts() { if (loadWordFonts.done) return; loadWordFonts.done = 1; Motif.formFonts.forEach(function (f) { new FontFace('W-' + f[0], 'url(fonts/' + f[0] + '.ttf)').load().then(function (x) { document.fonts.add(x); }).catch(function () {}); }); }
-  var wordT; function takeWord(now) { var t = S.wt.trim(); if (!t) { if (now) $('#textform').focus(); return; } clearTimeout(wordT); wordT = setTimeout(function () { Motif.textShape({ t: S.wt, f: S.wf, b: S.wb, s: S.ws }).then(function (s) { if (!s) return; S.custom = s; S.shape = 'text'; R.s = s; S.fotoInForm = false; S.variant = 'kontur'; S.va = 1; suitProduct(); autoPrint(); S.fw = true; welten.k = ''; platzhalter(); changed(true); }).catch(function (e) { $('#bildunterschrift').textContent = e.message; }); }, now ? 0 : 320); }
+  var wordT; function takeWord(now) { var t = S.wt.trim(); if (!t) { if (now) $('#textform').focus(); return; } if (Sperre.treffer(t)) { $('#bildunterschrift').textContent = 'Dieser Ausdruck ist gesperrt und wird nicht gezeichnet.'; return; } clearTimeout(wordT); wordT = setTimeout(function () { Motif.textShape({ t: S.wt, f: S.wf, b: S.wb, s: S.ws }).then(function (s) { if (!s) return; S.custom = s; S.shape = 'text'; R.s = s; S.fotoInForm = false; S.variant = 'kontur'; S.va = 1; suitProduct(); autoPrint(); S.fw = true; welten.k = ''; platzhalter(); changed(true); }).catch(function (e) { $('#bildunterschrift').textContent = e.message; }); }, now ? 0 : 320); }
   function wordLive() { return S.shape === 'text' || /^w-/.test(S.shape); }
   $('#textform').addEventListener('input', function () { S.wt = this.value; if (S.wt.trim()) takeWord(); }); $('#textformknopf').onclick = function () { S.wt = $('#textform').value; if (!S.wt.trim()) { $('#textform').focus(); return; } takeWord(true); konturFertig(); };
   $('#formzurueck').onclick = function () { resetForm(); changed(true); };
@@ -450,7 +450,7 @@
   ul().addEventListener('focusout', function () { clearTimeout(tippEnde); tippEnde = setTimeout(function () { var a = document.activeElement; if (!a || !a.closest || !a.closest('#namenliste') || a.type !== 'text') tippAnsicht(false); }, 160); });
   /* beim Tippen sofort zeigen, was geschrieben wird */
   function tippen() { clearTimeout(tippen.t); tippen.t = setTimeout(function () { tippen.an = true; changed(true); tippen.an = false; }, 50); }
-  function count() { var a = own().length; $('#nameweniger').hidden = S.words.length < 2; $('#namenzahl2').textContent = a ? a : ''; $('#namenzahl').textContent = !a ? 'Grau ist ein Beispiel. Schreib einfach los.' : a === 1 ? 'Ein Name füllt die ganze Form.' : a + ' Namen'; }
+  function count() { var a = own().length, zu = S.words.some(function (w) { return Sperre.treffer(w.t); }); $('#nameweniger').hidden = S.words.length < 2; $('#namenzahl2').textContent = a ? a : ''; $('#namenzahl').classList.toggle('gesperrt', zu); $('#namenzahl').textContent = zu ? 'Dieser Ausdruck ist gesperrt und wird nicht gezeichnet.' : !a ? 'Grau ist ein Beispiel. Schreib einfach los.' : a === 1 ? 'Ein Name füllt die ganze Form.' : a + ' Namen'; }
   /* Schriftfarben: nach Größe, eine für alle oder bunt aus der Palette */
   function spread(how, eine) {
     var l = S.words, pal = how === 'bunt' ? palette() : null; S.vt = how; S.bunt = how === 'bunt';

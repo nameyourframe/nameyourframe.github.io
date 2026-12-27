@@ -23,12 +23,12 @@
 <script>(function(){var d=document.documentElement,q=location.search;if(/[?&]handy/.test(q)&&window.top!==window)d.classList.add('handy');if(/[?&]direkt/.test(q)){history.replaceState(null,'',location.pathname+q.replace(/([?&])direkt&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if((!location.hash||location.hash==='#start')&&location.protocol!=='file:'&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mit-film')})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/dela-gothic-one-400.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=31">
-<link rel="stylesheet" href="css/studio.css?v=31">
+<link rel="stylesheet" href="css/style.css?v=32">
+<link rel="stylesheet" href="css/studio.css?v=32">
 </head>
 <body>
 <div id="startfilm"></div>
-<script src="js/startfilm.js?v=31"></script>
+<script src="js/startfilm.js?v=32"></script>
 <a class="skip" href="#inhalt">Skip to content</a>
 <div class="hinweis-datei" id="dateihinweis" hidden>You opened this page directly as a file. The generator only runs from a web address, for example on GitHub Pages. The file README.md explains how to do that.</div>
 
@@ -357,9 +357,9 @@
   <h1>Terms of use</h1>
   <p>As of December 27, 2026</p>
   <h2>1. Who is behind this</h2><p>NameYourFrame is a service by Max Kober. Address and e-mail are in the <a href="#impressum">legal notice</a>. These terms apply when you create a design with NameYourFrame. You confirm them with a checkmark before ordering or saving. Designing and the draft with the dart are free. The original without the dart costs money. The terms of sale, which you see before paying, apply to it as well.</p>
-  <h2>2. What NameYourFrame does</h2><p>NameYourFrame is a tool that runs in your browser. Your names, images and finished designs stay on your device. I never see them, I do not store them and I do not publish them. That is why I cannot check them either. I do not sell prints.</p>
+  <h2>2. What NameYourFrame does</h2><p>NameYourFrame is a tool that runs in your browser. While you design, your names, pictures and designs stay on your device. I do not see them and therefore cannot check them. Only when you order an original is the finished design sent to the order server so that it can create the files. I do not sell prints.</p>
   <h2>3. What you are responsible for</h2><p>You decide which names, texts and images you use and what you do with the finished design. Only use content for which you have the necessary rights or whose use is permitted by law. Pay special attention to:</p>
-  <ul><li>Logos, brands and club crests</li><li>characters and images from movies, series, games and comics</li><li>other people’s photos, works of art, book and album covers</li><li>photos and names of other people</li></ul>
+  <ul><li>Logos, brands and club crests</li><li>characters and images from movies, series, games and comics</li><li>other people’s photos, works of art, book and album covers</li><li>photos and names of other people</li><li>banned symbols and slogans, the site blocks well-known ones</li></ul>
   <p>You may not use NameYourFrame for content that breaks the law or degrades other people.</p>
   <h2>4. Printing privately, selling, showing</h2><p>Single prints for your private use can be allowed even with protected content. If you want to sell a design, advertise with it or show it in public, you usually need permission from the rights holders for protected content. Clarify this first. A print shop may refuse an order.</p>
   <h2>5. What is protected about NameYourFrame</h2><p>Name, logo, texts, design, program code, film and the edited silhouettes of this page belong to Max Kober, unless they are under the licenses of others. You may have your finished design printed, give it away and show it. Section 4 applies here too.</p>
@@ -410,39 +410,43 @@
 <div id="ansicht-datenschutz" class="ansicht text" hidden>
   <h1>Privacy</h1>
   <h2>Controller</h2><p>Max Kober, Hintere Buchwiese 7, 57586 Weitefeld, Germany, <a href="mailto:mkober2008@web.de">mkober2008@web.de</a></p>
-  <h2>The essentials</h2><ul><li>There is no account and no sign-up.</li><li>I see neither your names nor your photos or designs.</li><li>There are no cookies, no ads and no profiles.</li></ul>
+  <h2>The essentials</h2><ul><li>There is no account and no sign-up.</li><li>While you design, I see neither your names nor your photos or designs.</li><li>There are no cookies, no ads and no profiles.</li></ul>
   <h2>Your input stays on your device</h2><p>Names, photos and designs are processed only in your browser. They are not transmitted and not stored on a server. This also applies to the face points used to draw eyes, nose, mouth and ears. They only serve the drawing and are not used to identify anyone.</p>
+  <h2>If you order an original</h2><p>Only when you place an order is the finished design sent to the order server, which creates your files from it. Which details are processed and when they are deleted is explained in the order information you see before paying. Orders are not open yet.</p>
   <h2>Remembering a draft</h2><p>Your draft is only kept while the browser tab is open. It is in the session storage of your browser and disappears when you close the tab. If you want to continue later, set the checkmark. Then it stays on this device until you delete it. Photos are not included.</p><p><label class="haken"><input type="checkbox" data-merken><span>Remember draft on this device</span></label></p><p><button type="button" class="knopf rand" id="entwurfloeschen">Delete draft now</button> <span id="geloescht" role="status"></span></p><p>So that the page also starts without a connection, the browser stores its files, and after your first own photo also the cutout model. If the model fails on your device, the browser remembers that and uses the smaller one next time. None of this contains information about you.</p>
   <h2>Opening the page</h2><p>The page is hosted on GitHub Pages, a service of GitHub Inc., USA. When you open it, GitHub processes your IP address to deliver the page and keep the service secure. The legal basis is Article 6 (1) (f) GDPR, the legitimate interest in providing the page securely and reliably. Data may be transferred to the USA. According to its own statement GitHub is certified under the EU-US Data Privacy Framework. Details are in the <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
   <div id="zaehleraus"><h2>No statistics</h2><p>The page does not count visits and does not include any third-party services. All fonts are loaded from the page itself.</p></div>
   <div id="zaehleran" hidden><h2>Counting without personal data</h2><p>I only want to know two things: how often the page is opened and which shapes and products are saved most often. For this I use GoatCounter by Martin Tournoij, Ireland. According to the provider the servers are in the EU.</p><ul><li><b>Transmitted:</b> “page opened” or for example “saved: guitar, poster, PNG”.</li><li><b>Never transmitted:</b> what you type, your photo or your design.</li><li>No cookies are set and nothing is stored on your device. Your IP address is technically required for the transmission, but according to the provider it is not stored.</li><li>If your browser sends “Do Not Track” or “Global Privacy Control”, nothing is counted at all.</li></ul><p>The legal basis is Article 6 (1) (f) GDPR, the legitimate interest in developing the service in a sensible way. You can object to the counting here, it then stays off as long as this tab is open:  <button type="button" class="linkknopf" id="zaehlernein">Do not count</button> <span id="zaehlerstand" role="status"></span></p><p>More about this: <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">privacy at GoatCounter</a>.</p></div>
+  <h2>If you write to me</h2><p>If you e-mail me, I use your address and your message only to reply. The legal basis is Article 6(1)(b) or (f) GDPR. The mailbox is hosted by WEB.DE, a service of 1&amp;1 Mail &amp; Media GmbH in Germany. Once everything is settled, I delete the message unless I have to keep it.</p>
   <h2>Your rights</h2><p>You have the right to information, correction, deletion, restriction of processing and objection, and the right to complain to a data protection authority. In Rhineland-Palatinate this is the State Commissioner for Data Protection and Freedom of Information.</p>
+  <h2>Your right to object</h2><p>If I process data on the basis of a legitimate interest, you can object at any time on grounds relating to your particular situation. An e-mail to mkober2008@web.de is enough.</p>
 </div>
 </main>
 
 <footer class="fuss"><p>© 2026 Max Kober. <a href="#ki">Rooms and people are made with AI.</a></p><nav aria-label="Legal"><button type="button" class="linkknopf" id="filmnochmal">Watch the intro</button><a href="#nutzungsbedingungen">Terms of use</a><a href="#ki">AI notes</a><a href="#impressum">Legal notice</a><a href="#datenschutz">Privacy</a></nav></footer>
 
-<script src="js/vendor/opentype.min.js?v=31"></script>
-<script src="js/vendor/fflate.js?v=31"></script>
-<script src="js/formen.js?v=31"></script>
-<script src="js/shapes.js?v=31"></script>
-<script src="js/kontur.js?v=31"></script>
-<script src="js/schriftzug.js?v=31"></script>
-<script src="js/motif.js?v=31"></script>
-<script src="js/export.js?v=31"></script>
-<script src="js/scene.js?v=31"></script>
-<script src="js/core.js?v=31"></script>
-<script src="js/ideen.js?v=31"></script>
-<script src="js/farben.js?v=31"></script>
-<script src="js/grund.js?v=31"></script>
-<script src="js/gesicht.js?v=31"></script>
-<script src="js/eigen.js?v=31"></script>
-<script src="js/buehne.js?v=31"></script>
-<script src="js/pfeil.js?v=31"></script>
-<script src="js/schutz.js?v=31"></script>
-<script src="js/zaehler.js?v=31"></script>
-<script src="js/kasse.js?v=31" data-server=""></script>
-<script src="js/en.js?v=31"></script>
-<script src="js/app.js?v=31"></script>
+<script src="js/vendor/opentype.min.js?v=32"></script>
+<script src="js/vendor/fflate.js?v=32"></script>
+<script src="js/formen.js?v=32"></script>
+<script src="js/shapes.js?v=32"></script>
+<script src="js/kontur.js?v=32"></script>
+<script src="js/schriftzug.js?v=32"></script>
+<script src="js/motif.js?v=32"></script>
+<script src="js/export.js?v=32"></script>
+<script src="js/scene.js?v=32"></script>
+<script src="js/core.js?v=32"></script>
+<script src="js/ideen.js?v=32"></script>
+<script src="js/farben.js?v=32"></script>
+<script src="js/grund.js?v=32"></script>
+<script src="js/gesicht.js?v=32"></script>
+<script src="js/eigen.js?v=32"></script>
+<script src="js/buehne.js?v=32"></script>
+<script src="js/pfeil.js?v=32"></script>
+<script src="js/schutz.js?v=32"></script>
+<script src="js/zaehler.js?v=32"></script>
+<script src="js/kasse.js?v=32" data-server=""></script>
+<script src="js/sperre.js?v=32"></script>
+<script src="js/en.js?v=32"></script>
+<script src="js/app.js?v=32"></script>
 </body>
 </html>

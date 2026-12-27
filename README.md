@@ -12,6 +12,7 @@ Alle Texte stehen in `index.html` (englisch in `en.html`, verbindlich ist die de
 
 ## Schutz der Motive
 
+- `js/sperre.js` sperrt bekannte verbotene Parolen. Sie werden nicht gezeichnet.
 - `js/pfeil.js` zeichnet einen Dartpfeil mit Schild über jede Vorschau, jede Szene und den gespeicherten Entwurf. Darunter fehlen die Namen wirklich, die Stelle lässt sich also nicht freilegen.
 - Das vollständige Motiv entsteht erst für die Bestellung und geht dann an den Bestellserver.
 - Die längste Seite des Motivs hat in der Vorschau höchstens 1000 Pixel (`SCHARF` in `js/app.js`).
