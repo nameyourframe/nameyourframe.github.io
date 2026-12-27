@@ -273,3 +273,6 @@ progress{width:100%;margin-top:12px}
 @media (min-width:1100px){.namenbox .namenliste{flex:0 1 auto;container-type:inline-size}.namenliste li{height:clamp(46px,6.4dvh,62px)}}
 #entwurf{margin-top:10px}
 .namenfuss [hidden]{display:none}.namenfuss:has(#nameweniger[hidden]){grid-template-columns:1fr 1fr}
+
+/* Ein einziger Name: das Feld nutzt die ganze Breite, die Knöpfe stehen darunter */
+@media (min-width:1100px){.kompakt .namenliste li:only-child{height:auto;grid-template-columns:minmax(0,1fr) 34px;grid-template-rows:54px 48px;gap:6px 6px;padding-right:0}.kompakt .namenliste li:only-child input[type=text]{grid-column:1/-1;grid-row:1}.kompakt .namenliste li:only-child .nkreihe{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(3,1fr);height:100%}.kompakt .namenliste li:only-child .nk{width:100%}.kompakt .namenliste li:only-child .minus{grid-column:2;grid-row:2}}
