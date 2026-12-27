@@ -1,29 +1,8 @@
-/* NameYourFrame – Schutz und Kennzeichnung: verwaschene Stelle in jeder Vorschau, KI-Zeichen in Szenen, Hinweise in Bilddateien */
+/* NameYourFrame – Kennzeichnung und Abdeckung: KI-Zeichen in Szenen, Hinweise in Bilddateien, verdeckte Vorschau. Der Farbklecks steht in klecks.js */
 (function (root) {
   'use strict';
   var WORT = 'NameYourFrame', FONT = "Dela,'Archivo Black',Arial Black,sans-serif";
   function mk(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
-  /* Kopierschutz der Vorschau: Unten rechts im Motiv ist die Füllung verwaschen, als wäre Wasser darübergelaufen. Die Kontur bleibt ganz.
-     Der Bereich entsteht aus wenigen Bildpunkten. Was dort stand, enthält die Vorschau nicht mehr, ein Programm kann es also nicht scharf rechnen, nur erfinden.
-     Lage und Form hängen am Motiv und ändern sich nicht. Mehrere Bildschirmfotos zeigen deshalb nichts Neues. K = Raster der Form (siehe kaesten in app.js). */
-  var TEIL = 0.27; // Anteil der Form, der verwaschen ist
-  function bereich(K) {
-    if (K.r) return K.r; var P = [], i, j, c = mk(K.W, K.H), x = c.getContext('2d'), d = x.createImageData(K.W, K.H); function wert(i, j) { return 0.62 * i / K.W + 0.78 * j / K.H + 0.022 * Math.sin(i / K.W * 13 + 1) + 0.018 * Math.sin(j / K.H * 17); }
-    for (j = 0; j < K.H; j++) for (i = 0; i < K.W; i++) if (K.a[j * K.W + i]) P.push(wert(i, j)); P.sort(function (a, b) { return a - b; }); var t = P.length ? P[Math.floor(P.length * (1 - TEIL))] : 9;
-    for (j = 0; j < K.H; j++) for (i = 0; i < K.W; i++) { var q = Math.max(0, Math.min(1, (wert(i, j) - t + 0.03) / 0.06)); d.data[(j * K.W + i) * 4 + 3] = 255 * q * q * (3 - 2 * q); } x.putImageData(d, 0, 0); return (K.r = c);
-  }
-  /* nur die verwaschene Stelle, passend zu dem Motiv auf der Leinwand c */
-  function fleck(c, X, Y, w, h, F, K) {
-    var W = c.width, H = c.height, M = Math.max(w, h), g = M / 26, e = mk(Math.max(2, w / g + 2), Math.max(2, h / g + 2)), y = e.getContext('2d'), z = mk(W, H), x = z.getContext('2d'), grund = /^#[0-9a-f]{6}$/i.test((F || [])[0] || '') ? F[0] : '#17161b', i, n = 90;
-    y.fillStyle = grund; y.fillRect(0, 0, e.width, e.height); y.imageSmoothingQuality = 'high'; var m = mk(w / 6, h / 6), v = m.getContext('2d'); v.imageSmoothingQuality = 'high'; v.drawImage(c, X, Y, w, h, 0, 0, m.width, m.height); y.drawImage(m, 0, 0, m.width, m.height, 0, 0, w / g, h / g);
-    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; var t = mk(w, h), u = t.getContext('2d'); u.imageSmoothingQuality = 'high'; u.drawImage(e, 0, 0, w / g, h / g, 0, 0, t.width, t.height);
-    /* Wellen: Zeilen gegeneinander verschieben */
-    for (i = 0; i < n; i++) { var a = i / n, s = Math.sin(a * 46) * M * 0.011 + Math.sin(a * 19 + 2) * M * 0.014; x.drawImage(t, 0, a * t.height, t.width, t.height / n + 1, X + s, Y + a * h, w, h / n + 1); }
-    /* helle Schlieren wie auf nassem Papier */
-    x.globalAlpha = 0.16; x.strokeStyle = '#ffffff'; x.lineWidth = M * 0.007; x.lineCap = 'round'; for (i = 0; i < 16; i++) { var b = Y + h * (i + 0.5) / 16; x.beginPath(); for (var k = 0; k <= 40; k++) { var px = X + w * k / 40, py = b + Math.sin(k * 0.55 + i * 1.7) * M * 0.012; k ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); } x.globalAlpha = 1;
-    x.globalCompositeOperation = 'destination-in'; x.imageSmoothingQuality = 'high'; x.drawImage(bereich(K), X, Y, w, h); x.drawImage(c, 0, 0); return z;
-  }
-  function auf(c, X, Y, w, h, F, K) { if (!K) return c; var z = fleck(c, X, Y, w, h, F, K), x = c.getContext('2d'); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-atop'; x.drawImage(z, 0, 0); x.restore(); return c; }
   /* KI-Zeichen fest ins Bild setzen, unten in der Mitte: So bleibt es auch, wenn jemand die Seiten abschneidet */
   function ki(c, text) {
     var x = c.getContext('2d'), k = Math.max(c.width, c.height) / 1000, h = 34 * k, r = 16 * k, EN = document.documentElement.lang === 'en', K = EN ? 'AI' : 'KI', t = text === undefined ? (EN ? 'Scene made with AI' : 'Szene mit KI erzeugt') : text; x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.textBaseline = 'middle';
@@ -46,5 +25,5 @@
   document.addEventListener('pointerdown', function () { if (document.documentElement.classList.contains('verdeckt')) verdeckt(false); }, true);
   document.addEventListener('keydown', function (e) { var k = (e.key || '').toLowerCase(); if (k === 'printscreen' || (e.metaKey && e.shiftKey) || ((e.ctrlKey || e.metaKey) && (k === 'p' || k === 's')) || (e.ctrlKey && e.shiftKey && k === 's')) { verdeckt(true, 2500); if (k === 's' && !e.shiftKey && (e.ctrlKey || e.metaKey)) e.preventDefault(); } }, true);
   document.addEventListener('keyup', function (e) { if (e.key === 'PrintScreen') verdeckt(true, 2500); }, true); window.addEventListener('beforeprint', function () { verdeckt(true, 2500); });
-  root.Schutz = { fleck: fleck, auf: auf, ki: ki, jpg: jpg, mk: mk };
+  root.Schutz = { ki: ki, jpg: jpg, mk: mk };
 })(window);

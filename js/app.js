@@ -40,7 +40,7 @@
   var ALLE = ['produkt', 'namen', 'kontur', 'farben', 'anordnung', 'datei', 'alle'], SICHT = { produkt: 'szene', namen: 'motiv', kontur: 'motiv', farben: 'motiv', anordnung: 'motiv', datei: 'szene' };
   var ALT = { groesse: 'produkt', person: 'produkt', form: 'kontur', szene: 'datei' };
   function fertig() { return S.step === 'datei' || S.step === 'anordnung'; }
-  var MIN = 3, MAXW = 150, FELDER = 10;
+  var MIN = 1, MAXW = 150, FELDER = 1, BEISPIEL = 'Romanes eunt domus';
 
   /* ---------- Zustand ---------- */
   function felder(n) { var l = []; for (var i = 0; i < n; i++) l.push({ t: '', p: i < 2 ? 1 : i < 5 ? 2 : 3 }); return l; }
@@ -62,7 +62,7 @@
     S.words = S.words.map(function (w) { var o = { t: w.t || '', p: w.p || 3 }; if (w.c && w.f) { o.c = w.c; o.f = 1; } if (w.s && Motif.fonts.some(function (f) { return f.id === w.s; })) o.s = w.s; return o; }); if (S.bgMode === 'bild') S.bgMode = 'farbe'; if (S.out === 'bild') S.out = S.product === 'poster' || S.product === 'leinwand' ? 'farbe' : 'ohne'; S.textImg = S.fotoInForm = false;
     if ((S.shape === 'eigene' || S.shape === 'text') && !S.custom) S.shape = 'baum'; if (S.shape !== 'eigene' && S.shape !== 'text' && !SHAPES.get(S.shape)) S.shape = 'baum';
   } catch (e) { S = defaults(); }
-  if (ALLE.indexOf(S.step) < 0) S.step = 'produkt'; if (S.words.length < MIN) S.words = S.words.concat(felder(FELDER).slice(S.words.length));
+  if (ALLE.indexOf(S.step) < 0) S.step = 'produkt'; if (!own().length) S.words = felder(FELDER); if (S.file !== 'pngbg') S.file = 'pngbg'; S.crop = 'format';
   var saveT; function save() { clearTimeout(saveT); saveT = setTimeout(sichern, 400); }
   function sichern() { var j = JSON.stringify(S); try { sessionStorage.setItem('nameyourframe', j); } catch (e) {} try { if (S.merken) localStorage.setItem('nameyourframe', j); else localStorage.removeItem('nameyourframe'); } catch (e) {} }
   /* Rückgängig und Wiederholen */
@@ -83,10 +83,10 @@
   /* Farbe eines Namens: selbst gewählt oder nach Größe aus dem Muster */
   function farbe(w) { return w.f && w.c ? w.c : S['t' + w.p]; }
   function schrift(w) { return w.s || S.font; }
-  /* Vorschläge in den leeren Feldern: Vornamen, bei Musik und Sport ausgedachte Namen, die zum Motiv passen */
-  function vorschlag() { var s = shape(), l = Ideen.lists[S.liste] || Ideen.lists[Ideen.listFor(s)] || Ideen.lists.namen, a = l.words.concat(Ideen.lists.namen.words), o = [], da = {}; a.forEach(function (w) { if (!da[w.t]) { da[w.t] = 1; o.push(w.t); } }); return o; }
-  /* Solange nichts Eigenes eingetragen ist, stehen die grauen Vorschläge im Motiv. Mit dem ersten Buchstaben verschwinden sie */
-  function words() { var l = own(); if (l.length) return l; var v = vorschlag(); return S.words.map(function (w, i) { return { t: v[i % v.length], p: w.p, c: w.c, f: w.f, s: w.s }; }).slice(0, v.length); }
+  /* Beispiel im ersten Feld. Es füllt auch die Form, bis ein eigener Name dasteht */
+  function vorschlag() { return [BEISPIEL]; }
+  /* Solange nichts Eigenes eingetragen ist, steht das graue Beispiel im Motiv. Ein einzelner Name füllt die Form allein, groß, mittel und klein */
+  function words() { var l = own(), w = l[0] || S.words[0], n = l.length ? w.t : BEISPIEL; if (l.length > 1) return l; return [1, 2, 3].map(function (p) { return { t: n, p: Math.max(w.p, p), c: w.c, f: w.f, s: w.s }; }).filter(function (q, i, L) { return !i || q.p !== L[i - 1].p; }); }
   function palette() { return Ideen.palette(S.bg1, Ideen.looks.concat(Ideen.muster).filter(function (q) { return q.id === S.look; })[0]); }
   function cfg() { return { shape: shape(), form: form(), det: S.det, detW: S.detW, bogen: S.bogen, words: words().map(function (w) { return { text: w.t, p: w.p, font: w.s && w.s !== S.font ? w.s : undefined }; }), font: S.font, bold: S.bold, italic: S.italic, upper: S.upper, gap: S.gap, repeat: S.repeat, richtung: S.richtung, seed: S.seed }; }
   function sigOf() { var c = cfg(), s = c.shape; return JSON.stringify([s.id, s.id === 'eigene' || s.id === 'text' ? [s.out[0].length, s.out[0].slice(0, 90), s.w, s.h, (s.b || '').length, (s.gf || []).length, s.gf && s.gf[0] ? s.gf[0].d.slice(0, 40) + s.gf[s.gf.length - 1].d.slice(0, 40) : 0] : 0, c.form, s.a.length || s.b || s.l.length ? [c.det, c.detW] : 0, s.bahn ? c.bogen : 0, c.words, c.font, c.bold, c.italic, c.upper, c.gap, c.repeat, c.richtung, c.seed]); }
@@ -138,7 +138,7 @@
     anleitung();
   }
   /* ---------- Anleitung: Film und Bilder ---------- */
-  var BILDER = [['Produkt öffnen', 'Tipp auf „Produkt“. Leinwand, Poster, Acrylglas, Metall oder Shirt stehen zur Wahl.', 'Hand tippt auf die Kachel Poster', 'produkt'], ['Format und Hintergrund', 'Jede Zeile klappt auf und wieder zu. Rechts steht, was gerade gewählt ist.', 'Hand tippt auf die Zeile Hintergrund', 'produkt'], ['Namen eintippen', 'Mindestens drei. Schriftart, Schriftgröße und Schriftfarbe stehen in jeder Zeile.', 'Hand tippt in das Namensfeld', 'namen'], ['Kontur wählen', 'Erst das Thema, dann das Motiv. Mit den Pfeilen blätterst Du weiter.', 'Hand tippt auf den Pfeil neben den Themen', 'kontur'], ['Eigenes Foto', 'Foto hochladen, die Silhouette entsteht von selbst.', 'Aus einem Foto wird eine Silhouette', 'kontur'], ['Farben', '60 fertige Farben aus Epochen, Kunst und Musik. Darunter mischst Du selbst.', 'Hand tippt auf eine Farbvorlage', 'farben'], ['Anordnung', 'Klar, Kontur oder Mosaik. Die Schrift läuft horizontal, vertikal oder in beide Richtungen.', 'Hand tippt auf die Anordnung Mosaik', 'anordnung'], ['Druckdatei speichern', 'Haken setzen, PNG oder SVG laden und an Deine Druckerei schicken.', 'Hand tippt auf PNG speichern', 'datei']];
+  var BILDER = [['Produkt öffnen', 'Tipp auf „Produkt“. Leinwand, Poster, Acrylglas, Metall oder Shirt stehen zur Wahl.', 'Hand tippt auf die Kachel Poster', 'produkt'], ['Format und Hintergrund', 'Jede Zeile klappt auf und wieder zu. Rechts steht, was gerade gewählt ist.', 'Hand tippt auf die Zeile Hintergrund', 'produkt'], ['Namen eintippen', 'Ein Name genügt. Schriftart, Schriftgröße und Schriftfarbe stehen in jeder Zeile.', 'Hand tippt in das Namensfeld', 'namen'], ['Kontur wählen', 'Erst das Thema, dann das Motiv. Mit den Pfeilen blätterst Du weiter.', 'Hand tippt auf den Pfeil neben den Themen', 'kontur'], ['Eigenes Foto', 'Foto hochladen, die Silhouette entsteht von selbst.', 'Aus einem Foto wird eine Silhouette', 'kontur'], ['Farben', '60 fertige Farben aus Epochen, Kunst und Musik. Darunter mischst Du selbst.', 'Hand tippt auf eine Farbvorlage', 'farben'], ['Anordnung', 'Klar, Kontur oder Mosaik. Die Schrift läuft horizontal, vertikal oder in beide Richtungen.', 'Hand tippt auf die Anordnung Mosaik', 'anordnung'], ['Original bestellen', 'Haken setzen, bestellen, bezahlen. Dateien und Rechnung kommen per Mail.', 'Hand tippt auf Original bestellen', 'datei']];
   function anleitung() {
     $$('[data-bilder]').forEach(function (o) { o.innerHTML = BILDER.map(function (b, i) { return '<li data-nr="' + (i + 1) + '" data-s="' + b[3] + '"><img src="img/anleitung/' + (EN ? 'en-' : '') + (i + 1) + '.webp" alt="' + esc(b[2]) + '" loading="lazy" width="760" height="760"><h4><b>' + (i + 1) + '</b><span>' + b[0] + '</span></h4><p>' + b[1] + '</p></li>'; }).join(''); });
     $$('[data-film]').forEach(function (k) {
@@ -191,15 +191,17 @@
   breit.addEventListener('change', function () { if (breit.matches && S.step === 'namen') { go('studio'); } plaetze(); kategorien(); vorschau(R.vor); });
   /* Schmale Fenster: Die Vorschau ist eingeklappt, die gelbe Leiste zeigt ein kleines Bild davon */
   function zu() { return !breit.matches && !R.vor && !document.documentElement.classList.contains('vollbild'); }
-  function vorschau(an) { R.vor = !!an; $('#studio').classList.toggle('vzu', !R.vor); var b = $('#vorschauknopf'); b.setAttribute('aria-expanded', String(R.vor)); $('#vorschautext').textContent = R.vor ? 'Vorschau ausblenden' : 'Vorschau anzeigen'; if (shape()) { stage.stop(); redraw(false); } }
-  $('#vorschauknopf').onclick = function () { vorschau(!R.vor); };
+  function vorschau(an) { R.vor = !!an; $('#studio').classList.toggle('vzu', !R.vor); var b = $('#vorschauknopf'); b.setAttribute('aria-expanded', String(R.vor)); leiste(); if (shape()) { stage.stop(); redraw(false); } }
+  /* „Vorschau anzeigen“ und „Vorschau ausblenden“ stehen an derselben Stelle. In der großen Ansicht führt der Knopf dort zurück */
+  function leiste() { var g = document.documentElement.classList.contains('vollbild'); $('#vorschautext').textContent = g ? 'Zurück' : R.vor ? 'Vorschau ausblenden' : 'Vorschau anzeigen'; }
+  $('#vorschauknopf').onclick = function () { if (document.documentElement.classList.contains('vollbild')) vollbild(false); else vorschau(!R.vor); };
   /* Tablet: Platz genug, die Vorschau steht von Anfang an offen */
   var tafel = matchMedia('(min-width:600px) and (max-width:1099px) and (min-height:501px)'); tafel.addEventListener('change', function () { vorschau(tafel.matches); }); if (tafel.matches) setTimeout(function () { vorschau(true); }, 0);
   var miniT; function mini(D) {
     clearTimeout(miniT); miniT = setTimeout(function () {
       if (!zu()) return; var c = $('#minibild'), t = document.createElement('canvas'); t.width = c.width; t.height = c.height; var fertigMini = function () { c.getContext('2d').drawImage(t, 0, 0); };
       if (R.view === 'szene') { var o = sceneOpts(D); o.art = artwork(D, 700); var P = Scene.printRect(o), f = Scene.fit(o, t.width, t.height), b = f.base, k = Math.min(t.height / (P.h * 1.35), Math.max(f.k, t.width / b.w)), w = t.width / k, h = t.height / k, X = Math.max(b.x, Math.min(b.x + b.w - w, P.x + P.w / 2 - w / 2)), Y = Math.max(b.y, Math.min(b.y + b.h - h, P.y + P.h / 2 - h / 2)); Scene.paint(t, o, { k: k, x: X, y: Y }).then(fertigMini, function () {}); }
-      else { var v = motifView(D), q = v.fit(t.width, t.height); v.paint(t, q); fertigMini(); }
+      else { var v = motifView(D, true), q = v.fit(t.width, t.height); v.paint(t, q); fertigMini(); }
     }, 60);
   }
   /* Szenen und Größen auf schmalen Fenstern: immer zwei, mit Pfeilen vor und zurück */
@@ -238,10 +240,13 @@
     $$('.schritt').forEach(function (s) {
       var k = s.dataset.s, on = k === n, b = $('.hauptkopf button', s), l = $('.hauptleib', s), war = !l.hidden; b.setAttribute('aria-expanded', String(on)); s.classList.toggle('offen', on); s.classList.toggle('dran', !on && k === dran); l.hidden = !on;
       if (on && !war) { l.classList.toggle('rein', !!wechsel); var u = k === 'produkt' ? (!S.pw ? 'produktart' : '') : UNTER[k]; $$('details.unter', l).forEach(function (d) { d.open = d.dataset.u === u; }); }
-    }); $('.fussleiste').hidden = n === 'alle' || (n === 'produkt' && !S.pw);
+    }); fuss(n);
   }
+  /* Fußleiste auf schmalen Fenstern: links immer zurück, rechts der nächste Punkt */
+  var FOLGE = ALLE.slice(0, 6), PUNKT = { produkt: 'Produkt', namen: 'Namen', kontur: 'Kontur', farben: 'Farben', anordnung: 'Anordnung', datei: 'Druckdatei' };
+  function fuss(n) { var nx = FOLGE[FOLGE.indexOf(n) + 1], f = $('#fertigknopf'); $('#menueknopf').textContent = n === 'alle' ? 'Startseite' : 'Menü'; f.hidden = n === 'alle' || !nx || (n === 'produkt' && !S.pw); if (nx) { f.textContent = 'Weiter: ' + T(PUNKT[nx]); f.dataset.n = nx; } }
   $$('.hauptkopf button').forEach(function (b) { var n = b.id.slice(2); b.onclick = function () { auf(S.step === n ? '' : n); }; });
-  $('#fertigknopf').onclick = function () { auf(''); };
+  $('#fertigknopf').onclick = function () { auf(this.dataset.n); }; $('#menueknopf').onclick = function () { if (S.step === 'alle') go('start'); else auf(''); };
   /* Unterpunkte: immer nur einer offen */
   $$('details.unter').forEach(function (d) { d.addEventListener('toggle', function () {
     if (!d.open) return; $$('details.unter[open]', d.parentNode).forEach(function (o) { if (o !== d) o.open = false; }); var u = d.dataset.u; if (u === 'raum' || u === 'groesse') { blattZu(); blattStand(); if (isCloth() && current()) sizes(current()); } if (u === 'raum' || u === 'groesse' || u === 'person') { if (R.view !== 'szene') { R.view = 'szene'; sync(); redraw(true); } }
@@ -250,7 +255,6 @@
   function unter(u) { var d = $('details.unter[data-u=' + u + ']'); if (d) d.open = true; }
   /* Alle Anordnungen berechnen oder nur die schnelle Vorschau */
   function anordnen() { if (fertig()) { if (!R.res || R.sig !== sigOf()) { thumbs(); generate(); } else { redraw(); thumbs(); } } else ensureLive(); }
-  $('#zudennamen').onclick = function () { auf('namen'); };
   $('#listeauf').onclick = function () { var f = $('#listenfach'); f.hidden = !f.hidden; this.setAttribute('aria-expanded', String(!f.hidden)); if (!f.hidden) $('#listenfeld').focus({ preventScroll: true }); };
   function listeZu() { $('#listenfach').hidden = true; $('#listeauf').setAttribute('aria-expanded', 'false'); }
 
@@ -399,7 +403,7 @@
   /* Ein neues Feld übernimmt Schrift und Farbe vom Feld davor */
   function blank() { var v = S.words[S.words.length - 1], n = S.words.length, w = { t: '', p: n < 2 ? 1 : n < 5 ? 2 : 3 }; if (v) erben(v, w); if (S.vt === 'bunt') { var pal = palette(); w.c = pal[n % pal.length]; w.f = 1; } return w; }
   function erben(v, w) { if (v.f) { w.c = v.c; w.f = 1; } else { delete w.c; delete w.f; } if (v.s) w.s = v.s; else delete w.s; }
-  function addWords(l) { var n = 0; l.forEach(function (w) { if (own().length >= MAXW || own().some(function (o) { return o.t.toLowerCase() === w.t.toLowerCase(); })) return; var q = S.words.filter(function (o) { return !o.t.trim(); })[0]; if (!q) { q = blank(); S.words.push(q); } q.t = w.t; if (w.p) q.p = w.p; n++; }); if (own().length === S.words.length && S.words.length < MAXW) S.words.push(blank()); namenListe(); changed(true); return n; }
+  function addWords(l) { var n = 0; l.forEach(function (w) { if (own().length >= MAXW || own().some(function (o) { return o.t.toLowerCase() === w.t.toLowerCase(); })) return; var q = S.words.filter(function (o) { return !o.t.trim(); })[0]; if (!q) { q = blank(); S.words.push(q); } q.t = w.t; if (w.p) q.p = w.p; n++; }); namenListe(); changed(true); return n; }
   function ul() { return $('#namenliste'); }
   function rowOf(w) { return ul().children[S.words.indexOf(w)]; }
   function namenListe() { var u = ul(); u.innerHTML = ''; S.words.forEach(function (w) { u.appendChild(row(w)); }); platzhalter(); count(); }
@@ -413,7 +417,7 @@
   function row(w) {
     var li = el('li'), nr = el('span', { class: 'nr', 'aria-hidden': 'true' }), inp = el('input', { type: 'text', maxlength: 60, autocomplete: 'off', enterkeyhint: 'next' }), g = el('div', { class: 'nkreihe' }), x = el('button', { type: 'button', class: 'minus', title: 'Feld löschen' }, MUELL);
     inp.value = w.t;
-    inp.addEventListener('input', function () { var was = !!w.t.trim(); w.t = inp.value; li.classList.toggle('leer', !w.t.trim()); if (!was && w.t.trim() && w === S.words[S.words.length - 1] && S.words.length < MAXW) anhaengen(blank()); if (was !== !!w.t.trim()) S.words.forEach(zeile); count(); tippen(); });
+    inp.addEventListener('input', function () { var was = !!w.t.trim(); w.t = inp.value; li.classList.toggle('leer', !w.t.trim()); if (was !== !!w.t.trim()) S.words.forEach(zeile); count(); tippen(); });
     inp.addEventListener('paste', function (e) { var t = (e.clipboardData || window.clipboardData).getData('text'); if (/[\n\r;\t]|,.*,/.test(t)) { e.preventDefault(); addWords(parse(t, 0)); } });
     inp.addEventListener('keydown', function (e) { var i = S.words.indexOf(w); if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); hin(i + 1, e.key === 'Enter'); } else if (e.key === 'ArrowUp') { e.preventDefault(); hin(i - 1); } else if (e.key === 'Backspace' && !inp.value && i > 0 && S.words.length > MIN) { e.preventDefault(); drop(w); hin(i - 1); } });
     TEILE.forEach(function (t) { var b = el('button', { type: 'button', class: 'nk', 'data-t': t[0], title: t[1] }, t[2] + '<span>' + t[1] + '</span>'); b.onclick = function () { if (karteVon === b) karteZu(true); else nameKarte(w, b, 0, 0, t[0]); }; g.appendChild(b); });
@@ -422,7 +426,7 @@
   }
   /* Anzeige einer Zeile aus ihrem Namen aufbauen */
   function zeile(w) {
-    var li = rowOf(w); if (!li) return; var i = S.words.indexOf(w), n = i + 1, inp = $('input[type=text]', li), f = farbe(w), leer = !w.t.trim(), v = vorschlag(); li.classList.toggle('leer', leer); li.dataset.p = w.p; $('.nr', li).textContent = n; if (document.activeElement !== inp && inp.value !== w.t) inp.value = w.t; inp.placeholder = v[i % v.length]; inp.setAttribute('aria-label', 'Name ' + n); inp.style.fontFamily = FAMILIE[schrift(w)]; zeigeSchrift(schrift(w));
+    var li = rowOf(w); if (!li) return; var i = S.words.indexOf(w), n = i + 1, inp = $('input[type=text]', li), f = farbe(w), leer = !w.t.trim(); li.classList.toggle('leer', leer); li.dataset.p = w.p; $('.nr', li).textContent = n; if (document.activeElement !== inp && inp.value !== w.t) inp.value = w.t; inp.placeholder = i ? 'Weiterer Name' : BEISPIEL; inp.setAttribute('aria-label', 'Name ' + n); inp.style.fontFamily = FAMILIE[schrift(w)]; zeigeSchrift(schrift(w));
     li.style.setProperty('--f', f); $$('.nk', li).forEach(function (b, q) { b.setAttribute('aria-label', TEILE[q][1] + ' von Name ' + n); }); $('.nk i', li).style.fontFamily = FAMILIE[schrift(w)]; $$('.nk b', li).forEach(function (b, q) { b.classList.toggle('an', 3 - q === w.p); });
     $('.minus', li).setAttribute('aria-label', 'Feld ' + n + ' löschen'); $('.minus', li).disabled = S.words.length <= 1;
   }
@@ -446,7 +450,7 @@
   ul().addEventListener('focusout', function () { clearTimeout(tippEnde); tippEnde = setTimeout(function () { var a = document.activeElement; if (!a || !a.closest || !a.closest('#namenliste') || a.type !== 'text') tippAnsicht(false); }, 160); });
   /* beim Tippen sofort zeigen, was geschrieben wird */
   function tippen() { clearTimeout(tippen.t); tippen.t = setTimeout(function () { tippen.an = true; changed(true); tippen.an = false; }, 50); }
-  function count() { var a = own().length; $('#namenzahl2').textContent = a ? a : ''; $('#namenzahl').textContent = !a ? 'Grau sind Vorschläge. Schreib einfach darüber.' : a < MIN ? 'Noch ' + (MIN - a) + (MIN - a === 1 ? ' Name' : ' Namen') + ' bis zum Drucken' : a + ' Namen'; }
+  function count() { var a = own().length; $('#nameweniger').hidden = S.words.length < 2; $('#namenzahl2').textContent = a ? a : ''; $('#namenzahl').textContent = !a ? 'Grau ist ein Beispiel. Schreib einfach los.' : a === 1 ? 'Ein Name füllt die ganze Form.' : a + ' Namen'; }
   /* Schriftfarben: nach Größe, eine für alle oder bunt aus der Palette */
   function spread(how, eine) {
     var l = S.words, pal = how === 'bunt' ? palette() : null; S.vt = how; S.bunt = how === 'bunt';
@@ -502,7 +506,7 @@
     if (R.view !== 'motiv') { if (isCloth()) teilKarte('gcolor', cx, cy); else karteZu(); return; } var t = treffer(wx, wy); if (!t) return;
     if (t.art === 'name') { var l = own(), v = l.length ? null : vorschlag(), w = S.words.filter(function (q, i) { return (l.length ? q.t.trim().replace(/\s+/g, ' ') : v[i % v.length]) === t.w.raw; })[0]; if (w) { stage.marke(t.rahmen); nameKarte(w, null, cx, cy); } else karteZu(); return; } stage.marke(null); teilKarte(t.art, cx, cy);
   }
-  function vollbild(an) { var d = document.documentElement; if (d.classList.contains('vollbild') === an) return; d.classList.toggle('vollbild', an); if (!an && !breit.matches) redraw(false); var b = $('#vollbild'); b.setAttribute('aria-pressed', String(an)); b.setAttribute('aria-label', an ? 'Vorschau wieder klein' : 'Vorschau groß zeigen'); }
+  function vollbild(an) { var d = document.documentElement; if (d.classList.contains('vollbild') === an) return; d.classList.toggle('vollbild', an); if (!an && !breit.matches) redraw(false); var b = $('#vollbild'); b.setAttribute('aria-pressed', String(an)); b.setAttribute('aria-label', an ? 'Vorschau wieder klein' : 'Vorschau groß zeigen'); leiste(); }
   $('#vollbild').onclick = function () { vollbild(!document.documentElement.classList.contains('vollbild')); };
 
   /* ---------- Farben ---------- */
@@ -590,10 +594,10 @@
     $$('[data-merken]').forEach(function (i) { i.checked = S.merken; });
     $$('[data-wenn]').forEach(function (b) { var q = b.dataset.wenn.split('='); b.hidden = q[1].split('|').indexOf(String(V[q[0]])) < 0; }); $$('.nurbild').forEach(function (b) { b.hidden = !(S.bgMode === 'bild' && R.img); }); $$('.nuraussen').forEach(function (b) { b.hidden = !R.img2; });
     var teile = s.a.length || s.b || s.l.length; $('#innenan').checked = S.det !== 'aus'; $('#innenteil').hidden = !(teile || s.disc); $('#innenfarbe').hidden = $('#innenstaerke').hidden = S.det === 'aus' || !(teile || s.id === 'schallplatte'); $('#bogenteil').hidden = !(s.bahn && S.det !== 'aus'); $('#etikettteil').hidden = $('#etikettfarbe').hidden = !(s.disc && s.disc.label); $('#fotohinter').hidden = $('#umrissknopf').hidden = $('#fotofertig').hidden = $('#fotolinien').hidden = !(S.shape === 'eigene' && Eigen.has()); gesichtStand(); if (Eigen.has()) $('#fotoinnen').checked = Eigen.editorValue('det') > 0;
-    $('#pngbgtext').textContent = cl ? (S.out === 'ohne' ? 'Mit der Stofffarbe, nur zum Ansehen' : 'Das Motiv mit Deiner Fläche dahinter') : 'Für Poster und Leinwand';
+    $('#pngbgtext').textContent = cl ? (S.out === 'ohne' ? 'Mit der Stofffarbe, nur zum Ansehen' : 'Das Motiv mit Deiner Fläche dahinter') : 'Für Poster und Leinwand'; var leer = S.out === 'ohne' || klar(); $('#hgfehlt').hidden = !leer; $('#paketbg').classList.toggle('offen', leer); $('#hgfehlttext').textContent = klar() ? 'Er ist noch teilweise durchsichtig. Diese Stellen bleiben auch im PNG mit Hintergrund durchsichtig.' : cl ? 'Das PNG mit Hintergrund zeigt dann nur die Stofffarbe.' : 'Das PNG mit Hintergrund wird dann einfach weiß.';
     if (S.step === 'farben') welten(); if (S.step === 'farben' || S.step === 'produkt') farbtafel(); werte(); musterBilder(); formats(); turnTip(); checkContrast(); $('#wandmitte').hidden = cl || R.view !== 'szene' || !(Math.abs(S.wall[0]) > 0.5 || Math.abs(S.wall[1]) > 0.5); $('#kitag').hidden = R.view !== 'szene';
-    var dw = $('#dpiwahl'), pre = ['100', '150', '200', '300', '400', '600'].indexOf(String(S.dpi)) >= 0 && !dw._own; dw.value = pre ? String(S.dpi) : 'eigen'; $('#dpieigen').hidden = pre; if (KASSE && S.file !== 'szene' && S.file !== 'png') { S.file = 'png'; $('[data-k=file][value=png]').checked = true; } $('#speichern').textContent = KASSE && S.file !== 'szene' ? 'Bestellen' : { png: 'PNG speichern', pngbg: 'PNG speichern', svg: 'SVG speichern', szene: 'JPG speichern' }[S.file];
-    var f = MIN - own().length, zu = $('#zuwenig'); zu.hidden = f <= 0; if (f > 0) { zu.innerHTML = (f === MIN ? 'Trag zuerst mindestens drei Namen ein.' : f === 1 ? 'Es fehlt noch ein Name.' : 'Es fehlen noch ' + f + ' Namen.') + ' <button type="button" class="linkknopf">Zu den Namen</button>'; $('button', zu).onclick = function () { go('studio-namen'); }; } var ja = $('#agbja').checked; $('#agbhinweis').hidden = ja; $('#speichern').disabled = $('#weissmaske').disabled = $('#teilen').disabled = f > 0 || !ja || !!generate.sig;
+    var dw = $('#dpiwahl'), pre = ['100', '150', '200', '300', '400', '600'].indexOf(String(S.dpi)) >= 0 && !dw._own; dw.value = pre ? String(S.dpi) : 'eigen'; $('#dpieigen').hidden = pre;
+    var f = MIN - own().length, zu = $('#zuwenig'); zu.hidden = f <= 0; if (f > 0) { zu.innerHTML = 'Schreib zuerst einen Namen.' + ' <button type="button" class="linkknopf">Zu den Namen</button>'; $('button', zu).onclick = function () { go('studio-namen'); }; } var ja = $('#agbja').checked; $('#agbhinweis').hidden = ja; $('#speichern').disabled = $('#entwurf').disabled = $('#teilen').disabled = f > 0 || !ja || !!generate.sig;
     $('#richtungsteil').hidden = S.variant === 'rille';
     if (fertig()) { variantText(); quality(); }
   }
@@ -603,10 +607,10 @@
     var cl = isCloth(), p = prod(S.product), s = shape(), l = Ideen.muster.filter(function (m) { return m.id === S.look; })[0], cn = CLOTH.filter(function (c) { return c[0] === S.gcolor; })[0], n = own().length, W = {}, mass = de(S.wcm) + ' × ' + de(S.hcm) + ' cm', G = SHAPES.get(S.shape), aus = S.out === 'ohne' ? 'Transparent' : S.out === 'farbe' ? probeF(Grund.stell ? Grund.stell(S.base, S.ob, S.ok) : S.base) : S.out === 'verlauf' ? probeF(S.baseT ? 'transparent' : S.base, S.base2 || Grund.zweite(S.base, 'verlauf')) + 'Verlauf' : S.out === 'muster' ? probeF(S.base) + esc((Grund.muster.filter(function (m) { return m[0] === S.bmuster; })[0] || ['', 'Muster'])[1]) : 'Eigenes Bild';
     function radio(k) { var i = $('input[data-k=' + k + ']:checked'); return i ? esc(i.nextElementSibling.textContent.trim()) : ''; }
     W.produktart = p.name; W.format = mass; W.stoff = probeF(S.gcolor) + (cn ? cn[1] : ''); W.groesse = S.size; W.person = radio('who') + ', ' + radio('build').toLowerCase(); W.druck = de(S.printW) + ' cm'; W.hintergrund = aus; W.rahmen = radio('frame'); W.raum = (Scene.room(S.room) || {}).name || '';
-    W.produkt = !S.pw ? 'Was möchtest Du bedrucken?' : p.name + ', ' + (cl ? 'Größe ' + S.size : mass); W.namen = n ? n + (n === 1 ? ' Name' : ' Namen') : 'Mindestens drei eintragen'; W.kontur = !S.fw ? 'Welche Form soll es sein?' : S.shape === 'eigene' ? 'Eigenes Foto' : S.shape === 'text' ? 'Eigener Text: ' + esc(S.wt.trim().replace(/\s+/g, ' ').slice(0, 24)) : G ? esc(G.gn && G.gn !== G.name && SHAPES.group(G) && SHAPES.group(G).length > 1 && G.g !== 'land' && G.g !== 'kontinent' ? G.gn + ', ' + G.name : G.name) : '';
+    W.produkt = !S.pw ? 'Was möchtest Du bedrucken?' : p.name + ', ' + (cl ? 'Größe ' + S.size : mass); W.namen = n ? n + (n === 1 ? ' Name' : ' Namen') : 'Schreib Deinen ersten Namen'; W.kontur = !S.fw ? 'Welche Form soll es sein?' : S.shape === 'eigene' ? 'Eigenes Foto' : S.shape === 'text' ? 'Eigener Text: ' + esc(S.wt.trim().replace(/\s+/g, ' ').slice(0, 24)) : G ? esc(G.gn && G.gn !== G.name && SHAPES.group(G) && SHAPES.group(G).length > 1 && G.g !== 'land' && G.g !== 'kontinent' ? G.gn + ', ' + G.name : G.name) : '';
     W.farben = probeF(S.bgMode === 'ohne' ? 'transparent' : S.bg1, S.t1, S.t2, S.t3, S.cn ? S.contourC : S.t1); W.vorlage = l && !S.selbst ? esc(l.name) : 'Eigene Mischung'; W.fuellung = S.bgMode === 'ohne' ? 'Transparent' : S.bgMode === 'bild' ? 'Foto' : S.bgMode === 'verlauf' ? probeF(S.bgT1 ? 'transparent' : S.bg1, S.bg2) : probeF(S.bg1); W.schriftfarben = S.vt === 'bunt' ? 'Bunt gemischt' : S.vt === 'eine' ? probeF(S.t1) : probeF(S.t1, S.t2, S.t3); W.randlinie = !S.cn ? 'Ohne' : probeF.apply(null, [S.contourC, S.c2, S.c3].slice(0, S.cn)); W.linien = S.det === 'aus' ? 'Aus' : probeF(S.detC); W.schatten = S.sh ? probeF(S.shC) : 'Ohne';
     W.anordnung = VARIANTS[S.variant] ? VARIANTS[S.variant][0] + (S.variant === 'rille' ? '' : ', ' + { quer: 'horizontal', hoch: 'vertikal', beides: 'horizontal und vertikal' }[S.richtung]) : ''; W.art = VARIANTS[S.variant] ? VARIANTS[S.variant][0] : ''; W.richtung = radio('richtung'); W.abstand = radio('gap'); W.wiederholen = radio('repeat'); W.formfach = S.tilt || S.flip || S.grow || S.stretch !== 1 ? 'Verändert' : '';
-    W.datei = { png: 'PNG, transparent', pngbg: 'PNG mit Hintergrund', svg: 'SVG', szene: 'Bild der Szene' }[S.file] + (S.file === 'png' || S.file === 'pngbg' ? ', ' + S.dpi + ' dpi' : '');
+    W.datei = 'PNG und SVG, ' + S.dpi + ' dpi';
     $$('[data-wert]').forEach(function (e) { var v = W[e.dataset.wert]; if (v === undefined || e._v === v) return; e._v = v; e.innerHTML = v; }); $$('.schritt').forEach(function (e) { e.classList.toggle('fest', { produkt: S.pw, namen: n >= MIN, kontur: S.fw }[e.dataset.s] !== false); }); kategorien();
   }
   function changed(lay, quiet) { try { sync(); } catch (e) { console.error(e); } save(); if (!quiet) remember(); if (lay) { if (fertig()) { if (R.sig !== sigOf()) generate(); else { redraw(); thumbs(); } return; } ensureLive(); } redraw(); if (fertig()) thumbs(); }
@@ -614,7 +618,7 @@
   /* ---------- Bühne ---------- */
   var dragFrom = null, stage = Buehne.create({
     onTap: function (x, y, cx, cy) { tippeAufBild(x, y, cx, cy); }, onHover: function (x, y) { return R.view === 'motiv' ? treffer(x, y) : null; },
-    box: $('#bildflaeche'), cv: $('#bild'), grip: $('#griff'), label: function (p) { $('#zoomwert').textContent = p + ' %'; $('#zoomminus').disabled = p <= 100; },
+    box: $('#bildflaeche'), cv: $('#bild'), klecks: $('#klecks'), grip: $('#griff'), label: function (p) { $('#zoomwert').textContent = p + ' %'; $('#zoomminus').disabled = p <= 100; },
     onStart: function () { var D = current(); if (!D) return; if (isCloth()) { clampPos(); dragFrom = S.pos[S.side].slice(); } else dragFrom = S.wall.slice(); dragFrom.w = S.printW; },
     onMove: function (dx, dy, end) { if (!dragFrom) return; if (end) { if (isCloth()) clampPos(); else clampWall(); dragFrom = null; changed(); return; } if (isCloth()) { var x = dragFrom[0] + dx; if (Math.abs(x) < 0.7) x = 0; S.pos[S.side] = [x, dragFrom[1] + dy]; } else S.wall = [dragFrom[0] + dx, dragFrom[1] + dy]; },
     onSize: function (w, end) { if (end) { clampPos(); changed(); return; } var g = Scene.garment(clothOpts()); S.printW = Math.round(Math.min(g.maxW, Math.max(5, w)) * 2) / 2; S.printAuto = false; }
@@ -624,7 +628,7 @@
   $('#zoomplus').onclick = function () { stage.zoom(1.5); }; $('#zoomminus').onclick = function () { stage.zoom(1 / 1.5); }; $('#zoomwert').onclick = function () { stage.reset(true); };
   var art = {};
   /* Motiv (auf Kleidung samt Hintergrundfläche) als Bild, px = längste Seite */
-  function artwork(D, px) { var st = style(), m = layout(D), key = JSON.stringify([st, m.m, px, isCloth() && S.out !== 'ohne' ? [backKey(), S.oRund] : 0]); if (art.D === D && art.key === key && art.img === R.img) return art.c; var q = px / Math.max(m.W, m.H), c = document.createElement('canvas'); c.width = Math.round(m.W * q); c.height = Math.round(m.H * q); var x = c.getContext('2d'); if (isCloth() && S.out !== 'ohne') back(x, 0, 0, c.width, c.height, S.oRund / 100 * Math.min(c.width, c.height)); Motif.draw(x, D, st, (m.m + m.p) * q, (m.m + m.p) * q, q); Schutz.auf(c, (m.m + m.p) * q, (m.m + m.p) * q, D.S.W * q, D.S.H * q, zeichenfarben(), kaesten(D)); art = { D: D, key: key, img: R.img, c: c }; return c; }
+  function artwork(D, px) { var st = style(), m = layout(D), key = JSON.stringify([st, m.m, px, isCloth() && S.out !== 'ohne' ? [backKey(), S.oRund] : 0]); if (art.D === D && art.key === key && art.img === R.img) return art.c; var q = px / Math.max(m.W, m.H), c = document.createElement('canvas'); c.width = Math.round(m.W * q); c.height = Math.round(m.H * q); var x = c.getContext('2d'), t = Klecks.mk(c.width, c.height), p = (m.m + m.p) * q; if (isCloth() && S.out !== 'ohne') back(x, 0, 0, c.width, c.height, S.oRund / 100 * Math.min(c.width, c.height)); Motif.draw(t.getContext('2d'), D, st, p, p, q); verdecke(t, D, p, p, q); x.drawImage(t, 0, 0); kleckse(c, D, p, p, q); art = { D: D, key: key, img: R.img, c: c }; return c; }
   function sceneOpts(D) {
     var m = layout(D), o; if (isCloth()) { o = clothOpts(); o.kind = 'person'; o.color = S.gcolor; o.artW = m.w; o.artH = m.h; return o; }
     var f = S.product === 'poster' && S.frame !== 'ohne' ? 2 * Math.max(1.1, Math.min(2.2, Math.min(S.wcm, S.hcm) * 0.03)) : 0; o = { kind: 'wand', product: S.product, room: S.room, frame: S.frame, wall: S.wall, wcm: S.wcm + f, hcm: S.hcm + f, artW: m.w, artH: m.h, back: S.out === 'ohne' ? null : back, klar: klar(), backKey: backKey() }; return o;
@@ -633,12 +637,15 @@
     return { id: 'szene' + S.product + S.room, fit: function (W, H) { return Scene.fit(sceneOpts(D), W, H, 1); }, rect: function () { return Scene.printRect(sceneOpts(D)); }, move: true, size: isCloth(), hint: function () { return S.step === 'produkt' && S.pw; }, guide: isCloth() ? function () { return Math.abs(S.pos[S.side][0]) < 0.05; } : null,
       paint: function (c, v, fast) { var o = sceneOpts(D), big = Math.max(o.artW, o.artH), px = v.k * (isCloth() ? Scene.printRect(o).cm : Scene.room(S.room).px) * big; o.art = artwork(D, fast && art.c ? Math.max(art.c.width, art.c.height) : SCHARF); return Scene.paint(c, o, v); } };
   }
-  /* Raster der Form für die verwaschene Stelle */
+  /* Raster der Form: Danach richten sich Platz und Größe des Farbkleckses */
   function kaesten(D) {
     if (D._k) return D._k; var q = 96 / Math.max(D.S.W, D.S.H), c = Schutz.mk(D.S.W * q, D.S.H * q), x = c.getContext('2d', { willReadFrequently: true }); x.scale(c.width / D.S.W, c.height / D.S.H); D.S.out.forEach(function (o) { x.fill(o, D.S.rule); }); var p = x.getImageData(0, 0, c.width, c.height).data, a = new Uint8Array(c.width * c.height); for (var i = 0; i < a.length; i++) a[i] = p[i * 4 + 3] > 40 ? 1 : 0; return (D._k = { W: c.width, H: c.height, a: a });
   }
-  /* Farben des Motivs, die Grundfarbe zuerst */
-  function zeichenfarben() { var l = S.vt === 'bunt' ? palette().slice(0, 4) : [S.t1, S.t2, S.t3]; if (S.bgMode === 'farbe' || S.bgMode === 'verlauf') l.unshift(S.bg1); if (S.bgMode === 'ohne') l.unshift(isCloth() ? S.gcolor : S.out === 'farbe' ? S.base : '#17161b'); return l; }
+  function fleckOrt(D, ox, oy, k, f) { var p = Klecks.ort(kaesten(D), ox, oy, D.S.W * k, D.S.H * k); if (f) p.r *= f; return p; }
+  /* Unter dem Klecks stehen keine Namen: Dort liegt nur die leere Form. t enthält das Motiv, versetzt um ox, oy */
+  function verdecke(t, D, ox, oy, k, f) { var p = fleckOrt(D, ox, oy, k, f), u = Klecks.mk(t.width, t.height), y = u.getContext('2d'), x = t.getContext('2d'); Motif.draw(y, D, style(), ox, oy, k, { ohneText: true }); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; Klecks.pfad(x, p.x, p.y, p.r); x.clip(); x.clearRect(0, 0, t.width, t.height); x.drawImage(u, 0, 0); x.restore(); }
+  /* ruhender Klecks, fest im Bild: für Szenen, kleine Bilder und den gespeicherten Entwurf */
+  function kleckse(c, D, ox, oy, k, f) { var p = fleckOrt(D, ox, oy, k, f), x = c.getContext('2d'); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; Klecks.male(x, p.x, p.y, p.r, { text: !f }); x.restore(); }
   var SCHARF = 1000; /* längste Seite des Motivs in jeder Vorschau, in Pixeln */
   /* Motivansicht: die ganze Druckfläche in Einheiten des Motivs */
   function area(D) { var m = layout(D), p = m.p; if (isCloth()) return { x: -p - m.m, y: -p - m.m, w: m.W, h: m.H, panel: S.out !== 'ohne' }; var w = S.wcm / m.k, h = S.hcm / m.k; return { x: D.S.W / 2 - w / 2, y: D.S.H / 2 - h / 2, w: w, h: h, panel: true }; }
@@ -647,12 +654,12 @@
     x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, H); x.save(); x.shadowColor = 'rgba(27,26,31,.28)'; x.shadowBlur = 26; x.shadowOffsetY = 8; x.fillStyle = '#fff'; x.fillRect(X, Y, w, h); x.restore();
     if (S.out === 'ohne' || klar()) { if (S.product === 'metall') { x.fillStyle = '#c6c9cc'; x.fillRect(X, Y, w, h); } else { x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip(); x.fillStyle = S.product === 'acryl' ? '#e2e2e6' : '#efeff1'; for (var i = 0, s = 14; i * s < w; i++) for (var j = 0; j * s < h; j++) if ((i + j) % 2) x.fillRect(X + i * s, Y + j * s, s, s); x.restore(); } } if (S.out !== 'ohne') back(x, X, Y, w, h);
   }; }
-  /* Die verwaschene Stelle liegt auch über den Namen, während sie einfliegen */
-  function deck(D) { return function (x, v) { var q = v.k, t = Schutz.mk(x.canvas.width, x.canvas.height); Motif.draw(t.getContext('2d'), D, style(), -v.x * q, -v.y * q, q); x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(Schutz.fleck(t, -v.x * q, -v.y * q, D.S.W * q, D.S.H * q, zeichenfarben(), kaesten(D)), 0, 0); }; }
-  function motifView(D) {
-    return { id: 'motiv', fit: function (W, H) { var a = area(D), g = isCloth() && !a.panel ? 0.86 : 0.92, k = Math.min(W * g / a.w, H * g / a.h), w = W / k, h = H / k; return { k: k, x: a.x + a.w / 2 - w / 2, y: a.y + a.h / 2 - h / 2, base: { x: a.x + a.w / 2 - w / 2, y: a.y + a.h / 2 - h / 2, w: w, h: h } }; },
+  /* Auch während die Namen einfliegen, bleibt die Stelle unter dem Klecks frei */
+  function deck(D) { return function (x, v) { var q = v.k, c = x.canvas, t = Klecks.mk(c.width, c.height), p = fleckOrt(D, -v.x * q, -v.y * q, q); motifBack(D)(t.getContext('2d'), v); Motif.draw(t.getContext('2d'), D, style(), -v.x * q, -v.y * q, q, { ohneText: true }); x.setTransform(1, 0, 0, 1, 0, 0); x.save(); Klecks.pfad(x, p.x, p.y, p.r); x.clip(); x.drawImage(t, 0, 0); x.restore(); }; }
+  function motifView(D, fest) {
+    return { id: 'motiv', klecks: function () { return fleckOrt(D, 0, 0, 1); }, fit: function (W, H) { var a = area(D), g = isCloth() && !a.panel ? 0.86 : 0.92, k = Math.min(W * g / a.w, H * g / a.h), w = W / k, h = H / k; return { k: k, x: a.x + a.w / 2 - w / 2, y: a.y + a.h / 2 - h / 2, base: { x: a.x + a.w / 2 - w / 2, y: a.y + a.h / 2 - h / 2, w: w, h: h } }; },
       paint: function (c, v) {
-        var x = c.getContext('2d'), q = Math.min(1, SCHARF / (v.k * Math.max(D.S.W, D.S.H))), t = Schutz.mk(c.width * q, c.height * q), k = v.k * q; motifBack(D)(x, v); Motif.draw(t.getContext('2d'), D, style(), -v.x * k, -v.y * k, k); Schutz.auf(t, -v.x * k, -v.y * k, D.S.W * k, D.S.H * k, zeichenfarben(), kaesten(D)); x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingQuality = 'high'; x.drawImage(t, 0, 0, c.width, c.height);
+        var x = c.getContext('2d'), q = Math.min(1, SCHARF / (v.k * Math.max(D.S.W, D.S.H))), t = Klecks.mk(c.width * q, c.height * q), k = v.k * q; motifBack(D)(x, v); Motif.draw(t.getContext('2d'), D, style(), -v.x * k, -v.y * k, k); verdecke(t, D, -v.x * k, -v.y * k, k); x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingQuality = 'high'; x.drawImage(t, 0, 0, c.width, c.height); if (fest) kleckse(c, D, -v.x * v.k, -v.y * v.k, v.k);
       } };
   }
   var raf = 0, wantFade = false; function redraw(fade) { wantFade = wantFade || fade; if (raf) return; raf = requestAnimationFrame(function () { raf = 0; var f = wantFade; wantFade = false; paint(f); }); }
@@ -675,15 +682,15 @@
   var stopCut = null;
   function generate() {
     var s = sigOf(), msgs = ['Namen werden angeordnet …', 'Große Namen bekommen ihren Platz …', 'Lücken werden geschlossen …', 'Gleich fertig …'], i = 0; if (generate.sig === s) return; generate.sig = s; clearTimeout(liveT); liveJob++; stage.stop();
-    $('#warten').hidden = false; $('#wartetext').textContent = msgs[0]; if (stopCut) stopCut(); try { stopCut = Buehne.schneiden($('#wartebild'), Motif.prepShape(shape(), form())); } catch (e) { stopCut = null; } clearInterval(generate.t); generate.t = setInterval(function () { i = Math.min(3, i + 1); $('#wartetext').textContent = msgs[i]; }, 1700); $('#neuanordnen').disabled = $('#speichern').disabled = true; $('#vorschauknopf').classList.add('rechnet');
+    $('#warten').hidden = false; $('#wartetext').textContent = msgs[0]; if (stopCut) stopCut(); try { stopCut = Buehne.schneiden($('#wartebild'), Motif.prepShape(shape(), form())); } catch (e) { stopCut = null; } clearInterval(generate.t); generate.t = setInterval(function () { i = Math.min(3, i + 1); $('#wartetext').textContent = msgs[i]; }, 1700); $('#neuanordnen').disabled = $('#speichern').disabled = $('#entwurf').disabled = true; $('#vorschauknopf').classList.add('rechnet');
     Core.generate(Object.assign(cfg(), { ms: 5200 })).then(function (r) {
       if (generate.sig !== s) return; R.res = r; R.sig = s; if (!r[S.variant]) S.variant = Object.keys(r)[0]; done(); thumbs(); sync(); var D = r[S.variant]; if (Buehne.ruhig() || zu()) { redraw(); return; }
       stage.show(motifView(D), { fade: false }).then(function () { $('#bildflaeche').classList.remove('laedt'); return stage.reveal(D, style(), motifBack(D), 0, deck(D)); }).then(function (ok) { setTimeout(function () { redraw(true); }, ok && R.view === 'szene' ? 420 : 0); });
     }).catch(function (e) { if (generate.sig !== s) return; done(); sync(); console.warn(e); $('#bildunterschrift').textContent = e.message + ' Wähle eine andere Form oder andere Namen.'; });
-    function done() { $('#vorschauknopf').classList.remove('rechnet'); generate.sig = ''; clearInterval(generate.t); if (stopCut) { stopCut(); stopCut = null; } $('#warten').hidden = true; $('#neuanordnen').disabled = $('#speichern').disabled = false; }
+    function done() { $('#vorschauknopf').classList.remove('rechnet'); generate.sig = ''; clearInterval(generate.t); if (stopCut) { stopCut(); stopCut = null; } $('#warten').hidden = true; $('#neuanordnen').disabled = false; sync(); }
   }
   $('#neuanordnen').onclick = function () { S.seed++; thumbs(); generate(); if (!breit.matches && R.vor) window.scrollTo(0, 0); };
-  function thumbs() { var sh = shape(), b = $('#variantenwahl'); if (!sh) return; var ks = Core.variantsOf(sh), sig = ks.join() + sh.id, da = R.res && R.sig === sigOf(); b.classList.toggle('laedt', !da); if (b._s !== sig) { b._s = sig; b.onchange = function () { S.va = 0; }; b.innerHTML = ''; b.classList.toggle('vier', ks.length === 4); ks.forEach(function (v) { b.appendChild(el('label', {}, '<input type="radio" name="variant" data-k="variant" value="' + v + '"><span>' + (sh.out && sh.out[0].length < 60000 ? icon(sh) : '') + '<canvas data-v="' + v + '"></canvas>' + VARIANTS[v][0] + '</span>')); }); } if (da) $$('canvas', b).forEach(function (c) { var D = R.res[c.dataset.v]; if (!D) return; var st = style(), q = 420 / Math.max(D.S.W, D.S.H), a = Motif.toCanvas(D, st, q), p = (Motif.pad(st) + 1) * q; Schutz.auf(a, p, p, D.S.W * q, D.S.H * q, zeichenfarben(), kaesten(D)); c.width = a.width; c.height = a.height; c.getContext('2d').drawImage(a, 0, 0); }); $$('[data-k=variant]').forEach(function (i) { i.checked = i.value === S.variant; }); }
+  function thumbs() { var sh = shape(), b = $('#variantenwahl'); if (!sh) return; var ks = Core.variantsOf(sh), sig = ks.join() + sh.id, da = R.res && R.sig === sigOf(); b.classList.toggle('laedt', !da); if (b._s !== sig) { b._s = sig; b.onchange = function () { S.va = 0; }; b.innerHTML = ''; b.classList.toggle('vier', ks.length === 4); ks.forEach(function (v) { b.appendChild(el('label', {}, '<input type="radio" name="variant" data-k="variant" value="' + v + '"><span>' + (sh.out && sh.out[0].length < 60000 ? icon(sh) : '') + '<canvas data-v="' + v + '"></canvas>' + VARIANTS[v][0] + '</span>')); }); } if (da) $$('canvas', b).forEach(function (c) { var D = R.res[c.dataset.v]; if (!D) return; var st = style(), q = 300 / Math.max(D.S.W, D.S.H), a = Motif.toCanvas(D, st, q), p = (Motif.pad(st) + 1) * q; verdecke(a, D, p, p, q, .5); kleckse(a, D, p, p, q, .5); c.width = a.width; c.height = a.height; c.getContext('2d').drawImage(a, 0, 0); }); $$('[data-k=variant]').forEach(function (i) { i.checked = i.value === S.variant; }); }
   function variantText() {
     $('#variantentext').textContent = VARIANTS[S.variant][1]; var D = R.res && R.sig === sigOf() && R.res[S.variant], f = $('#fehlend'), m = D ? D.used : [], b = D ? D.bad : [], t = '';
     if (m.length) t = (m.length === 1 ? 'Ein Name hat keinen Platz gefunden: ' : m.length + ' Namen haben keinen Platz gefunden: ') + m.slice(0, 6).join(', ') + '. Nimm eine breitere Form, weniger Namen oder misch neu. ';
@@ -704,19 +711,18 @@
   $('#dpiwahl').addEventListener('change', function () { this._own = this.value === 'eigen'; if (!this._own) S.dpi = +this.value; sync(); save(); });
   function fname(x) { var s = shape(), n = ((s.gn && s.gn !== s.name ? s.gn + ' ' : '') + (s.name || 'motiv')).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'motiv'; return 'nameyourframe-' + n + T('-' + S.variant + x); }
   function msg(t, bad) { var m = $('#ladenmeldung'); m.className = 'meldung' + (bad ? ' fehler' : ''); m.textContent = t; }
-  function savePNG(kind) {
-    var P = plan(kind), st = style(), bar = $('#fortschritt'), btn = $('#speichern'), wm = $('#weissmaske'), bg = kind === 'pngbg', opaque = bg && !(P && P.panel && S.oRund) && !(klar() && !(isCloth() && S.out === 'ohne')); if (!P) return Promise.resolve(); if (P.W > 32000 || P.H > 32000 || P.W * P.H > 6e8) { msg('Das ist zu groß für eine einzelne Datei. Nimm weniger dpi oder ein kleineres Format.', true); return Promise.resolve(); }
-    bar.hidden = false; bar.value = 0; btn.disabled = wm.disabled = true; msg('PNG wird geschrieben …');
-    return Export.png(P.W, P.H, S.dpi, opaque, function (x, y, h) { if (bg) { if (isCloth() && S.out === 'ohne') { x.fillStyle = S.gcolor; x.fillRect(0, 0, P.W, h); } else if (S.out === 'ohne') { x.fillStyle = '#ffffff'; x.fillRect(0, 0, P.W, h); } else back(x, 0, -y, P.W, P.H, P.panel ? S.oRund / 100 * Math.min(P.W, P.H) : 0); } Motif.draw(x, P.D, st, P.ox, P.oy - y, P.sc, { y0: 0, y1: h, mono: kind === 'weiss' ? '#000000' : null }); }, function (f) { bar.value = f; }).then(function (b) { var n = fname((kind === 'weiss' ? '-weissform' : bg ? '-mit-hintergrund' : '-transparent') + '-' + S.dpi + 'dpi.png'); Export.save(b, n); msg('Gespeichert: ' + n + ', ' + de(b.size / 1048576) + ' MB'); zaehlen(kind === 'weiss' ? 'Weißform' : bg ? 'PNG mit Hintergrund' : 'PNG transparent'); }).catch(function (e) { msg('Das Speichern hat nicht geklappt (' + e.message + '). Versuche es mit weniger dpi.', true); }).then(function () { bar.hidden = true; sync(); });
+  /* Entwurf: klein und mit Farbklecks. Eine Datei ohne Klecks erzeugt nur der Bestellserver nach der Zahlung */
+  function entwurf() {
+    var D = current(); if (!D) return; var a = area(D), k = SCHARF / Math.max(a.w, a.h), c = Klecks.mk(a.w * k, a.h * k); motifView(D, true).paint(c, { k: k, x: a.x, y: a.y }); c.toBlob(function (b) { var n = fname('-entwurf.png'); Export.save(b, n); msg('Entwurf gespeichert: ' + n); zaehlen('Entwurf'); }, 'image/png');
   }
   /* Nur Form, Produkt und Dateiart, nie eigene Eingaben */
   function zaehlen(datei) { var s = shape(); Zaehler.gespeichert(S.shape === 'eigene' ? 'Eigenes Foto' : S.shape === 'text' ? 'Eigener Text' : (s.gn && s.gn !== s.name ? s.gn + ' ' : '') + s.name, prod(S.product).name, datei); }
   $('#agbja').onchange = function () { sync(); };
-  $('#weissmaske').onclick = function () { savePNG('weiss'); };
+  $('#entwurf').onclick = entwurf; $('#hgwahl').onclick = function () { auf('produkt'); setTimeout(function () { unter('hintergrund'); var d = $('details.unter[data-u=hintergrund]'); if (d) d.scrollIntoView({ block: 'nearest', behavior: Buehne.ruhig() ? 'auto' : 'smooth' }); }, 120); };
   function asJpg(im) { var k = Math.min(1, 3000 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.92); }
   function szenenJpg(D) {
     var cv = document.createElement('canvas'), o = sceneOpts(D), cl = isCloth(); cv.width = cl ? 1600 : 1800; cv.height = 1800; o.art = artwork(D, SCHARF); var f = Scene.fit(o, cv.width, cv.height); if (!cl) { cv.height = Math.round(f.base.h * f.k); cv.width = Math.round(f.base.w * f.k); f = Scene.fit(o, cv.width, cv.height); }
-    return Scene.paint(cv, o, f).then(function () { Schutz.ki(cv, T('Szene mit KI erzeugt. Kopierschutz unten rechts im Motiv, das Original ist fehlerfrei.')); return new Promise(function (ok) { cv.toBlob(ok, 'image/jpeg', 0.92); }); }).then(Schutz.jpg);
+    return Scene.paint(cv, o, f).then(function () { Schutz.ki(cv, T('Szene mit KI erzeugt. Farbklecks nur im Entwurf.')); return new Promise(function (ok) { cv.toBlob(ok, 'image/jpeg', 0.92); }); }).then(Schutz.jpg);
   }
   /* Teilen über das Menü des Geräts, zum Beispiel an einen Messenger. Nur dort sichtbar, wo es das gibt. */
   (function () {
@@ -729,17 +735,12 @@
     if (b && voll && !isCloth() && S.bleed) { var q = S.bleed / (m.k * 10); b.x -= q; b.y -= q; b.w += 2 * q; b.h += 2 * q; if (b.box) { var kx = b.w / (b.w - 2 * q), ky = b.h / (b.h - 2 * q); b.box = { x: b.box.x * kx, y: b.box.y * ky, w: b.box.w * kx, h: b.box.h * ky }; } }
     return Motif.toSVG(D, st, m.k * 10, st.img ? asJpg(st.img) : null, b);
   }
-  if (KASSE) { $('#agbhinweis').textContent = 'Bestellen geht, sobald Du den Haken setzt.'; var kl = $$('.dateiarten label'); kl[1].hidden = kl[2].hidden = true; $('.dateiarten').classList.add('zwei'); $('#weissmaske').closest('details').style.display = 'none'; kl[0].querySelector('span').innerHTML = '<b>Fehlerfreie Druckdateien</b>PNG transparent, PNG mit Hintergrund und SVG<i id="kassenpreis"></i>'; KASSE.preis().then(function (p) { $('#kassenpreis').textContent = p; $('#kassenpreis').style.cssText = 'display:block;font:400 1.3rem Dela;margin-top:6px'; }).catch(function () {}); }
-  /* Bestellen statt Speichern, sobald js/kasse.js eingebunden ist. Die Vorschau im Fenster trägt den Kopierschutz. */
+  /* Bestellen: Das Motiv geht als Vektorgrafik an den Bestellserver. Die Vorschau im Fenster trägt den Farbklecks. */
   function bestelldaten(nurSchau) {
     var D = current(), s = shape(), m = layout(D), d = { titel: s.gn && s.gn !== s.name && S.shape !== 'eigene' ? s.gn + ' ' + s.name : S.shape === 'eigene' ? T('Eigenes Foto') : s.name || 'Motiv', masse: isCloth() ? de(m.w) + ' × ' + de(m.h) + ' cm' : de(S.wcm) + ' × ' + de(S.hcm) + ' cm', dpi: S.dpi, datei: fname('').replace(/^nameyourframe-/, '') };
     if (nurSchau) { d.vorschau = artwork(D, 480); return d; } var alt = S.out; d.svgHintergrund = svgText(D, true); S.out = 'ohne'; try { d.svg = svgText(D); } finally { S.out = alt; } return d;
   }
-  $('#speichern').onclick = function () {
-    var D = current(), n; if (!D || own().length < MIN || !$('#agbja').checked) return; if (KASSE && S.file !== 'szene') { KASSE.oeffnen(bestelldaten); return; } if (S.file === 'png' || S.file === 'pngbg') { savePNG(S.file); return; }
-    if (S.file === 'svg') { n = fname('.svg'); Export.save(new Blob([svgText(D)], { type: 'image/svg+xml' }), n); msg('Gespeichert: ' + n); zaehlen('SVG'); return; }
-    szenenJpg(D).then(function (b) { n = fname('-szene.jpg'); Export.save(b, n); msg('Gespeichert: ' + n); zaehlen('Bild der Szene'); });
-  };
+  $('#speichern').onclick = function () { if (!current() || own().length < MIN || !$('#agbja').checked || !KASSE) return; KASSE.oeffnen(bestelldaten); zaehlen('Bestellfenster'); };
   $('#entwurfloeschen').onclick = function () { clearTimeout(saveT); S = defaults(); R.res = R.live = null; R.sig = R.liveSig = ''; loadShape().then(function () { ebeneAusForm(); produktZeigen(); plaetze(); namenListe(); kategorien(); sync(); clearTimeout(saveT); try { localStorage.removeItem('nameyourframe'); sessionStorage.removeItem('nameyourframe'); } catch (e) {} }); $('#geloescht').textContent = 'Gelöscht.'; };
   $$('[data-merken]').forEach(function (i) { i.onchange = function () { S.merken = this.checked; $$('[data-merken]').forEach(function (o) { o.checked = S.merken; }); sichern(); }; });
   $('#zaehlerstand').textContent = Zaehler.aus() ? 'Ausgeschaltet.' : ''; $('#zaehleran').hidden = !Zaehler.an; $('#zaehleraus').hidden = Zaehler.an; $('#zaehlernein').onclick = function () { Zaehler.nein(); $('#zaehlerstand').textContent = 'Ausgeschaltet.'; };

@@ -20,21 +20,21 @@
 <link rel="alternate" hreflang="x-default" href="https://nameyourframe.github.io/en.html">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<script>(function(){var d=document.documentElement,q=location.search;if(/[?&]handy/.test(q)&&window.top!==window)d.classList.add('handy');if(/[?&]direkt/.test(q)){history.replaceState(null,'',location.pathname+location.hash);return}if((!location.hash||location.hash==='#start')&&location.protocol!=='file:'&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mit-film')})()</script>
+<script>(function(){var d=document.documentElement,q=location.search;if(/[?&]handy/.test(q)&&window.top!==window)d.classList.add('handy');if(/[?&]direkt/.test(q)){history.replaceState(null,'',location.pathname+q.replace(/([?&])direkt&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if((!location.hash||location.hash==='#start')&&location.protocol!=='file:'&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mit-film')})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/dela-gothic-one-400.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=25">
-<link rel="stylesheet" href="css/studio.css?v=25">
+<link rel="stylesheet" href="css/style.css?v=26">
+<link rel="stylesheet" href="css/studio.css?v=26">
 </head>
 <body>
 <div id="startfilm"></div>
-<script src="js/startfilm.js?v=25"></script>
+<script src="js/startfilm.js?v=26"></script>
 <a class="skip" href="#inhalt">Skip to content</a>
 <div class="hinweis-datei" id="dateihinweis" hidden>You opened this page directly as a file. The generator only runs from a web address, for example on GitHub Pages. The file README.md explains how to do that.</div>
 
 <header class="kopf">
   <a class="marke" href="#start" aria-label="NameYourFrame, to the home page"><img src="img/biene.svg" alt="" width="60" height="44"><span class="schnitt" style="--c:61.1%" data-t="NameYourFrame" aria-hidden="true"></span></a>
-  <nav class="menue" aria-label="Main menu"><span class="sprache" role="group" aria-label="Language"><a href="./" hreflang="de" lang="de" data-sprache="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#1b1a1f" d="M0 0h60v14H0z"/><path fill="#8d8981" d="M0 13.3h60v13.4H0z"/><path fill="#ffcf1a" d="M0 26.7h60V40H0z"/></svg></a><a href="en.html" hreflang="en" lang="en" data-sprache="en" aria-current="true" title="English" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#1b1a1f" d="M0 0h60v40H0z"/><path stroke="#ffcf1a" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#8d8981" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#ffcf1a" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#5e5b57" stroke-width="7" d="M30 0v40M0 20h60"/></svg></a></span><a href="#fragen" class="nurstart">Questions</a><a class="knopf klein geraet" href="handy.html" id="handyansicht" title="See how the site looks on a smartphone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 3v13h10V4zm5 14.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>Phone view</a><button type="button" class="knopf klein" data-anleitung><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Guide</button></nav>
+  <nav class="menue" aria-label="Main menu"><span class="sprache" role="group" aria-label="Language"><a href="./" hreflang="de" lang="de" data-sprache="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#1b1a1f" d="M0 0h60v14H0z"/><path fill="#8d8981" d="M0 13.3h60v13.4H0z"/><path fill="#ffcf1a" d="M0 26.7h60V40H0z"/></svg></a><a href="en.html" hreflang="en" lang="en" data-sprache="en" aria-current="true" title="English" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#1b1a1f" d="M0 0h60v40H0z"/><path stroke="#ffcf1a" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#8d8981" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#ffcf1a" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#5e5b57" stroke-width="7" d="M30 0v40M0 20h60"/></svg></a></span><a href="#start" class="nurstudio">Home</a><a href="#fragen" class="nurstart">Questions</a><a class="knopf klein geraet" href="handy.html" id="handyansicht" title="See how the site looks on a smartphone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 3v13h10V4zm5 14.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>Phone view</a><button type="button" class="knopf klein" data-anleitung><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Guide</button></nav>
 </header>
 
 <main id="inhalt">
@@ -57,7 +57,8 @@
     <div class="fragenliste">
     <details id="fragerechte"><summary>May I use logos, characters or band names of others?</summary><p>Single prints for yourself at home are often allowed. If you want to sell prints, post them online or advertise with them, you usually need permission for protected content. That includes brand logos, club crests, movie characters, album covers and other people’s photos. A print shop may turn down the order.</p><p>NameYourFrame does not check your images, because they stay on your device. You are responsible. Read more in the <a href="#nutzungsbedingungen">terms of use</a>. This is not legal advice.</p></details>
     <details><summary>Are my names or photos transmitted?</summary><p>No. Everything is computed in your browser, including the cutout of your photos. For your first own photo the page downloads about 46 MB once. Read more under <a href="#datenschutz">privacy</a>.</p></details>
-    <details><summary>Why is the preview washed out at the bottom right?</summary><p>This is the copy protection. It keeps the designs from simply being photographed or rebuilt. Your print file is flawless, complete and sharp. When you switch windows or take a screenshot, the preview hides itself for a moment.</p></details>
+    <details><summary>Why is there a colorful paint splash on my design?</summary><p>It protects your draft from being copied. Your design is not drawn at all beneath the splash, so not even an AI can uncover it. The original file you get after paying has no splash. It is complete and sharp.</p></details>
+    <details><summary>How do I get the original?</summary><p>You design for free and order only when you like everything. After you pay with PayPal or credit card, the files and the invoice are sent to your e-mail address automatically.</p></details>
     <details><summary>What was made with AI?</summary><p>The rooms, the people and a large part of the silhouettes. Arranging your names is pure math, without AI. Everything else is in the <a href="#ki">AI notes</a>.</p></details>
     <details><summary>Which file does the print shop need?</summary><p>For shirts, clear acrylic glass and brushed metal use the transparent PNG, for posters and canvas the PNG with background. 300 dpi is the usual value. NameYourFrame does not sell prints, you pick the print shop yourself.</p></details>
     <details><summary>Which photos work as a shape?</summary><p>Almost any: people, animals, cars, objects. It works best when the subject is fully visible, sharp and stands out from the background. Nobody can detect parts that are hidden or cut off, so help out with the brush there.</p></details>
@@ -242,34 +243,37 @@
       <section class="schritt" data-s="datei">
         <h2 class="hauptkopf"><button type="button" id="k-datei" aria-expanded="false" aria-controls="l-datei"><i class="zahl" aria-hidden="true"></i><span><b>Print file</b><small data-wert="datei"></small></span><i class="pfeil" aria-hidden="true"></i></button></h2>
         <div class="hauptleib" id="l-datei" role="region" aria-labelledby="k-datei" hidden>
-        <div class="dateiarten" role="radiogroup" aria-label="File type">
-          <label><input type="radio" name="datei" data-k="file" value="png"><span><b>PNG, transparent</b>For shirts, clear acrylic glass and metal</span></label>
-          <label><input type="radio" name="datei" data-k="file" value="pngbg"><span><b>PNG with background</b><i id="pngbgtext"></i></span></label>
-          <label><input type="radio" name="datei" data-k="file" value="svg"><span><b>SVG</b>Any size, for further editing</span></label>
-          <label><input type="radio" name="datei" data-k="file" value="szene"><span><b>Scene image</b>JPG for showing, with AI label and copy protection</span></label>
-        </div>
-        <div data-wenn="datei=pixel" class="aufloesung">
-          <div><label class="feld"><span>Resolution</span><select id="dpiwahl"><option value="100">100 dpi, for viewing only</option><option value="150">150 dpi, very large pictures</option><option value="200">200 dpi, large wall art</option><option value="300">300 dpi, recommended</option><option value="400">400 dpi, extra fine</option><option value="600">600 dpi, small sizes only</option><option value="eigen">Custom value</option></select></label>
+        <h3 class="paketkopf">What you get</h3>
+        <ul class="paket">
+          <li><b>PNG, transparent</b>For shirts, clear acrylic glass and metal</li>
+          <li id="paketbg"><b>PNG with background</b><span id="pngbgtext"></span></li>
+          <li><b>SVG</b>Any size, for further editing</li>
+          <li><b>Invoice</b>As a PDF, automatically in the same e-mail</li>
+        </ul>
+        <div class="hgfehlt" id="hgfehlt" role="status" hidden><p><b>You have not chosen a background yet.</b><span id="hgfehlttext"></span></p><button type="button" class="knopf klein" id="hgwahl">Choose background</button></div>
+        <div class="aufloesung">
+          <div><label class="feld"><span>Resolution of the PNG files</span><select id="dpiwahl"><option value="100">100 dpi, for viewing only</option><option value="150">150 dpi, very large pictures</option><option value="200">200 dpi, large wall art</option><option value="300">300 dpi, recommended</option><option value="400">400 dpi, extra fine</option><option value="600">600 dpi, small sizes only</option><option value="eigen">Custom value</option></select></label>
           <label class="feld" id="dpieigen" hidden><span>Custom value in dpi</span><input type="number" min="50" max="1200" step="10" data-k="dpi" data-t="n"></label></div>
           <div class="ampel" id="ampel" role="status"></div>
         </div>
+        <h3 class="paketkopf">What happens next</h3>
+        <ol class="ablauf"><li><b>Order</b>Enter your e-mail and address</li><li><b>Pay</b>With PayPal or credit card</li><li><b>Done</b>Files and invoice arrive by e-mail right away</li></ol>
         <p class="warnung" id="zuwenig" hidden></p>
         <label class="haken zustimmung" id="agbzeile"><input type="checkbox" id="agbja"><span>I agree to the <a href="#nutzungsbedingungen" target="_blank" rel="noopener">terms of use</a>. I am responsible for the rights to names, logos and images in my design.</span></label>
-        <button type="button" class="knopf breit" id="speichern">Save PNG</button>
-        <p class="klein" id="agbhinweis">You can save as soon as you set the checkmark.</p>
+        <button type="button" class="knopf breit" id="speichern">Order the original</button>
+        <p class="klein" id="agbhinweis">You can order as soon as you tick the box.</p>
+        <button type="button" class="knopf rand breit" id="entwurf">Save draft with paint splash</button>
         <button type="button" class="knopf rand breit" id="teilen" hidden>Share scene image</button>
-        <progress id="fortschritt" max="1" value="0" hidden></progress>
         <p class="meldung" id="ladenmeldung" role="status"></p>
-        <details class="fach" data-wenn="datei=pixel"><summary>For the print shop: bleed and white layer</summary>
-          <div class="spalten" data-wenn="art=wand"><label class="feld"><span>File size</span><select data-k="crop"><option value="format">Full product size</option><option value="motiv">Design only, no margin</option></select></label><label class="feld"><span>Bleed per side</span><select data-k="bleed" data-t="n"><option value="0">None</option><option value="2">2 mm</option><option value="3">3 mm</option><option value="5">5 mm</option></select></label></div>
-          <p>Some print shops first print white under clear acrylic glass and on dark fabrics and need a separate file for that.</p><button type="button" class="knopf rand klein" id="weissmaske">Save white layer as PNG</button>
+        <details class="fach" data-wenn="art=wand"><summary>For the print shop: bleed</summary>
+          <label class="feld"><span>Bleed per side</span><select data-k="bleed" data-t="n"><option value="0">None</option><option value="2">2 mm</option><option value="3">3 mm</option><option value="5">5 mm</option></select></label>
         </details>
         <label class="haken"><input type="checkbox" data-merken><span>Remember draft on this device</span></label>
         </div>
       </section>
 
     </div>
-    <div class="fussleiste"><button type="button" class="knopf" id="fertigknopf">Done</button></div>
+    <div class="fussleiste"><button type="button" class="knopf rand" id="menueknopf">Menu</button><button type="button" class="knopf" id="fertigknopf">Next</button></div>
     </div>
 
     <!-- Namen, immer sichtbar -->
@@ -283,17 +287,16 @@
 
     <!-- Vorschau -->
     <div class="buehne" id="buehne">
-      <button type="button" id="vorschauknopf" aria-expanded="false"><canvas id="minibild" width="168" height="126" aria-hidden="true"></canvas><span id="vorschautext">Show preview</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500l8 8 8-8"/></svg></button>
       <div class="buehnenkopf">
+        <button type="button" id="vorschauknopf" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500l8 8 8-8"/></svg><span id="vorschautext">Show preview</span><canvas id="minibild" width="168" height="126" aria-hidden="true"></canvas></button>
         <div class="segment zwei schmal" role="radiogroup" aria-label="View"><label><input type="radio" name="view" data-k="view" value="motiv"><span>Design</span></label><label><input type="radio" name="view" data-k="view" value="szene"><span>Scene</span></label></div>
         <div class="segment zwei schmal" role="radiogroup" aria-label="Side" data-wenn="art=kleidung"><label><input type="radio" name="side" data-k="side" value="vorn"><span>Front</span></label><label><input type="radio" name="side" data-k="side" value="hinten"><span>Back</span></label></div>
         <div class="werkzeug"><button type="button" class="ikon" id="zurueckschritt" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L3 10l5 5M3 10h11a6 6 0 0 1 0 12h-3"/></svg></button><button type="button" class="ikon" id="vorschritt" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l5 5-5 5M21 10H10a6 6 0 0 0 0 12h3"/></svg></button></div>
         <div class="zoom" role="group" aria-label="Zoom"><button type="button" class="ikon" id="zoomminus" aria-label="Smaller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" class="zoomwert" id="zoomwert" title="Show all">100 %</button><button type="button" class="ikon" id="zoomplus" aria-label="Larger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
         <button type="button" class="ikon" id="vollbild" aria-label="Show large preview" title="Show large preview" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-        <button type="button" class="knopf klein" id="zudennamen">Names</button>
       </div>
-      <div class="bildflaeche laedt" id="bildflaeche" tabindex="0" role="group" aria-label="Preview. Plus and minus zoom, zero shows everything."><canvas id="bild" role="img" aria-label="Preview of your design"></canvas><canvas id="griff" aria-hidden="true"></canvas><button type="button" class="knopf rand klein" id="wandmitte" hidden>Center</button><a class="kitag" id="kitag" href="#ki" target="_blank" rel="noopener" hidden><b>AI</b>Scene made with AI</a><div class="warten" id="warten" hidden><canvas id="wartebild" aria-hidden="true"></canvas><p id="wartetext">Arranging names …</p></div></div>
-      <p class="schutzzeile"><b>Copy protection</b><span>Washed out at the bottom right in the preview only. Your original is flawless.</span></p>
+      <div class="bildflaeche laedt" id="bildflaeche" tabindex="0" role="group" aria-label="Preview. Plus and minus zoom, zero shows everything."><canvas id="bild" role="img" aria-label="Preview of your design"></canvas><canvas id="klecks" aria-hidden="true"></canvas><canvas id="griff" aria-hidden="true"></canvas><button type="button" class="knopf rand klein" id="wandmitte" hidden>Center</button><a class="kitag" id="kitag" href="#ki" target="_blank" rel="noopener" hidden><b>AI</b>Scene made with AI</a><div class="warten" id="warten" hidden><canvas id="wartebild" aria-hidden="true"></canvas><p id="wartetext">Arranging names …</p></div></div>
+      <p class="schutzzeile"><b>Draft</b><span>The splash is only in the draft, never in the original you get after paying.</span></p>
       <p class="bildmeldung" id="bildunterschrift" role="status"></p>
       <div class="szenenwahl" id="szenenwahl"><p class="blattkopf"><b id="blatttitel">Scene</b><span id="blattzahl" role="status"></span></p><button type="button" class="blatt" id="blattzurueck" aria-label="Previous two"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3L7 12l9 9"/></svg></button><button type="button" class="blatt" id="blattvor" aria-label="Next two"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l9 9-9 9"/></svg></button><div class="raumwahl" id="raumwahl" role="radiogroup" aria-label="Room" data-wenn="art=wand"></div><div class="groessenreihe" id="vergleich" role="group" aria-label="Clothing sizes compared" data-wenn="art=kleidung"></div></div>
     </div>
@@ -353,7 +356,7 @@
 <div id="ansicht-nutzungsbedingungen" class="ansicht text" hidden>
   <h1>Terms of use</h1>
   <p>As of December 27, 2026</p>
-  <h2>1. Who is behind this</h2><p>NameYourFrame is a free service by Max Kober. Address and e-mail are in the <a href="#impressum">legal notice</a>. These terms apply when you create a design with NameYourFrame. You confirm them with a checkmark before saving.</p>
+  <h2>1. Who is behind this</h2><p>NameYourFrame is a service by Max Kober. Address and e-mail are in the <a href="#impressum">legal notice</a>. These terms apply when you create a design with NameYourFrame. You confirm them with a checkmark before ordering or saving. Designing and the draft with the paint splash are free. The original without the paint splash costs money. The terms of sale, which you see before paying, apply to it as well.</p>
   <h2>2. What NameYourFrame does</h2><p>NameYourFrame is a tool that runs in your browser. Your names, images and finished designs stay on your device. I never see them, I do not store them and I do not publish them. That is why I cannot check them either. I do not sell prints.</p>
   <h2>3. What you are responsible for</h2><p>You decide which names, texts and images you use and what you do with the finished design. Only use content for which you have the necessary rights or whose use is permitted by law. Pay special attention to:</p>
   <ul><li>Logos, brands and club crests</li><li>characters and images from movies, series, games and comics</li><li>other people’s photos, works of art, book and album covers</li><li>photos and names of other people</li></ul>
@@ -361,7 +364,7 @@
   <h2>4. Printing privately, selling, showing</h2><p>Single prints for your private use can be allowed even with protected content. If you want to sell a design, advertise with it or show it in public, you usually need permission from the rights holders for protected content. Clarify this first. A print shop may refuse an order.</p>
   <h2>5. What is protected about NameYourFrame</h2><p>Name, logo, texts, design, program code, film and the edited silhouettes of this page belong to Max Kober, unless they are under the licenses of others. You may have your finished design printed, give it away and show it. Section 4 applies here too.</p>
   <p>Without my written permission the following is not allowed:</p>
-  <ul><li>removing or bypassing the copy protection or the cover of the preview, not even with AI</li><li>using previews, screenshots or silhouettes to rebuild them by hand, with software or with AI</li><li>extracting, collecting, passing on or selling the silhouettes</li><li>copying the page or essential parts of it or running it as your own service</li><li>automatically reading out content or using it to train AI</li></ul>
+  <ul><li>removing or bypassing the paint splash or the cover of the preview, not even with AI</li><li>using previews, screenshots or silhouettes to rebuild them by hand, with software or with AI</li><li>extracting, collecting, passing on or selling the silhouettes</li><li>copying the page or essential parts of it or running it as your own service</li><li>automatically reading out content or using it to train AI</li></ul>
   <p>I expressly reserve the use for text and data mining under Section 44b (3) of the German Copyright Act (UrhG) and Article 4 (3) of Directive (EU) 2019/790. The reservation is also stated in machine-readable form in this page. Whatever the law allows mandatorily remains unaffected.</p>
   <h2>6. AI labeling</h2><p>Rooms and people in the scenes are made with AI. That is why the scene image carries an AI label. Do not remove it when you pass on or publish the image. Details are in the <a href="#ki">AI notes</a>.</p>
   <h2>7. No connection to brands</h2><p>NameYourFrame has no business connection with the companies, bands, clubs or people whose names or signs users enter.</p>
@@ -419,25 +422,27 @@
 
 <footer class="fuss"><p>© 2026 Max Kober. <a href="#ki">Rooms and people are made with AI.</a></p><nav aria-label="Legal"><button type="button" class="linkknopf" id="filmnochmal">Watch the intro</button><a href="#nutzungsbedingungen">Terms of use</a><a href="#ki">AI notes</a><a href="#impressum">Legal notice</a><a href="#datenschutz">Privacy</a></nav></footer>
 
-<script src="js/vendor/opentype.min.js?v=25"></script>
-<script src="js/vendor/fflate.js?v=25"></script>
-<script src="js/formen.js?v=25"></script>
-<script src="js/shapes.js?v=25"></script>
-<script src="js/kontur.js?v=25"></script>
-<script src="js/schriftzug.js?v=25"></script>
-<script src="js/motif.js?v=25"></script>
-<script src="js/export.js?v=25"></script>
-<script src="js/scene.js?v=25"></script>
-<script src="js/core.js?v=25"></script>
-<script src="js/ideen.js?v=25"></script>
-<script src="js/farben.js?v=25"></script>
-<script src="js/grund.js?v=25"></script>
-<script src="js/gesicht.js?v=25"></script>
-<script src="js/eigen.js?v=25"></script>
-<script src="js/buehne.js?v=25"></script>
-<script src="js/schutz.js?v=25"></script>
-<script src="js/zaehler.js?v=25"></script>
-<script src="js/en.js?v=25"></script>
-<script src="js/app.js?v=25"></script>
+<script src="js/vendor/opentype.min.js?v=26"></script>
+<script src="js/vendor/fflate.js?v=26"></script>
+<script src="js/formen.js?v=26"></script>
+<script src="js/shapes.js?v=26"></script>
+<script src="js/kontur.js?v=26"></script>
+<script src="js/schriftzug.js?v=26"></script>
+<script src="js/motif.js?v=26"></script>
+<script src="js/export.js?v=26"></script>
+<script src="js/scene.js?v=26"></script>
+<script src="js/core.js?v=26"></script>
+<script src="js/ideen.js?v=26"></script>
+<script src="js/farben.js?v=26"></script>
+<script src="js/grund.js?v=26"></script>
+<script src="js/gesicht.js?v=26"></script>
+<script src="js/eigen.js?v=26"></script>
+<script src="js/buehne.js?v=26"></script>
+<script src="js/klecks.js?v=26"></script>
+<script src="js/schutz.js?v=26"></script>
+<script src="js/zaehler.js?v=26"></script>
+<script src="js/kasse.js?v=26" data-server=""></script>
+<script src="js/en.js?v=26"></script>
+<script src="js/app.js?v=26"></script>
 </body>
 </html>
