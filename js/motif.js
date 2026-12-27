@@ -39,7 +39,7 @@
   /* Text -> Kontur, auf die eigene Umrissbox normiert (0..1) */
   function outline(fs, text, italic) {
     var font = fs.main; if (!covers(font, text)) { for (var i = 0; i < fs.alt.length; i++) if (covers(fs.alt[i], text)) { font = fs.alt[i]; break; } }
-    var cmds = font.getPath(text, 0, 0, 1000, { kerning: true }).commands, sk = italic ? 0.21 : 0;
+    var cmds = root.Schriftzug.zu(font.getPath(text, 0, 0, 1000, { kerning: true }).commands), sk = italic ? 0.21 : 0;
     var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, out = [], px = 0, py = 0;
     function b(x, y) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
     function X(x, y) { return x - y * sk; }
@@ -74,12 +74,14 @@
   function mul(a, b) { return [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]]; }
   function mk(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; }
   function alphaOf(c) { var d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data, f = new Float32Array(c.width * c.height); for (var i = 0; i < f.length; i++) f[i] = d[i * 4 + 3] / 255; return f; }
+  /* Jeder Teil eines Umrisses endet mit Z, sonst fehlt an der Startecke ein Stück vom Rand */
+  function schluss(d) { return d.replace(/([^\sZz])\s*(?=M|$)/g, '$1Z'); }
   function prepShape(s, o) {
     o = o || {}; var ang = (((o.rot || 0) + (o.tilt || 0)) % 360 + 360) % 360, r = ang * Math.PI / 180, st = o.stretch || 1, fx = o.flip ? -1 : 1, co = Math.cos(r), si = Math.sin(r), m0 = [co * st * fx, si * st * fx, -si, co, 0, 0], b = [1e9, 1e9, -1e9, -1e9];
     if (Math.abs(ang % 90) < 0.01) { co = Math.round(co); si = Math.round(si); m0 = [co * st * fx, si * st * fx, -si, co, 0, 0]; [[0, 0], [s.w, 0], [0, s.h], [s.w, s.h]].forEach(function (p) { var x = m0[0] * p[0] + m0[2] * p[1], y = m0[1] * p[0] + m0[3] * p[1]; b = [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)]; }); }
     else { var D = Math.hypot(s.w * st, s.h) * 1.02, k = 700 / D, c = mk(1400, 1400), x = c.getContext('2d', { willReadFrequently: true }); x.setTransform(k, 0, 0, k, 700, 700); s.out.forEach(function (d) { x.fill(P2(d, m0), s.eo ? 'evenodd' : 'nonzero'); }); var q = x.getImageData(0, 0, 1400, 1400).data; for (var i = 0; i < 1960000; i++) if (q[i * 4 + 3] > 100) { var X = i % 1400, Y = (i / 1400) | 0; if (X < b[0]) b[0] = X; if (X >= b[2]) b[2] = X + 1; if (Y < b[1]) b[1] = Y; if (Y >= b[3]) b[3] = Y + 1; } b = b.map(function (v) { return (v - 700) / k; }); }
     var bw = b[2] - b[0], bh = b[3] - b[1], u = 1000 / Math.max(bw, bh), m = mul([u, 0, 0, u, -b[0] * u, -b[1] * u], m0), S = { W: bw * u, H: bh * u, m: m, u: u * Math.sqrt(st), raw: s, rule: s.eo ? 'evenodd' : 'nonzero', ang: ang, ring: {} };
-    S.svg = s.out.map(function (d) { return [d, m]; }); S.out = S.svg.map(function (q) { return P2(q[0], q[1]); });
+    S.svg = s.out.map(function (d) { return [schluss(d), m]; }); S.out = S.svg.map(function (q) { return P2(q[0], q[1]); });
     if (o.grow) {
       var g = o.grow, d2 = offset(S, g); if (d2) { var nw = S.W + 2 * g, nh = S.H + 2 * g, k2 = 1000 / Math.max(nw, nh), T = [k2, 0, 0, k2, g * k2, g * k2]; S.W = nw * k2; S.H = nh * k2; S.m = mul(T, m); S.u *= k2; S.rule = 'evenodd'; S.svg = [[d2, T]]; S.out = [P2(d2, T)]; S.ring = {}; S.grown = 1; }
     }

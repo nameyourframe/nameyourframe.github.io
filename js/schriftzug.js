@@ -3,9 +3,11 @@
 (function (root) {
   'use strict';
   function n1(v) { return Math.round(v * 10) / 10; }
+  /* Die Schriftdateien liefern Umrisse ohne Schlussbefehl. Ohne ihn bleibt die Startecke beim Nachziehen mit einer Linie offen, der Rand bekommt dort eine Kerbe. */
+  function zu(c) { var o = []; c.forEach(function (q) { if (q.type === 'M' && o.length && o[o.length - 1].type !== 'Z') o.push({ type: 'Z' }); o.push(q); }); if (o.length && o[o.length - 1].type !== 'Z') o.push({ type: 'Z' }); return o; }
   /* Zeile als Liste von Kommandos, Umrissbox beginnt bei 0/0, Höhe = 1 */
   function line(font, text) {
-    var P = font.getPath(text, 0, 0, 1000, { kerning: true, letterSpacing: -0.012 }), c = P.commands, b = P.getBoundingBox(), H = b.y2 - b.y1, W = b.x2 - b.x1;
+    var P = font.getPath(text, 0, 0, 1000, { kerning: true, letterSpacing: -0.012 }), c = zu(P.commands), b = P.getBoundingBox(), H = b.y2 - b.y1, W = b.x2 - b.x1;
     if (!(W > 0) || !(H > 0)) return null;
     return { a: W / H, c: c.map(function (q) { var o = { t: q.type }; ['x', 'x1', 'x2'].forEach(function (k) { if (q[k] !== undefined) o[k] = (q[k] - b.x1) / H; }); ['y', 'y1', 'y2'].forEach(function (k) { if (q[k] !== undefined) o[k] = (q[k] - b.y1) / H; }); return o; }) };
   }
@@ -36,6 +38,6 @@
     pts.forEach(function (p) { d += p[0]; for (var i = 1; i < p.length; i++) d += (i > 1 ? ' ' : '') + n1(p[i][0] - box[0]) + ' ' + n1(p[i][1] - box[1]); });
     return { w: n1(box[2] - box[0]), h: n1(box[3] - box[1]), out: [d] };
   }
-  root.Schriftzug = { build: build };
+  root.Schriftzug = { build: build, zu: zu };
   if (typeof module !== 'undefined') module.exports = root.Schriftzug;
 })(typeof window !== 'undefined' ? window : globalThis);
