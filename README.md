@@ -12,11 +12,10 @@ Alle Texte stehen in `index.html` (englisch in `en.html`, verbindlich ist die de
 
 ## Schutz der Motive
 
-- `js/schutz.js` legt ein deckendes Wasserzeichen über jede Vorschau, jede Szene und jede Miniatur. Es benutzt die Farben des Motivs, steht dicht als Schrift zwischen den Namen und versetzt das Motiv in schmalen Streifen. Unter dem Zeichen fehlt das Motiv also wirklich, und Reste lassen sich schlecht von echten Namen unterscheiden.
-- Das Zeichen sitzt immer an derselben Stelle. Mehrere Bildschirmfotos zu überlagern bringt deshalb nichts.
+- `js/pfeil.js` zeichnet einen Dartpfeil mit Schild über jede Vorschau, jede Szene und den gespeicherten Entwurf. Darunter fehlen die Namen wirklich, die Stelle lässt sich also nicht freilegen.
+- Das vollständige Motiv entsteht erst für die Bestellung und geht dann an den Bestellserver.
 - Die längste Seite des Motivs hat in der Vorschau höchstens 1000 Pixel (`SCHARF` in `js/app.js`).
-- Die Vorschau wird unscharf, sobald das Fenster den Fokus verliert, gedruckt oder die Taste für Bildschirmfotos gedrückt wird. Das fängt nicht jedes Bildschirmfoto ab.
-- Das saubere Motiv entsteht erst beim Speichern.
+- Die Vorschau wird verdeckt, sobald das Fenster den Fokus verliert oder die Taste für Bildschirmfotos gedrückt wird. Jedes Bildschirmfoto verhindern kann eine Webseite nicht.
 - `robots.txt`, `.well-known/tdmrep.json` und die Angaben im Kopf der Seiten enthalten den Vorbehalt gegen Text und Data Mining und KI-Training.
 - Vollständig schützen lässt sich nur, was erst nach einer Zahlung von einem Server kommt.
 
