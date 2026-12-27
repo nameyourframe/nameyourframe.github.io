@@ -65,6 +65,8 @@
       var v = view(), X = (q.x - v.x) * v.k, Y = (q.y - v.y) * v.k, R = q.r * v.k, t = (now - fT) / 1000 - .5; if (ruhig()) Pfeil.male(x, X, Y, R, {}); else if (t < 0) Pfeil.flug(x, X, Y, R, 1 + t / .5); else Pfeil.male(x, X, Y, R, { t: t });
       if (t < 1.9 && !ruhig()) fR = requestAnimationFrame(pfeilBild); else fZ = setTimeout(function () { fZ = 0; pfeilAn(); }, ruhig() ? 160 : 34);
     }
+    /* ---- Film auf der Bühne: mal(ctx, 0..1) zeichnet jedes Bild, danach schlägt der Dartpfeil ein ---- */
+    function film(T, mal) { if (!sc || !measure()) return Promise.resolve(false); if (playing) playing.stop = true; var me = { stop: false }; playing = me; var x = cv.getContext('2d'), breite = W; o.grip.getContext('2d').clearRect(0, 0, W, H); return new Promise(function (ok) { var t0 = performance.now(); (function run(now) { var t = (now - t0) / T; if (me.stop || t >= 1 || cv.width !== breite) { if (playing === me) playing = null; if (!me.stop) pfeilNeu(); ok(!me.stop); return; } x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; mal(x, Math.max(0, t)); requestAnimationFrame(run); })(t0); }); }
     /* ---- Namen fliegen an ihren Platz ---- */
     function reveal(D, st, back, dur, ueber) { // Motivansicht; gibt ein Versprechen zurück
       if (!sc || !measure()) return Promise.resolve(); if (playing) playing.stop = true; var me = { stop: false }; playing = me; var v = view(), base = mk(W, H), bx = base.getContext('2d'); back(bx, v); Motif.draw(bx, D, st, -v.x * v.k, -v.y * v.k, v.k, { ohneText: true });
@@ -83,7 +85,7 @@
     new ResizeObserver(function () { if (sc) { last = null; render(); } }).observe(box);
     return {
       show: function (s, opt) { var neu = !sc || sc.id !== s.id; sc = s; if (neu) { z = 1; px = py = 0; if (hover) hover = false; zeig = fest = null; } label(); pfeilAn(); return render(opt); },
-      render: render, reset: reset, marke: function (q) { if (String(q) === String(fest)) return; fest = q; quick(); }, zoom: function (f) { zoomAt(f, W / 2, H / 2); }, reveal: reveal, stop: function () { if (playing) playing.stop = true; }, playing: function () { return !!playing; }, size: function () { return [W, H]; }
+      render: render, reset: reset, marke: function (q) { if (String(q) === String(fest)) return; fest = q; quick(); }, zoom: function (f) { zoomAt(f, W / 2, H / 2); }, reveal: reveal, film: film, sicht: function () { return view(); }, stop: function () { if (playing) playing.stop = true; }, playing: function () { return !!playing; }, size: function () { return [W, H]; }
     };
   }
   /* ---- Warten: die Form wird ausgeschnitten ---- */

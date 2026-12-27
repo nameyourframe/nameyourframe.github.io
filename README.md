@@ -1,6 +1,6 @@
 # NameYourFrame
 
-Setzt Namen und Begriffe dicht an dicht in eine Silhouette und gibt druckfertige Dateien für Poster, Leinwand, Acrylglas, Metall, T-Shirt, Pullover und Hoodie aus. Alles läuft im Browser, es gibt keinen Server und keine Anmeldung.
+Zwei Funktionen auf einer Seite: Die **Wortwolke** setzt Namen und Begriffe dicht an dicht in eine Silhouette. Das **Mosaik** setzt viele eigene Fotos zu einem großen Bild zusammen. Beide geben druckfertige Dateien für Poster, Leinwand, Acrylglas, Metall, T-Shirt, Pullover und Hoodie aus. Alles läuft im Browser, es gibt keinen Server und keine Anmeldung.
 
 ## Impressum, Datenschutz und Nutzungsbedingungen
 
@@ -36,7 +36,7 @@ und `http://localhost:8000` öffnen.
 
 | Datei | Aufgabe |
 | --- | --- |
-| `index.html` | Startseite, Studio, Impressum, Datenschutz |
+| `index.html` | Startseite, beide Studios (`#studio` Wortwolke, `#mosaik` Mosaik), Impressum, Datenschutz |
 | `en.html`, `js/en.js` | englische Fassung: gleicher Aufbau, alle Texte übersetzt |
 | `css/style.css` | Gestaltung der Seite |
 | `css/studio.css` | Gestaltung des Studios: Kategorien, Namensliste, Karte zum angetippten Teil |
@@ -46,7 +46,7 @@ und `http://localhost:8000` öffnen.
 | `js/ideen.js` | Beispiele, ausgedachte Namenslisten, 60 Farbvorlagen |
 | `js/farben.js` | Farbreihe mit zwölf Grautönen und vierzehn Farben, passende Farben zu jeder Füllung |
 | `js/grund.js` | Hintergründe: Farbe, Verlauf und zehn Muster |
-| `js/engine.js` | Generator für Klar, Kontur und Mosaik, läuft im Hintergrund |
+| `js/engine.js` | Generator für Klar, Kontur und Dicht (im Programm `mosaik`), läuft im Hintergrund |
 | `js/core.js` | verbindet Eingaben und Generator, setzt Rillen und Rundungen, prüft am Ende jeden Namen |
 | `js/kontur.js` | zeichnet Umrisse aus Pixeln als Kurven nach |
 | `js/schriftzug.js` | baut Formen aus eigenem Text |
@@ -57,7 +57,11 @@ und `http://localhost:8000` öffnen.
 | `js/schutz.js` | Wasserzeichen, KI-Zeichen, Angaben in Bilddateien |
 | `js/zaehler.js` | Zählung ohne Personenbezug, ab Werk aus |
 | `js/export.js` | PNG in beliebiger Größe mit dpi-Angabe |
-| `js/app.js` | Bedienung |
+| `js/app.js` | Bedienung der Startseite und der Wortwolke, Wechsel zwischen beiden Funktionen |
+| `js/mosaik-app.js`, `js/mosaik-en.js` | Bedienung des Mosaiks und ihre englischen Texte, werden erst beim Öffnen des Mosaiks geladen |
+| `js/mosaik.js`, `js/mosaik-helfer.js` | Mosaik berechnen, läuft im Hintergrund |
+| `js/beispiele.js`, `img/mosaik` | Beispiele, Beispielfotos und Bilder des Mosaiks |
+| `js/startfilm.js` | Startfilm mit beiden Funktionen |
 | `js/startfilm.js` | Startfilm beim Öffnen, speichert nichts und lässt sich überspringen |
 | `video/`, `img/anleitung/` | Trailer mit 28 Sekunden und Bilder der Anleitung (hoch für Handys, quer für Bildschirme, `-en` und `en-` für Englisch) |
 | `img/band/`, `img/band-en/` | Beispielbilder der Startseite |

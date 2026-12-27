@@ -8,6 +8,8 @@
 
 **Szenenbilder** (`img/raum`, `img/person`, `img/band`, `img/band-en`): mit dem Bildgenerator von Canva erzeugt und weiterbearbeitet. Die Personen gibt es nicht. Für die Nutzung gelten die Canva-Bedingungen für KI-Inhalte.
 
+**Beispielfotos und Mosaike** (`img/mosaik`): Fotos mit dem Bildgenerator von Canva erzeugt und weiterbearbeitet. Die gezeigten Menschen und Orte gibt es nicht. Die Mosaike daraus hat NameYourFrame berechnet.
+
 **Logo** (`img/biene.svg`, `img/icon.svg`): eigene Zeichnung.
 
 **Film und Bildanleitung** (`video`, `img/anleitung`): eigene Animation. Räume und Personen darin stammen aus den KI-Bildern oben, das Hundefoto ist ebenfalls mit dem Bildgenerator von Canva erzeugt. Die Musik ist berechnet, ohne Aufnahmen oder Klangbibliotheken.

@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>NameYourFrame: names brought into shape</title>
+<title>NameYourFrame: word clouds and photo mosaics</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="description" content="Place favorite bands, places, movies or family names into a silhouette and download your design ready to print for poster, acrylic glass, metal, T-shirt and hoodie. No sign-up.">
-<meta name="claude:search" content="Generator that places names into silhouettes, for posters, acrylic glass, metal and shirts">
+<meta name="description" content="Turn names into a word cloud in your favorite shape or many photos into a mosaic. Ready to print for canvas, poster, acrylic, metal, T-shirt and hoodie. No sign-up.">
+<meta name="claude:search" content="Generator for word clouds in the shape of a silhouette and for photo mosaics from your own pictures, for posters, canvas, acrylic, metal and shirts">
 <meta name="theme-color" content="#ffcf1a">
 <meta property="og:title" content="NameYourFrame">
-<meta property="og:description" content="From afar ONE picture. Up close YOUR picture. Names brought into shape, ready for wall and shirt.">
+<meta property="og:description" content="From afar, ONE picture. Up close, YOUR picture. As a word cloud made of names or a mosaic made of photos.">
 <meta property="og:image" content="img/band-en/gitarre.jpg">
 <meta name="robots" content="index,follow,noai,noimageai">
 <meta name="tdm-reservation" content="1">
@@ -23,14 +23,14 @@
 <script>(function(){var d=document.documentElement,q=location.search;if(/[?&]handy/.test(q)&&window.top!==window)d.classList.add('handy');if(/[?&]direkt/.test(q)){history.replaceState(null,'',location.pathname+q.replace(/([?&])direkt&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if((!location.hash||location.hash==='#start')&&location.protocol!=='file:'&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mit-film')})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/dela-gothic-one-400.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=34">
-<link rel="stylesheet" href="css/studio.css?v=34">
+<link rel="stylesheet" href="css/style.css?v=35">
+<link rel="stylesheet" href="css/studio.css?v=35">
 </head>
 <body>
 <div id="startfilm"></div>
-<script src="js/startfilm.js?v=34"></script>
+<script src="js/startfilm.js?v=35"></script>
 <a class="skip" href="#inhalt">Skip to content</a>
-<div class="hinweis-datei" id="dateihinweis" hidden>You opened this page directly as a file. The generator only runs from a web address, for example on GitHub Pages. The file README.md explains how to do that.</div>
+<div class="hinweis-datei" id="dateihinweis" hidden>You opened this page directly as a file. The generator only runs from a web address, for example on GitHub Pages. The file README.md explains how.</div>
 
 <header class="kopf">
   <a class="marke" href="#start" aria-label="NameYourFrame, to the home page"><img src="img/biene.svg" alt="" width="60" height="44"><span class="schnitt" style="--c:61.1%" data-t="NameYourFrame" aria-hidden="true"></span></a>
@@ -42,39 +42,55 @@
 <div id="ansicht-start" class="ansicht">
   <section class="auftakt">
     <h1><span class="satz">From afar <b>ONE</b> picture</span><span class="satz">Up close <b>YOUR</b> picture</span></h1>
-    <p class="unterzeile">Create individual designs. Ready to print for wall and shirt.</p>
-    <div class="vbox"><div class="vergleich" id="fotovergleich" style="--c:.6;--r:.47"><div class="vhund"><div class="vinnen"><img src="img/vergleich/foto.webp" width="1080" height="814" alt="Photo of a shepherd dog"><div class="vnamen"><img src="img/vergleich/namen-en.webp" width="1080" height="814" alt="The same dog as a silhouette, filled with pet names"></div><i class="vlinie" aria-hidden="true"></i><svg class="vhand" viewBox="-64 -8 162 152" aria-hidden="true"><path d="M-13,12a13,13 0 0 1 26,0V58V50a11.5,11.5 0 0 1 23,0V60a11.5,11.5 0 0 1 23,0V70a10.5,10.5 0 0 1 21,0V104c0,32 -19,50 -50,50h-14c-19,0 -30,-9 -40,-23L-49,93c-7,-10 8,-22 18,-13l18,16Z" transform="translate(0,-14)"/></svg></div></div><div class="vzimmer"><div class="vinnen"><img class="vdunkel" src="img/vergleich/raum.webp" width="1400" height="926" alt="Living room, dark at first"><div class="vhell"><img src="img/vergleich/raum.webp" width="1400" height="926" alt=""><img class="vlein" src="img/vergleich/leinwand-en.webp" width="904" height="711" alt="The design as a canvas on the living room wall"></div><i class="vlicht" aria-hidden="true"></i></div><span class="vtext wand">On your wall</span></div><i class="vkante" aria-hidden="true"></i><span class="vtext links">Your design</span><span class="vtext rechts">Your photo</span><span class="vki"><b>AI</b>Photo and room made with AI</span><input type="range" min="0" max="100" value="60" aria-label="Slide from photo to design to canvas"></div><p class="vhinweis"><i aria-hidden="true"></i>Touch the picture and slide your finger from left to right.</p></div>
-    <p class="los"><a class="knopf riesig" href="#studio">Start your own design</a></p>
+    <p class="unterzeile">As a word cloud made of names or a mosaic made of photos. Ready to print for wall and shirt.</p>
+    <div class="vbox"><div class="zeigwahl" role="group" aria-label="Show example"><button type="button" data-zeig="wortwolke" aria-pressed="true">Word cloud</button><button type="button" data-zeig="mosaik" aria-pressed="false">Mosaic</button></div><div class="vergleich" id="fotovergleich" style="--c:.6;--r:.47"><div class="vhund"><div class="vinnen"><img src="img/vergleich/foto.webp" width="1080" height="814" alt="Photo of a shepherd dog"><div class="vnamen"><img src="img/vergleich/namen-en.webp" width="1080" height="814" alt="The same dog as a silhouette, filled with pet names"></div><i class="vlinie" aria-hidden="true"></i><svg class="vhand" viewBox="-64 -8 162 152" aria-hidden="true"><path d="M-13,12a13,13 0 0 1 26,0V58V50a11.5,11.5 0 0 1 23,0V60a11.5,11.5 0 0 1 23,0V70a10.5,10.5 0 0 1 21,0V104c0,32 -19,50 -50,50h-14c-19,0 -30,-9 -40,-23L-49,93c-7,-10 8,-22 18,-13l18,16Z" transform="translate(0,-14)"/></svg></div></div><div class="vzimmer"><div class="vinnen"><img class="vdunkel" src="img/vergleich/raum.webp" width="1400" height="926" alt="Living room, dark at first"><div class="vhell"><img src="img/vergleich/raum.webp" width="1400" height="926" alt=""><img class="vlein" src="img/vergleich/leinwand-en.webp" width="904" height="711" alt="The design as a canvas on the living room wall"></div><i class="vlicht" aria-hidden="true"></i></div><span class="vtext wand">On your wall</span></div><i class="vkante" aria-hidden="true"></i><span class="vtext links">Your design</span><span class="vtext rechts">Your photo</span><span class="vki"><b>AI</b>Photo and room made with AI</span><input type="range" min="0" max="100" value="60" aria-label="Slide from photo to design to canvas"></div>
+    <div class="vergleich" id="mosaikvergleich" hidden style="--c:.6;--r:.47"><div class="vhund"><div class="vinnen"><img src="img/mosaik/vergleich/foto.webp" width="1080" height="814" alt="Photo of a laughing woman"><div class="vnamen"><img src="img/mosaik/vergleich/mosaik.webp" width="1080" height="814" alt="The same picture as a mosaic of many small photos"></div><i class="vlinie" aria-hidden="true"></i><svg class="vhand" viewBox="-64 -8 162 152" aria-hidden="true"><path d="M-13,12a13,13 0 0 1 26,0V58V50a11.5,11.5 0 0 1 23,0V60a11.5,11.5 0 0 1 23,0V70a10.5,10.5 0 0 1 21,0V104c0,32 -19,50 -50,50h-14c-19,0 -30,-9 -40,-23L-49,93c-7,-10 8,-22 18,-13l18,16Z" transform="translate(0,-14)"/></svg></div></div><div class="vzimmer"><div class="vinnen"><img class="vdunkel" src="img/mosaik/vergleich/raum.webp" width="1400" height="926" alt="Living room, dark at first"><div class="vhell"><img src="img/mosaik/vergleich/raum.webp" width="1400" height="926" alt=""><img class="vlein" src="img/mosaik/vergleich/leinwand.webp" width="904" height="711" alt="The mosaic as a canvas on the living room wall"></div><i class="vlicht" aria-hidden="true"></i></div><span class="vtext wand">On your wall</span></div><i class="vkante" aria-hidden="true"></i><span class="vtext links">Your mosaic</span><span class="vtext rechts">Your main picture</span><span class="vki"><b>AI</b>Photos and room made with AI</span><input type="range" min="0" max="100" value="60" aria-label="Slide from photo to mosaic and canvas"></div><p class="vhinweis"><i aria-hidden="true"></i>Touch the picture and slide your finger from left to right.</p></div>
+    <p class="los"><a class="knopf riesig" href="#studio">Create word cloud</a><a class="knopf riesig" href="#mosaik">Create mosaic</a></p>
   </section>
 
   <section class="laufband" aria-label="Examples of finished prints">
-    <div class="bandkopf"><h2>Or tap an example</h2><a class="bandki" href="#ki"><b>AI</b>Rooms and people are made with AI</a><button type="button" class="knopf klein gelb" id="bandstopp" aria-pressed="false">Pause</button></div>
+    <div class="bandkopf"><h2>Or tap an example</h2><a class="bandki" href="#ki"><b>AI</b>Rooms, people and photos are made with AI</a><button type="button" class="knopf klein gelb" id="bandstopp" aria-pressed="false">Pause</button></div>
     <div class="bandspur" id="bandspur" tabindex="0"></div>
+  </section>
+
+  <section class="eignung" id="eignung">
+    <div class="eignungkopf"><h2>Which pictures work well for a mosaic?</h2><a class="bandki" href="#ki"><b>AI</b>Photos made with AI</a></div>
+    <div class="eignungpaar">
+      <div><h3>Main picture</h3>
+        <div class="vergleichspaar"><figure class="ja"><img src="img/mosaik/eignung/haupt-ja.webp" alt="Mosaic of a dog’s head, the animal is recognizable at once" loading="lazy" width="640" height="480"><figcaption>One subject, filling the frame</figcaption></figure><figure class="nein"><img src="img/mosaik/eignung/haupt-nein.webp" alt="Mosaic of a market stall, individual things cannot be made out" loading="lazy" width="640" height="480"><figcaption>Lots of small details</figcaption></figure></div>
+        <ul><li class="ja">A face, a couple, a pet or a car, taken up close</li><li class="ja">Clear colors, good light, calm background</li><li class="nein">Groups with small faces, dark or flat pictures</li></ul></div>
+      <div><h3>Photos</h3>
+        <div class="vergleichspaar"><figure class="ja"><img src="img/mosaik/eignung/fotos-ja.webp" alt="Detail of a mosaic made from many different photos" loading="lazy" width="640" height="480"><figcaption>Many different photos</figcaption></figure><figure class="nein"><img src="img/mosaik/eignung/fotos-nein.webp" alt="Detail of a mosaic in which a few photos keep repeating" loading="lazy" width="640" height="480"><figcaption>Few photos, repeated often</figcaption></figure></div>
+        <ul><li class="ja">100 photos or more, a mix of light, dark and colorful</li><li class="ja">People, animals, trips, parties, food, plus sky, meadow and beach</li><li class="nein">Burst shots, screenshots and pictures with a lot of text</li></ul></div>
+    </div>
   </section>
 
   <section class="fragen" id="fragen">
     <h2>Frequently asked questions</h2>
     <div class="fragenliste">
     <details id="fragerechte"><summary>May I use logos, characters or band names of others?</summary><p>Single prints for yourself at home are often allowed. If you want to sell prints, post them online or advertise with them, you usually need permission for protected content. That includes brand logos, club crests, movie characters, album covers and other people’s photos. A print shop may turn down the order.</p><p>NameYourFrame does not check your images, because they stay on your device. You are responsible. Read more in the <a href="#nutzungsbedingungen">terms of use</a>. This is not legal advice.</p></details>
-    <details><summary>Are my names or photos transmitted?</summary><p>No. Everything is computed in your browser, including the cutout of your photos. For your first own photo the page downloads about 46 MB once. Read more under <a href="#datenschutz">privacy</a>.</p></details>
-    <details><summary>Why is there a dart in my design?</summary><p>It protects your draft from being copied. Your design is not drawn at all beneath the dart and its sign, so not even an AI can uncover it. The original file you get after paying has no dart. It is complete and sharp.</p></details>
+    <details><summary>Are my names or photos transmitted?</summary><p>No. Word cloud and mosaic are computed in your browser. The finished design is only transmitted when you order the original. If a photo is to become the shape of your word cloud, the page loads about 46 MB once. More in the <a href="#datenschutz">privacy notice</a>.</p></details>
+    <details><summary>Why is there a dart in my draft?</summary><p>It protects your draft from being copied. Your design is not drawn at all beneath the dart and its sign, so not even an AI can uncover it. The original file you get after paying has no dart. It is complete and sharp.</p></details>
     <details><summary>How do I get the original?</summary><p>You design for free and order only when you like everything. After you pay with PayPal or credit card, the files and the invoice are sent to your e-mail address automatically.</p></details>
-    <details><summary>What was made with AI?</summary><p>The rooms, the people and a large part of the silhouettes. Arranging your names is pure math, without AI. Everything else is in the <a href="#ki">AI notes</a>.</p></details>
+    <details><summary>What was made with AI?</summary><p>The rooms, the people, the sample photos and a large part of the silhouettes. Arranging your names and photos is pure calculation, without AI. Everything else is in the <a href="#ki">AI notes</a>.</p></details>
     <details><summary>Which file does the print shop need?</summary><p>For shirts, clear acrylic glass and brushed metal use the transparent PNG, for posters and canvas the PNG with background. 300 dpi is the usual value. NameYourFrame does not sell prints, you pick the print shop yourself.</p></details>
-    <details><summary>Which photos work as a shape?</summary><p>Almost any: people, animals, cars, objects. It works best when the subject is fully visible, sharp and stands out from the background. Nobody can detect parts that are hidden or cut off, so help out with the brush there.</p></details>
+    <details><summary>Which photo works as the shape of a word cloud?</summary><p>Almost any: people, animals, cars, objects. It works best when the subject is fully visible, sharp and stands out from the background. Nobody can detect parts that are hidden or cut off, so help out with the brush there.</p></details>
+    <details><summary>How many photos do I need for a mosaic?</summary><p>At least 30. From 100 on it gets varied, up to 1,000 are possible. With fewer photos, they repeat more often.</p></details>
+    <details><summary>How large should a mosaic be printed?</summary><p>With tiles of 2.5 cm you can see every photo well. About 770 tiles fit on 80 × 60 cm, about 1,730 on 120 × 90 cm. The more tiles, the clearer the big picture.</p></details>
     <details><summary>Where do the shirt sizes come from?</summary><p>From the published charts of three common unisex models by Stanley/Stella: Creator 2.0 (T-shirt), Changer 2.0 (sweatshirt) and Cruiser 2.0 (hoodie). Other brands cut a little differently. The chart of your print shop is what counts.</p></details>
     </div>
   </section>
 
-  <section class="schluss"><h2>Which names belong on your wall or on your shirt?</h2><a class="knopf gelb riesig" href="#studio">Start your own design</a></section>
+  <section class="schluss"><h2>What goes on your wall or on your shirt?</h2><p class="zweiknoepfe"><a class="knopf gelb riesig" href="#studio">Create word cloud</a><a class="knopf gelb riesig" href="#mosaik">Create mosaic</a></p></section>
 </div>
 
 <!-- ================= Studio ================= -->
 <div id="ansicht-studio" class="ansicht" hidden>
-  <h1 class="sr">Create a design</h1>
+  <h1 class="sr">Create word cloud</h1>
   <div class="studio" id="studio">
     <div class="arbeit">
     <div class="eingaben" id="eingaben">
+      <nav class="wechsel" aria-label="What would you like to create?"><a href="#studio" aria-current="true">Word cloud</a><a href="#mosaik">Mosaic</a></nav>
 
       <section class="schritt" data-s="produkt">
         <h2 class="hauptkopf"><button type="button" id="k-produkt" aria-expanded="false" aria-controls="l-produkt"><i class="zahl" aria-hidden="true"></i><span><b>Product</b><small data-wert="produkt"></small></span><i class="pfeil" aria-hidden="true"></i></button></h2>
@@ -306,7 +322,7 @@
 
 <dialog id="anleitung" class="anleitung" aria-labelledby="at">
   <div class="akopf"><h2 id="at" tabindex="-1">Guide</h2><button type="button" class="knopf klein" id="anleitungzu">Close</button></div>
-  <div class="ainhalt"><div class="filmbild" data-film></div><h3 class="folgetitel">Step by step in pictures</h3><ol class="bilderfolge" data-bilder></ol></div>
+  <div class="ainhalt"><div class="filmbild" data-film></div><h3 class="folgetitel">Step by step in pictures</h3><div class="wechsel" role="group" aria-label="Guide for"><button type="button" data-art="wortwolke" aria-pressed="true">Word cloud</button><button type="button" data-art="mosaik" aria-pressed="false">Mosaic</button></div><ol class="bilderfolge" data-bilder="wortwolke"></ol><ol class="bilderfolge" data-bilder="mosaik" hidden></ol></div>
 </dialog>
 <dialog id="rechte" class="rechte" aria-labelledby="rt">
   <form method="dialog" id="rechteform" novalidate>
@@ -346,27 +362,245 @@
   </div>
 </dialog>
 
+<!-- ================= Studio für das Mosaik, erzeugt von eins/teil.py ================= -->
+<!-- MOSAIK ANFANG -->
+<div id="mosaikwelt">
+<!-- ================= Studio ================= -->
+<div id="m-ansicht-studio" class="ansicht" hidden>
+  <h1 class="sr">Create word cloud</h1>
+  <div class="studio" id="m-studio">
+    <div class="arbeit">
+    <div class="eingaben" id="m-eingaben">
+      <nav class="wechsel" aria-label="What would you like to create?"><a href="#studio">Word cloud</a><a href="#mosaik" aria-current="true">Mosaic</a></nav>
+
+      <section class="schritt" data-s="produkt">
+        <h2 class="hauptkopf"><button type="button" id="m-k-produkt" aria-expanded="false" aria-controls="m-l-produkt"><i class="zahl" aria-hidden="true"></i><span><b>Product</b><small data-wert="produkt"></small></span><i class="pfeil" aria-hidden="true"></i></button></h2>
+        <div class="hauptleib" id="m-l-produkt" role="region" aria-labelledby="m-k-produkt" hidden>
+        <details class="unter" data-u="produktart"><summary><b>Product</b><span class="wert" data-wert="produktart"></span></summary><div class="unterleib">
+<div class="produktwahl" id="m-produktwahl" role="group" aria-label="Products"></div>
+        </div></details>
+        <details class="unter" data-u="format" data-wenn="art=wand"><summary><b>Size</b><span class="wert" data-wert="format"></span></summary><div class="unterleib">
+<div class="formatzeile"><select id="m-formatwahl" class="formatfeld"></select><div class="segment zwei lage" id="m-lage" role="radiogroup" aria-label="Position"><label><input type="radio" name="m-lage" value="hoch"><span>Portrait</span></label><label><input type="radio" name="m-lage" value="quer"><span>Landscape</span></label></div></div>
+<div class="masse" id="m-eigenmass" hidden><label class="feld"><span>Width in cm</span><input type="number" inputmode="decimal" min="10" max="200" step="0.1" data-k="wcm" data-t="n"></label><span class="mal" aria-hidden="true">×</span><label class="feld"><span>Height in cm</span><input type="number" inputmode="decimal" min="10" max="200" step="0.1" data-k="hcm" data-t="n"></label></div>
+<p class="tipp" id="m-drehtipp" hidden></p>
+<label class="regler"><span>Margin around the mosaic</span><input type="range" min="0" max="25" step="1" data-k="margin"><output data-o="margin"> %</output></label>
+        </div></details>
+        <details class="unter" data-u="stoff" data-wenn="art=kleidung"><summary><b>Fabric color</b><span class="wert" data-wert="stoff"></span></summary><div class="unterleib">
+<div class="stoffe" id="m-stoffe" role="radiogroup" aria-label="Fabric color"></div>
+        </div></details>
+        <details class="unter" data-u="groesse" data-wenn="art=kleidung" id="m-groessenteil"><summary><b>Size</b><span class="wert" data-wert="groesse"></span></summary><div class="unterleib">
+<div class="segment sieben" id="m-groessen" role="radiogroup" aria-label="Clothing size"></div><p class="klein" id="m-massegroesse"></p>
+<div id="m-groessenplatz"></div>
+        </div></details>
+        <details class="unter" data-u="person" data-wenn="art=kleidung"><summary><b>Person</b><span class="wert" data-wert="person"></span></summary><div class="unterleib">
+<div class="person">
+              <div><h3 id="m-pg">Gender</h3><div class="bildwahl zwei" id="m-wahlwho" role="radiogroup" aria-labelledby="m-pg"></div></div>
+              <div><h3 id="m-pk">Height</h3><div class="bildwahl drei" id="m-wahlheight" role="radiogroup" aria-labelledby="m-pk"></div></div>
+              <div><h3 id="m-pf">Build</h3><div class="bildwahl drei" id="m-wahlbuild" role="radiogroup" aria-labelledby="m-pf"></div></div>
+            </div>
+        </div></details>
+        <details class="unter" data-u="druck" data-wenn="art=kleidung"><summary><b>Print width and position</b><span class="wert" data-wert="druck"></span></summary><div class="unterleib">
+<div><div class="segment drei" role="radiogroup" aria-label="Format of the mosaic"><label><input type="radio" name="m-verh" data-k="verh" value="hoch"><span>Portrait</span></label><label><input type="radio" name="m-verh" data-k="verh" value="quadrat"><span>Square</span></label><label><input type="radio" name="m-verh" data-k="verh" value="quer"><span>Landscape</span></label></div><label class="regler gross"><span>Print width</span><input type="range" min="5" max="45" step="0.5" data-k="printW"><output data-o="printW"> cm</output></label><p class="klein" id="m-drucktipp"></p></div>
+<div class="lagen" id="m-lagen" role="group" aria-label="Position"></div>
+<div class="spalten"><label class="regler"><span>Higher or lower</span><input type="range" min="-20" max="30" step="0.5" data-k="posY" id="m-posY"><output id="m-posYtext"></output></label><label class="regler"><span>Left or right</span><input type="range" min="-20" max="20" step="0.5" data-k="posX" id="m-posX"><output id="m-posXtext"></output></label></div>
+        </div></details>
+        <details class="unter" data-u="hintergrund"><summary><b><span id="m-hgtitel">Background</span></b><span class="wert" data-wert="hintergrund"></span></summary><div class="unterleib">
+<div id="m-hintergrund">
+            
+            <div class="segment fuenf" id="m-hgart" role="radiogroup" aria-label="Background"><label class="hgohne"><input type="radio" name="m-out" data-k="out" value="ohne"><span>Transparent</span></label><label><input type="radio" name="m-out" data-k="out" value="farbe"><span>Color</span></label><label><input type="radio" name="m-out" data-k="out" value="verlauf"><span>Gradient</span></label><label><input type="radio" name="m-out" data-k="out" value="muster"><span>Pattern</span></label><label><input type="radio" name="m-out" data-k="out" value="bild"><span>Image</span></label></div>
+            <p class="hinweis" data-wenn="out=ohne" id="m-klartext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span></span></p>
+            <div class="musterwahl" id="m-musterwahl" role="group" aria-label="Ready-made backgrounds" data-wenn="out=muster"></div>
+            <div data-wenn="out=bild"><label class="knopf datei">Upload your own image<input type="file" id="m-hintergrunddatei" accept="image/*"></label><p class="rechtezeile">Only use images you are allowed to use.</p><p class="meldung" id="m-hintergrundmeldung" role="status"></p>
+              <div class="nuraussen regler2" hidden><label class="regler"><span>Zoom in</span><input type="range" min="1" max="4" step="0.05" data-k="oz"></label><label class="regler"><span>Left, right</span><input type="range" min="0" max="1" step="0.01" data-k="ox"></label><label class="regler"><span>Up, down</span><input type="range" min="0" max="1" step="0.01" data-k="oy"></label></div></div>
+            <div class="farbzeile" data-farbe="base" data-wenn="out=farbe|verlauf|muster"><span id="m-basename">Color</span></div>
+            <div class="farbzeile" data-farbe="base2" data-wenn="out=verlauf|muster"><span id="m-base2name">Second color</span></div>
+            <div class="segment drei" data-wenn="out=verlauf" role="radiogroup" aria-label="Direction of the gradient"><label><input type="radio" name="m-bw" data-k="bw" data-t="n" value="0"><span>Downward</span></label><label><input type="radio" name="m-bw" data-k="bw" data-t="n" value="45"><span>Diagonal</span></label><label><input type="radio" name="m-bw" data-k="bw" data-t="n" value="90"><span>Sideways</span></label></div>
+            <div class="regler2" data-wenn="out=farbe|verlauf|muster|bild"><label class="regler"><span>Brightness</span><input type="range" min="-100" max="100" step="2" data-k="ob"><output data-o="ob"> %</output></label><label class="regler"><span id="m-okname">Contrast</span><input type="range" min="-100" max="100" step="2" data-k="ok"><output data-o="ok"> %</output></label></div>
+            <div class="regler2" data-wenn="flaeche=true"><label class="regler"><span>Margin of the panel</span><input type="range" min="0" max="40" step="1" data-k="oPad"><output data-o="oPad"> %</output></label><label class="regler"><span>Round the corners</span><input type="range" min="0" max="50" step="1" data-k="oRund"><output data-o="oRund"> %</output></label></div>
+          </div>
+        </div></details>
+        <details class="unter" data-u="rahmen" data-wenn="product=poster"><summary><b>Picture frame</b><span class="wert" data-wert="rahmen"></span></summary><div class="unterleib">
+<div class="segment vier"><label><input type="radio" name="m-frame" data-k="frame" value="schwarz"><span>Black</span></label><label><input type="radio" name="m-frame" data-k="frame" value="weiss"><span>White</span></label><label><input type="radio" name="m-frame" data-k="frame" value="eiche"><span>Oak</span></label><label><input type="radio" name="m-frame" data-k="frame" value="ohne"><span>None</span></label></div><p class="hinweis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>The frame is for viewing only. It is not printed.</span></p>
+        </div></details>
+        <details class="unter" data-u="raum" data-wenn="art=wand" id="m-raumteil"><summary><b>Room</b><span class="wert" data-wert="raum"></span></summary><div class="unterleib">
+<div id="m-raumplatz"></div>
+        </div></details>
+        <p class="hinweis" data-wenn="art=kleidung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Shirt, fabric color and person only show what it will look like. Only your mosaic is printed.</span></p>
+        </div>
+      </section>
+
+      <section class="schritt" data-s="haupt">
+        <h2 class="hauptkopf"><button type="button" id="m-k-haupt" aria-expanded="false" aria-controls="m-l-haupt"><i class="zahl" aria-hidden="true"></i><span><b>Main picture</b><small data-wert="haupt"></small></span><i class="pfeil" aria-hidden="true"></i></button></h2>
+        <div class="hauptleib" id="m-l-haupt" role="region" aria-labelledby="m-k-haupt" hidden>
+        <div class="hauptfeld" id="m-hauptfeld"><canvas id="m-hauptmini" width="220" height="165" aria-hidden="true"></canvas><div><label class="knopf datei"><span id="m-hauptknopftext">Choose main picture</span><input type="file" id="m-hauptdatei" accept="image/*,.heic,.heif"></label><p class="klein" data-wenn="haupt=nein">This picture will be built from your photos. Shown here is a sample.</p><p class="rechtezeile">Only use images you are allowed to use.</p><p class="meldung" id="m-hauptmeldung" role="status"></p><p class="tippzeile"><button type="button" class="linkknopf" data-tipps>Which pictures work best?</button></p></div></div>
+        <details class="unter" data-u="ausschnitt"><summary><b>Crop</b><span class="wert" data-wert="ausschnitt"></span></summary><div class="unterleib">
+<label class="regler"><span>Zoom in</span><input type="range" min="1" max="4" step="0.02" data-k="hz"></label><label class="regler"><span>Left, right</span><input type="range" min="0" max="1" step="0.01" data-k="hx"></label><label class="regler"><span>Up, down</span><input type="range" min="0" max="1" step="0.01" data-k="hy"></label><div class="zeile"><button type="button" class="knopf rand klein" id="m-hdrehen">Rotate</button><button type="button" class="knopf rand klein" id="m-hspiegeln">Mirror</button></div>
+        </div></details>
+        <details class="unter" data-u="einstellung"><summary><b>Adjust picture</b><span class="wert" data-wert="einstellung"></span></summary><div class="unterleib">
+<div class="segment vier" role="radiogroup" aria-label="Color style of the main picture"><label><input type="radio" name="m-hl" data-k="hl" value="farbe"><span>Color</span></label><label><input type="radio" name="m-hl" data-k="hl" value="sepia"><span>Sepia</span></label><label><input type="radio" name="m-hl" data-k="hl" value="grau"><span>Black and white</span></label><label><input type="radio" name="m-hl" data-k="hl" value="gelb"><span>Yellow and black</span></label></div><label class="regler"><span>Brightness</span><input type="range" min="-60" max="60" step="1" data-k="hb"><output data-o="hb"> %</output></label><label class="regler"><span>Contrast</span><input type="range" min="-60" max="60" step="1" data-k="hk"><output data-o="hk"> %</output></label><div data-wenn="hl=farbe"><label class="regler"><span>Saturation</span><input type="range" min="-100" max="100" step="2" data-k="hs"><output data-o="hs"> %</output></label></div><div class="zeile"><button type="button" class="knopf rand klein" id="m-hzurueck">Reset</button></div>
+        </div></details>
+        <details class="unter" data-u="aussenform"><summary><b>Outer shape</b><span class="wert" data-wert="aussenform"></span></summary><div class="unterleib">
+<div class="kachelwahl aussenwahl" id="m-aussenwahl" role="group" aria-label="Outer shape"></div>
+<label class="feld" id="m-wortfeld" data-wenn="aussen=wort"><span>Your number or word</span><input type="text" maxlength="12" data-k="wort" placeholder="50"></label><p class="meldung fehler" id="m-wortsperre" hidden>This phrase is blocked and will not be drawn.</p>
+<div data-wenn="aussen=rund|kreis|oval|herz|wabe|stern|blume|haus|wort"><div class="segment zwei" role="radiogroup" aria-label="Edge of the shape"><label><input type="radio" name="m-kante" data-k="kante" value="genau"><span>Clean cut</span></label><label><input type="radio" name="m-kante" data-k="kante" value="kachel"><span>Whole tiles</span></label></div></div>
+        </div></details>
+        <details class="unter" data-u="klarteil"><summary><b>Clear area</b><span class="wert" data-wert="klarteil"></span></summary><div class="unterleib">
+<label class="haken"><input type="checkbox" data-k="klar"><span>One area stays a real photo</span></label>
+<p class="klein">For example a face that should be sharp up close.</p>
+<div data-wenn="klarda=true"><label class="regler"><span>Size</span><input type="range" min="8" max="60" step="1" data-k="kr"><output data-o="kr"> %</output></label><label class="regler"><span>Left, right</span><input type="range" min="0" max="1" step="0.01" data-k="kx"></label><label class="regler"><span>Up, down</span><input type="range" min="0" max="1" step="0.01" data-k="ky"></label><label class="regler"><span>Soft edge</span><input type="range" min="0" max="90" step="2" data-k="kw"><output data-o="kw"> %</output></label></div>
+        </div></details>
+        <details class="unter" data-u="textteil"><summary><b>Text in the picture</b><span class="wert" data-wert="textteil"></span></summary><div class="unterleib">
+<label class="feld"><span>Name, date or dedication</span><input type="text" maxlength="60" data-k="text" placeholder="For example: For Grandma, 2026"></label><p class="meldung fehler" id="m-textsperre" hidden>This phrase is blocked and will not be drawn.</p>
+<div data-wenn="textda=ja"><div class="segment zwei" role="radiogroup" aria-label="Font"><label><input type="radio" name="m-ts" data-k="ts" value="dela"><span>Bold</span></label><label><input type="radio" name="m-ts" data-k="ts" value="figtree"><span>Plain</span></label></div><div class="segment drei" role="radiogroup" aria-label="Position of the text"><label><input type="radio" name="m-tp" data-k="tp" value="oben"><span>Top</span></label><label><input type="radio" name="m-tp" data-k="tp" value="mitte"><span>Center</span></label><label><input type="radio" name="m-tp" data-k="tp" value="unten"><span>Bottom</span></label></div><label class="regler"><span>Size</span><input type="range" min="3" max="30" step="0.5" data-k="tg"><output data-o="tg"> %</output></label><div class="farbzeile" data-farbe="tc"><span>Color</span></div><div class="segment drei" role="radiogroup" aria-label="Backing"><label><input type="radio" name="m-tk" data-k="tk" value="auto"><span>With outline</span></label><label><input type="radio" name="m-tk" data-k="tk" value="balken"><span>On a bar</span></label><label><input type="radio" name="m-tk" data-k="tk" value="ohne"><span>None</span></label></div></div>
+        </div></details>
+        </div>
+      </section>
+
+      <section class="schritt" data-s="fotos">
+        <h2 class="hauptkopf"><button type="button" id="m-k-fotos" aria-expanded="false" aria-controls="m-l-fotos"><i class="zahl" aria-hidden="true"></i><span><b>Photos</b><small data-wert="fotos"></small></span><i class="pfeil" aria-hidden="true"></i></button></h2>
+        <div class="hauptleib" id="m-l-fotos" role="region" aria-labelledby="m-k-fotos" hidden>
+        <div id="m-fotoplatz1"></div>
+        </div>
+      </section>
+
+      <section class="schritt" data-s="kacheln">
+        <h2 class="hauptkopf"><button type="button" id="m-k-kacheln" aria-expanded="false" aria-controls="m-l-kacheln"><i class="zahl" aria-hidden="true"></i><span><b>Tiles</b><small data-wert="kacheln"></small></span><i class="pfeil" aria-hidden="true"></i></button></h2>
+        <div class="hauptleib" id="m-l-kacheln" role="region" aria-labelledby="m-k-kacheln" hidden>
+        <details class="unter" data-u="kachelart"><summary><b>Tile shape</b><span class="wert" data-wert="kachelart"></span></summary><div class="unterleib">
+<div class="kachelwahl" id="m-kachelwahl" role="group" aria-label="Tile shape"></div>
+        </div></details>
+        <details class="unter" data-u="kachelgroesse"><summary><b>Tile size</b><span class="wert" data-wert="kachelgroesse"></span></summary><div class="unterleib">
+<label class="regler"><span>Size</span><input type="range" min="8" max="80" step="1" data-k="kachel"><output data-o="kachel"> cm</output></label><p class="klein" id="m-kacheltext" role="status"></p><p class="klein">Small tiles make the big picture clearer, large ones show more of each photo.</p>
+        </div></details>
+        <details class="unter" data-u="fugenteil"><summary><b>Gaps, corners and frames</b><span class="wert" data-wert="fugenteil"></span></summary><div class="unterleib">
+<label class="regler"><span>Gap</span><input type="range" min="0" max="6" step="0.2" data-k="fuge"><output data-o="fuge"> mm</output></label><div data-wenn="eckig=ja"><label class="regler"><span>Round corners</span><input type="range" min="0" max="100" step="5" data-k="eck"><output data-o="eck"> %</output></label></div><label class="regler"><span>White frame per photo</span><input type="range" min="0" max="5" step="0.2" data-k="rahmen"><output data-o="rahmen"> mm</output></label><div data-wenn="form=chaos"><label class="regler"><span>Shadow</span><input type="range" min="0" max="100" step="5" data-k="schatten"><output data-o="schatten"> %</output></label></div>
+        </div></details>
+        <details class="unter" data-u="verteilung"><summary><b>Distribution</b><span class="wert" data-wert="verteilung"></span></summary><div class="unterleib">
+<label class="regler"><span>Distance between repeats</span><input type="range" min="0" max="12" step="1" data-k="abstand"><output data-o="abstand"></output></label><label class="haken"><input type="checkbox" data-k="alleF"><span>Every photo appears at least once</span></label><label class="haken"><input type="checkbox" data-k="spiegeln"><span>Photos may be mirrored</span></label><div class="zeile"><button type="button" class="knopf rand klein" id="m-neumischen">Shuffle</button></div>
+        </div></details>
+        <p class="hinweis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Tap a photo in the mosaic to swap it.</span></p>
+        </div>
+      </section>
+
+      <section class="schritt" data-s="farben">
+        <h2 class="hauptkopf"><button type="button" id="m-k-farben" aria-expanded="false" aria-controls="m-l-farben"><i class="zahl" aria-hidden="true"></i><span><b>Colors</b><small data-wert="farben"></small></span><i class="pfeil" aria-hidden="true"></i></button></h2>
+        <div class="hauptleib" id="m-l-farben" role="region" aria-labelledby="m-k-farben" hidden>
+        <details class="unter" data-u="angleichung"><summary><b>Color matching</b><span class="wert" data-wert="angleichung"></span></summary><div class="unterleib">
+<div class="segment drei" id="m-stilwahl" role="radiogroup" aria-label="Color matching"><label><input type="radio" name="m-stil" value="natur"><span>Natural</span></label><label><input type="radio" name="m-stil" value="mitte"><span>Balanced</span></label><label><input type="radio" name="m-stil" value="klar"><span>Clear</span></label></div><p class="klein">Natural leaves the photos almost unchanged. Clear matches them more closely to the main picture.</p><label class="regler"><span>Match color</span><input type="range" min="0" max="1" step="0.01" data-k="farbe"><output data-o="farbe"> %</output></label><label class="regler"><span>Let the main picture shine through</span><input type="range" min="0" max="0.7" step="0.01" data-k="durch"><output data-o="durch"> %</output></label>
+        </div></details>
+        <details class="unter" data-u="fotolook"><summary><b>Color style of the photos</b><span class="wert" data-wert="fotolook"></span></summary><div class="unterleib">
+<div class="segment vier" role="radiogroup" aria-label="Color style of the photos"><label><input type="radio" name="m-fl" data-k="fl" value="farbe"><span>Color</span></label><label><input type="radio" name="m-fl" data-k="fl" value="sepia"><span>Sepia</span></label><label><input type="radio" name="m-fl" data-k="fl" value="grau"><span>Black and white</span></label><label><input type="radio" name="m-fl" data-k="fl" value="gelb"><span>Yellow and black</span></label></div>
+        </div></details>
+        </div>
+      </section>
+
+      <section class="schritt" data-s="datei">
+        <h2 class="hauptkopf"><button type="button" id="m-k-datei" aria-expanded="false" aria-controls="m-l-datei"><i class="zahl" aria-hidden="true"></i><span><b>Print file</b><small data-wert="datei"></small></span><i class="pfeil" aria-hidden="true"></i></button></h2>
+        <div class="hauptleib" id="m-l-datei" role="region" aria-labelledby="m-k-datei" hidden>
+        <h3 class="paketkopf">What you get</h3>
+        <ul class="paket">
+          <li><b>PNG, transparent</b>For shirts, clear acrylic glass and metal</li>
+          <li id="m-paketbg"><b>PNG with background</b><span id="m-pngbgtext"></span></li>
+          <li><b>SVG</b>Any size, for further editing</li>
+          <li><b>Invoice</b>As a PDF, automatically in the same e-mail</li>
+        </ul>
+        <div class="hgfehlt" id="m-hgfehlt" role="status" hidden><p><b>You have not chosen a background yet.</b><span id="m-hgfehlttext"></span></p><button type="button" class="knopf klein" id="m-hgwahl">Choose background</button></div>
+        <div class="aufloesung">
+          <div><label class="feld"><span>Resolution of the PNG files</span><select id="m-dpiwahl"><option value="100">100 dpi, for viewing only</option><option value="150">150 dpi, very large pictures</option><option value="200">200 dpi, large wall art</option><option value="300">300 dpi, recommended</option><option value="400">400 dpi, extra fine</option><option value="600">600 dpi, small sizes only</option><option value="eigen">Custom value</option></select></label>
+          <label class="feld" id="m-dpieigen" hidden><span>Custom value in dpi</span><input type="number" min="50" max="1200" step="10" data-k="dpi" data-t="n"></label></div>
+          <div class="ampel" id="m-ampel" role="status"></div>
+        </div>
+        <h3 class="paketkopf">What happens next</h3>
+        <ol class="ablauf"><li><b>Order</b>Enter your e-mail and address</li><li><b>Pay</b>With PayPal or credit card</li><li><b>Done</b>Files and invoice arrive by e-mail right away</li></ol>
+        <p class="warnung" id="m-zuwenig" hidden></p>
+        <label class="haken zustimmung" id="m-agbzeile"><input type="checkbox" id="m-agbja"><span>I agree to the <a href="#nutzungsbedingungen" target="_blank" rel="noopener">terms of use</a>. I am responsible for the rights to all pictures in my mosaic.</span></label>
+        <button type="button" class="knopf breit" id="m-speichern">Order the original</button>
+        <p class="klein" id="m-agbhinweis">You can order as soon as you tick the box.</p>
+        <button type="button" class="knopf rand breit" id="m-entwurf">Save draft with dart</button>
+        <button type="button" class="knopf rand breit" id="m-teilen" hidden>Share scene image</button>
+        <p class="meldung" id="m-ladenmeldung" role="status"></p>
+        <details class="fach" data-wenn="art=wand"><summary>For the print shop: bleed</summary>
+          <label class="feld"><span>Bleed per side</span><select data-k="bleed" data-t="n"><option value="0">None</option><option value="2">2 mm</option><option value="3">3 mm</option><option value="5">5 mm</option></select></label>
+        </details>
+        <label class="haken"><input type="checkbox" data-merken><span>Remember settings on this device</span></label>
+        </div>
+      </section>
+
+    </div>
+    <div class="fussleiste"><button type="button" class="knopf rand" id="m-menueknopf">Menu</button><button type="button" class="knopf" id="m-fertigknopf">Next</button></div>
+    </div>
+
+    <!-- Fotos, am Desktop immer sichtbar -->
+    <aside class="namenspalte" id="m-fotoplatz2" aria-label="Your photos"><div class="namenbox fotobox" id="m-fotobox">
+      <div class="namenboxkopf"><h2 id="m-t-fotos" tabindex="-1">Photos</h2><span id="m-fotozahl2"></span></div>
+      <div class="fotoknoepfe"><label class="knopf datei">Add photos<input type="file" id="m-fotodateien" accept="image/*,.heic,.heif" multiple></label><label class="knopf rand datei" id="m-ordnerknopf">Whole folder<input type="file" id="m-fotoordner" webkitdirectory multiple></label></div>
+      <p class="fotozeilenstand" id="m-fotozahl" role="status"></p><p class="tippzeile"><button type="button" class="linkknopf" data-tipps>Which pictures work best?</button></p><progress id="m-fotofortschritt" max="1" value="0" hidden></progress><p class="meldung" id="m-fotomeldung" role="status"></p>
+      <p class="doppelt" id="m-doppelt" hidden><span></span> <button type="button" class="linkknopf">Remove duplicates</button></p>
+      <div class="fotoleer" id="m-fotoleer"><svg viewBox="0 0 120 84" aria-hidden="true"><g><rect x="8" y="16" width="44" height="34" transform="rotate(-8 30 33)"/><rect x="62" y="10" width="44" height="34" transform="rotate(7 84 27)"/><rect x="36" y="40" width="46" height="36" transform="rotate(-2 59 58)"/></g><path d="M59 48v20M49 58h20"/></svg><p>Drag many photos here or tap the button. They stay on your device.</p></div>
+      <ul class="fotoliste" id="m-fotoliste" hidden></ul>
+      <div class="fotofuss"><label class="haken" id="m-auffuellen" hidden><input type="checkbox" data-k="auffuellen"><span>Fill up to 30 with sample photos</span></label><button type="button" class="linkknopf" id="m-fotosleeren" hidden>Remove all photos</button></div>
+    </div></aside>
+
+    <!-- Vorschau -->
+    <div class="buehne" id="m-buehne">
+      <div class="buehnenkopf">
+        <button type="button" id="m-vorschauknopf" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500l8 8 8-8"/></svg><span id="m-vorschautext">Show preview</span><canvas id="m-minibild" width="168" height="126" aria-hidden="true"></canvas></button>
+        <div class="segment zwei schmal" role="radiogroup" aria-label="View"><label><input type="radio" name="m-view" data-k="view" value="motiv"><span>Mosaic</span></label><label><input type="radio" name="m-view" data-k="view" value="szene"><span>Scene</span></label></div>
+        <div class="segment zwei schmal" role="radiogroup" aria-label="Side" data-wenn="art=kleidung"><label><input type="radio" name="m-side" data-k="side" value="vorn"><span>Front</span></label><label><input type="radio" name="m-side" data-k="side" value="hinten"><span>Back</span></label></div>
+        <div class="werkzeug"><button type="button" class="ikon" id="m-zurueckschritt" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L3 10l5 5M3 10h11a6 6 0 0 1 0 12h-3"/></svg></button><button type="button" class="ikon" id="m-vorschritt" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l5 5-5 5M21 10H10a6 6 0 0 0 0 12h3"/></svg></button></div>
+        <div class="zoom" role="group" aria-label="Zoom"><button type="button" class="ikon" id="m-zoomminus" aria-label="Smaller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" class="zoomwert" id="m-zoomwert" title="Show all">100 %</button><button type="button" class="ikon" id="m-zoomplus" aria-label="Larger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <button type="button" class="ikon" id="m-vollbild" aria-label="Show large preview" title="Show large preview" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+      <div class="bildflaeche laedt" id="m-bildflaeche" tabindex="0" role="group" aria-label="Preview. Plus and minus zoom, zero shows everything."><canvas id="m-bild" role="img" aria-label="Preview of your mosaic"></canvas><canvas id="m-pfeil" aria-hidden="true"></canvas><canvas id="m-griff" aria-hidden="true"></canvas><button type="button" class="knopf rand klein" id="m-wandmitte" hidden>Center</button><a class="kitag" id="m-kitag" href="#ki" target="_blank" rel="noopener" hidden><b>AI</b><span id="m-kitagtext">Scene made with AI</span></a><div class="warten" id="m-warten" hidden><div class="wartemosaik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Arranging photos …</p></div></div>
+      <p class="schutzzeile"><b>Draft</b><span>The dart is only in the draft, never in the original you get after paying.</span><span id="m-rechenstand" role="status"></span><button type="button" class="linkknopf" id="m-neumischen2">Shuffle</button></p>
+      <p class="bildmeldung" id="m-bildunterschrift" role="status"></p>
+      <div class="szenenwahl" id="m-szenenwahl"><p class="blattkopf"><b id="m-blatttitel">Scene</b><span id="m-blattzahl" role="status"></span></p><button type="button" class="blatt" id="m-blattzurueck" aria-label="Previous two"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3L7 12l9 9"/></svg></button><button type="button" class="blatt" id="m-blattvor" aria-label="Next two"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l9 9-9 9"/></svg></button><div class="raumwahl" id="m-raumwahl" role="radiogroup" aria-label="Room" data-wenn="art=wand"></div><div class="groessenreihe" id="m-vergleich" role="group" aria-label="Clothing sizes compared" data-wenn="art=kleidung"></div></div>
+    </div>
+  </div>
+  <div class="karte" id="m-karte" role="dialog" aria-labelledby="m-kartentitel" hidden><div class="kartenkopf"><h3 id="m-kartentitel" tabindex="-1"></h3><button type="button" class="weg" id="m-kartezu" aria-label="Close"></button></div><div id="m-karteninhalt"></div></div>
+</div>
+<dialog id="m-tipps" class="anleitung" aria-labelledby="m-tt">
+  <div class="akopf"><h2 id="m-tt" tabindex="-1">Which pictures work best?</h2><button type="button" class="knopf klein" id="m-tippszu">Close</button></div>
+  <div class="ainhalt eignung" id="m-tippinhalt"></div>
+</dialog>
+<dialog id="m-rechte" class="rechte" aria-labelledby="m-rt">
+  <form method="dialog" id="m-rechteform" novalidate>
+    <h2 id="m-rt" tabindex="-1">May you use these pictures?</h2>
+    <p>The pictures stay on your device. You are responsible for the rights to them.</p>
+    <ul>
+      <li><b>Your own photos</b> are fine. If other people can be recognized, ask them first.</li>
+      <li><b>Photos, logos, film characters and artworks by others</b> need permission if the law does not allow the use. Single private prints are often allowed.</li>
+      <li><b>Selling, advertising or showing in public</b> usually needs permission for protected content.</li>
+    </ul>
+    <label class="haken" id="m-rechtehaken"><input type="checkbox" id="m-rechteja" aria-describedby="m-rechtefehler"><span>I confirm that I am allowed to use all images I select here, and I accept the <a href="#nutzungsbedingungen" target="_blank" rel="noopener">terms of use</a>.</span></label>
+    <p class="meldung fehler" id="m-rechtefehler" role="alert"></p>
+    <div class="rechteknoepfe"><button type="button" class="knopf rand" id="m-rechtenein">Cancel</button><button type="submit" class="knopf" id="m-rechteweiter">Select image</button></div>
+  </form>
+</dialog>
+</div>
+<!-- MOSAIK ENDE -->
+
 <!-- ================= Rechtliches ================= -->
 <div id="ansicht-impressum" class="ansicht text" hidden>
   <h1>Legal notice</h1>
   <h2>Provider</h2><p>Lars Kober Digitale Medien<br>Owner: Lars Kober<br>Hintere Buchwiese 7<br>57586 Weitefeld</p>
   <h2>Contact</h2><p>E-mail: <a href="mailto:lars.kober@web.de">lars.kober@web.de</a></p>
-  <h2>Images and fonts</h2><p>Rooms and people in the scenes were created with artificial intelligence. The people shown do not exist. A large part of the silhouettes was created with artificial intelligence and then traced, the rest are original drawings. Details are in the <a href="#ki">AI notes</a>. World map, continents and countries come from Natural Earth. The fonts are under free licenses, details are in the file LIZENZEN.md.</p>
+  <h2>Images and fonts</h2><p>Rooms, people and all sample photos were made with artificial intelligence. The people and places shown do not exist. A large part of the silhouettes was created with artificial intelligence and then traced, the rest are original drawings. Details are in the <a href="#ki">AI notes</a>. World map, continents and countries come from Natural Earth. The fonts are under free licenses, details are in the file LIZENZEN.md.</p>
 </div>
 <div id="ansicht-nutzungsbedingungen" class="ansicht text" hidden>
   <h1>Terms of use</h1>
   <p>As of December 27, 2026</p>
-  <h2>1. Who is behind this</h2><p>NameYourFrame is a service by Lars Kober Digitale Medien. Address and e-mail are in the <a href="#impressum">legal notice</a>. These terms apply when you create a design with NameYourFrame. You confirm them with a checkmark before ordering or saving. Designing and the draft with the dart are free. The original without the dart costs money. The terms of sale, which you see before paying, apply to it as well.</p>
-  <h2>2. What NameYourFrame does</h2><p>NameYourFrame is a tool that runs in your browser. While you design, your names, pictures and designs stay on your device. I do not see them and therefore cannot check them. Only when you order an original is the finished design sent to the order server so that it can create the files. I do not sell prints.</p>
+  <h2>1. Who is behind this</h2><p>NameYourFrame is offered by Lars Kober Digitale Medien. Address and e-mail are in the <a href="#impressum">legal notice</a>. These terms apply when you create a design with NameYourFrame, that is a word cloud or a mosaic. You confirm them with a checkmark before ordering or saving. Designing and the draft with the dart are free. The original without the dart costs money. The terms of sale, which you see before paying, apply in addition.</p>
+  <h2>2. What NameYourFrame does</h2><p>NameYourFrame is a tool that runs in your browser. While you design, your names, pictures and designs stay on your device. I do not get to see them and therefore cannot check them. Only when you order an original is the finished design sent to the order server so that it can create the files, for a mosaic together with the photos used in it. I do not sell prints.</p>
   <h2>3. What you are responsible for</h2><p>You decide which names, texts and images you use and what you do with the finished design. Only use content for which you have the necessary rights or whose use is permitted by law. Pay special attention to:</p>
-  <ul><li>Logos, brands and club crests</li><li>characters and images from movies, series, games and comics</li><li>other people’s photos, works of art, book and album covers</li><li>photos and names of other people</li><li>banned symbols and slogans, the site blocks well-known ones</li></ul>
-  <p>You may not use NameYourFrame for content that breaks the law or degrades other people.</p>
-  <h2>4. Printing privately, selling, showing</h2><p>Single prints for your private use can be allowed even with protected content. If you want to sell a design, advertise with it or show it in public, you usually need permission from the rights holders for protected content. Clarify this first. A print shop may refuse an order.</p>
+  <ul><li>Logos, brands and club crests</li><li>characters and images from movies, series, games and comics</li><li>other people’s photos, works of art, book and album covers</li><li>photos in which other people can be recognized, especially children</li><li>names of other people</li><li>banned symbols and slogans, the site blocks well-known ones</li></ul>
+  <p>You may not use NameYourFrame to process content that breaks the law or degrades other people.</p>
+  <h2>4. Printing privately, selling, showing</h2><p>Single prints for your own private use can be allowed even with protected content. If you want to sell a design, advertise with it or show it publicly, you usually need permission from the rights holders for protected content, and for photos also from the people shown. Clarify this beforehand. A print shop may decline an order.</p>
   <h2>5. What is protected about NameYourFrame</h2><p>Name, logo, texts, design, program code, film and the edited silhouettes of this page belong to Lars Kober Digitale Medien, unless they are under the licenses of others. You may have your finished design printed, give it away and show it. Section 4 applies here too.</p>
   <p>Without my written permission the following is not allowed:</p>
   <ul><li>removing or bypassing the dart or the cover of the preview, not even with AI</li><li>using previews, screenshots or silhouettes to rebuild them by hand, with software or with AI</li><li>extracting, collecting, passing on or selling the silhouettes</li><li>copying the page or essential parts of it or running it as your own service</li><li>automatically reading out content or using it to train AI</li></ul>
   <p>I expressly reserve the use for text and data mining under Section 44b (3) of the German Copyright Act (UrhG) and Article 4 (3) of Directive (EU) 2019/790. The reservation is also stated in machine-readable form in this page. Whatever the law allows mandatorily remains unaffected.</p>
-  <h2>6. AI labeling</h2><p>Rooms and people in the scenes are made with AI. That is why the scene image carries an AI label. Do not remove it when you pass on or publish the image. Details are in the <a href="#ki">AI notes</a>.</p>
+  <h2>6. AI labeling</h2><p>Rooms, people and sample photos are made with AI. The picture of the scene therefore carries an AI mark. Do not remove it when you pass on or publish the picture. Details are in the <a href="#ki">AI notes</a>.</p>
   <h2>7. No connection to brands</h2><p>NameYourFrame has no business connection with the companies, bands, clubs or people whose names or signs users enter.</p>
   <h2>8. Claims by others</h2><p>If you culpably breach your duties under section 3 and someone therefore makes justified claims against me, you indemnify me against them. This includes the necessary costs of my legal defense. This does not apply where I am responsible for the infringement myself.</p>
   <h2>9. My liability</h2><p>I am liable without limit for intent and gross negligence, for injury to life, body and health and under the German Product Liability Act. In cases of simple negligence I am only liable if I breach an essential duty, that is, a duty you may regularly rely on. Liability is then limited to the typical, foreseeable damage. Otherwise my liability is excluded.</p><p>Check every file before you have it printed. Colors, frame, room and person in the preview are for viewing only. There is no claim that the page is available at all times.</p>
@@ -387,32 +621,33 @@
     <tr><th>Rooms in the scenes</th><td>Yes, entirely</td><td>Created with Canva’s image generator, then edited. These rooms do not exist.</td></tr>
     <tr><th>People in the scenes</th><td>Yes, entirely</td><td>Created with Canva’s image generator, then edited. These people do not exist. Any resemblance would be a coincidence.</td></tr>
     <tr><th>Silhouettes</th><td>For the most part</td><td>Animals, vehicles, people, buildings and many instruments come from Canva’s image generator and were then traced as outlines. Shapes such as the record, cassette, electric guitar, disco ball, heart, glasses and bottles are constructed point by point. World map, continents and countries come from free map data.</td></tr>
-    <tr><th>Example images</th><td>Yes, in part</td><td>Room and person come from AI. The design on them was arranged by NameYourFrame.</td></tr>
-    <tr><th>Film and picture guide</th><td>Yes, in part</td><td>Rooms and people come from AI. Sequence, type and music are programmed, there is no artificial voice.</td></tr>
+    <tr><th>Sample photos and portrait</th><td>Yes, entirely</td><td>160 small photos and the portrait of the laughing woman, made with Canva's image generator. They do not show real people or places.</td></tr>
+    <tr><th>Example images</th><td>Yes, in part</td><td>Photos, room and person come from AI. The word cloud and mosaic on them were computed by NameYourFrame.</td></tr>
+    <tr><th>Film and picture guide</th><td>Yes, in part</td><td>Rooms, people and photos come from AI. Sequence, lettering and music are programmed, there is no artificial voice.</td></tr>
     <tr><th>Texts and program code</th><td>Yes, as a help</td><td>Written with the AI assistant Claude by Anthropic. Lars Kober Digitale Medien is responsible for the page.</td></tr>
     <tr><th>Cutting out your own photos</th><td>Yes, on your device</td><td>The IS-Net model separates the subject from the background, on weak devices the smaller U-2-Netp. Both run in your browser, your photo is not transmitted.</td></tr>
     <tr><th>Eyes, nose, mouth and ears</th><td>Yes, on your device</td><td>The MediaPipe Face Mesh model finds points in the face so that these parts can be drawn. It does not identify anyone. The points are not stored and not transmitted.</td></tr>
-    <tr><th>Arranging your names</th><td>No</td><td>Fixed rules place the names in the shape. There is no language model and no training.</td></tr>
+    <tr><th>Arrangement of your names and photos</th><td>No</td><td>Fixed rules place the names in the shape and every photo in the right spot of the mosaic. There is no language model and no training.</td></tr>
     <tr><th>Your names and images</th><td>No</td><td>They are neither sent to an AI nor used for training.</td></tr>
     </tbody></table></div>
   <h2>Why I label</h2>
   <p>Since August 2, 2026 the transparency obligations of Article 50 of the European AI Act (EU) 2024/1689 apply:</p>
-  <ul><li>Anyone who offers an AI that creates images must mark these images in machine-readable form. This concerns the providers of image generators.</li><li>Anyone who shows realistic-looking images of people, places or events that could falsely appear authentic must disclose that they are artificial. This concerns the rooms and people on this page.</li><li>The notice must be clearly recognizable, at the latest when the image is first viewed.</li></ul>
+  <ul><li>Anyone who offers an AI that creates images must mark these images in machine-readable form. This concerns the providers of image generators.</li><li>Anyone who shows realistic-looking images of people, places or events that could falsely appear genuine must disclose that they are artificial. This applies to the rooms, people and sample photos on this page.</li><li>The notice must be clearly recognizable, at the latest when the image is first viewed.</li></ul>
   <p>Single-color silhouettes do not pretend to be reality. I mention voluntarily that many of them were made with AI.</p>
   <h2>When you pass something on</h2>
-  <ul><li><b>Scene image:</b> Leave the AI label in place. If you crop it off, add “Room and person made with AI” in clearly readable form.</li><li><b>Print file:</b> Your design made of names and a silhouette usually needs no label, because nobody mistakes it for a real photo.</li><li><b>Your own photo in the design:</b> If you used an image that was itself made with AI, check whether you have to label it.</li></ul>
+  <ul><li><b>Scene image:</b> Leave the AI label in place. If you crop it off, add “Room and person made with AI” in clearly readable form.</li><li><b>Print file:</b> A word cloud usually needs no label, because nobody takes it for a real photo. A mosaic made of your real photos does not need one either.</li><li><b>AI images in the design:</b> If you used images that were themselves made with AI, check whether you have to label them.</li></ul>
   <h2>What NameYourFrame does not do</h2>
   <p>The page does not recognize faces, does not judge people, does not build profiles and makes no decisions about you. It contains no chatbot.</p>
   <h2>Copyright in AI content</h2>
   <p>Images created by AI alone are usually not protected by copyright in Germany. Human selection, editing and arrangement can be protected. Canva’s terms apply to the use of the images created with Canva. The silhouettes are not meant to show known brands, characters or works of art. If you notice something anyway, write to <a href="mailto:lars.kober@web.de">lars.kober@web.de</a> and I will check it.</p>
-  <p>This page informs about NameYourFrame and does not replace legal advice.</p>
+  <p>This page provides information about NameYourFrame and does not replace legal advice.</p>
 </div>
 <div id="ansicht-datenschutz" class="ansicht text" hidden>
   <h1>Privacy</h1>
   <h2>Controller</h2><p>Lars Kober Digitale Medien, owner Lars Kober, Hintere Buchwiese 7, 57586 Weitefeld, Germany, <a href="mailto:lars.kober@web.de">lars.kober@web.de</a></p>
   <h2>The essentials</h2><ul><li>There is no account and no sign-up.</li><li>While you design, I see neither your names nor your photos or designs.</li><li>There are no cookies, no ads and no profiles.</li></ul>
-  <h2>Your input stays on your device</h2><p>Names, photos and designs are processed only in your browser. They are not transmitted and not stored on a server. This also applies to the face points used to draw eyes, nose, mouth and ears. They only serve the drawing and are not used to identify anyone.</p>
-  <h2>If you order an original</h2><p>Only when you place an order is the finished design sent to the order server, which creates your files from it. Which details are processed and when they are deleted is explained in the order information you see before paying. Orders are not open yet.</p>
+  <h2>Your input stays on your device</h2><p>Names, photos, word cloud and mosaic are processed only in your browser. They are not transmitted and not stored on a server. This also applies to the facial points used to draw eyes, nose, mouth and ears. They serve the drawing only and not to recognize anyone.</p>
+  <h2>If you order an original</h2><p>Only when you order is the finished design transmitted to the order server, for a mosaic together with the photos used in it. The server creates your files from it. Which details are processed and when they are deleted is stated in the order information you see before paying. Orders are not open yet.</p>
   <h2>Remembering a draft</h2><p>Your draft is only kept while the browser tab is open. It is in the session storage of your browser and disappears when you close the tab. If you want to continue later, set the checkmark. Then it stays on this device until you delete it. Photos are not included.</p><p><label class="haken"><input type="checkbox" data-merken><span>Remember draft on this device</span></label></p><p><button type="button" class="knopf rand" id="entwurfloeschen">Delete draft now</button> <span id="geloescht" role="status"></span></p><p>So that the page also starts without a connection, the browser stores its files, and after your first own photo also the cutout model. If the model fails on your device, the browser remembers that and uses the smaller one next time. None of this contains information about you.</p>
   <h2>Opening the page</h2><p>The page is hosted on GitHub Pages, a service of GitHub Inc., USA. When you open it, GitHub processes your IP address to deliver the page and keep the service secure. The legal basis is Article 6 (1) (f) GDPR, the legitimate interest in providing the page securely and reliably. Data may be transferred to the USA. According to its own statement GitHub is certified under the EU-US Data Privacy Framework. Details are in the <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
   <div id="zaehleraus"><h2>No statistics</h2><p>The page does not count visits and does not include any third-party services. All fonts are loaded from the page itself.</p></div>
@@ -423,30 +658,31 @@
 </div>
 </main>
 
-<footer class="fuss"><p>© 2026 Lars Kober Digitale Medien. <a href="#ki">Rooms and people are made with AI.</a></p><nav aria-label="Legal"><button type="button" class="linkknopf" id="filmnochmal">Watch the intro</button><a href="#nutzungsbedingungen">Terms of use</a><a href="#ki">AI notes</a><a href="#impressum">Legal notice</a><a href="#datenschutz">Privacy</a></nav></footer>
+<footer class="fuss"><p>© 2026 Lars Kober Digitale Medien. <a href="#ki">Rooms, people and sample photos are made with AI.</a></p><nav aria-label="Legal"><button type="button" class="linkknopf" id="filmnochmal">Watch the intro</button><a href="#nutzungsbedingungen">Terms of use</a><a href="#ki">AI notes</a><a href="#impressum">Legal notice</a><a href="#datenschutz">Privacy</a></nav></footer>
 
-<script src="js/vendor/opentype.min.js?v=34"></script>
-<script src="js/vendor/fflate.js?v=34"></script>
-<script src="js/formen.js?v=34"></script>
-<script src="js/shapes.js?v=34"></script>
-<script src="js/kontur.js?v=34"></script>
-<script src="js/schriftzug.js?v=34"></script>
-<script src="js/motif.js?v=34"></script>
-<script src="js/export.js?v=34"></script>
-<script src="js/scene.js?v=34"></script>
-<script src="js/core.js?v=34"></script>
-<script src="js/ideen.js?v=34"></script>
-<script src="js/farben.js?v=34"></script>
-<script src="js/grund.js?v=34"></script>
-<script src="js/gesicht.js?v=34"></script>
-<script src="js/eigen.js?v=34"></script>
-<script src="js/buehne.js?v=34"></script>
-<script src="js/pfeil.js?v=34"></script>
-<script src="js/schutz.js?v=34"></script>
-<script src="js/zaehler.js?v=34"></script>
-<script src="js/kasse.js?v=34" data-server=""></script>
-<script src="js/sperre.js?v=34"></script>
-<script src="js/en.js?v=34"></script>
-<script src="js/app.js?v=34"></script>
+<script src="js/vendor/opentype.min.js?v=35"></script>
+<script src="js/vendor/fflate.js?v=35"></script>
+<script src="js/formen.js?v=35"></script>
+<script src="js/shapes.js?v=35"></script>
+<script src="js/kontur.js?v=35"></script>
+<script src="js/schriftzug.js?v=35"></script>
+<script src="js/motif.js?v=35"></script>
+<script src="js/export.js?v=35"></script>
+<script src="js/scene.js?v=35"></script>
+<script src="js/core.js?v=35"></script>
+<script src="js/ideen.js?v=35"></script>
+<script src="js/farben.js?v=35"></script>
+<script src="js/grund.js?v=35"></script>
+<script src="js/gesicht.js?v=35"></script>
+<script src="js/eigen.js?v=35"></script>
+<script src="js/buehne.js?v=35"></script>
+<script src="js/pfeil.js?v=35"></script>
+<script src="js/schutz.js?v=35"></script>
+<script src="js/zaehler.js?v=35"></script>
+<script src="js/beispiele.js?v=35"></script>
+<script src="js/kasse.js?v=35" data-server=""></script>
+<script src="js/sperre.js?v=35"></script>
+<script src="js/en.js?v=35"></script>
+<script src="js/app.js?v=35"></script>
 </body>
 </html>

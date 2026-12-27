@@ -24,3 +24,4 @@ User-agent: *
 Allow: /
 Disallow: /formen/
 Disallow: /img/band/
+Disallow: /img/mosaik/

@@ -164,3 +164,12 @@ progress{appearance:none;-webkit-appearance:none;height:14px;border:2px solid va
 @media (min-width:1001px) and (pointer:coarse){.auftakt h1{font-size:clamp(1.9rem,3.9vw,3.4rem)}.auftakt .unterzeile{font-size:1.2rem}.vtext{font-size:1.15rem;padding:7px 14px}.vhinweis{font-size:1.2rem;padding:11px 18px}.bandbild{width:clamp(130px,20vh,240px)}}
 html.handy{scrollbar-width:none}html.handy::-webkit-scrollbar{display:none}
 @media (max-width:640px){html[lang=de] #ansicht-nutzungsbedingungen h1{font-size:min(6.2vw,2.4rem)}}
+/* ---------- Eine Seite, zwei Funktionen: Wortwolke und Mosaik ---------- */
+.zeigwahl{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--tinte);border-bottom:0;background:var(--tinte);gap:3px}.zeigwahl button{appearance:none;border:0;border-radius:0;margin:0;min-height:46px;padding:7px 12px;font:400 1.08rem/1.15 Dela,sans-serif;color:var(--tinte);background:#fff;cursor:pointer}.zeigwahl button[aria-pressed=true]{background:var(--tinte);color:var(--gelb)}.zeigwahl button:hover:not([aria-pressed=true]){background:#fff3c4}.zeigwahl button:focus-visible{outline:4px solid var(--gelb);outline-offset:-7px}
+.vergleich[hidden]{display:none!important}
+.auftakt .los{display:grid;grid-template-columns:1fr 1fr;gap:10px}.auftakt .los .riesig{min-width:0;width:100%;padding-inline:14px;margin:0}
+.zweiknoepfe{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.bandart{position:absolute;left:0;top:0;background:var(--tinte);color:var(--gelb);font:700 .82rem/1 Figtree,sans-serif;padding:6px 9px;font-style:normal}.bandbild{position:relative}.bandbild.laedt img{opacity:.5}
+@media (min-width:1001px){.auftakt .los{grid-template-columns:1fr}}
+@media (max-width:1000px){.zeigwahl{border-width:0}.zeigwahl button{min-height:48px}}
+@media (max-width:599px){.zweiknoepfe{width:100%;display:grid;grid-template-columns:1fr 1fr}.zweiknoepfe .riesig{min-width:0;padding-inline:10px}.auftakt .los .riesig,.zweiknoepfe .riesig{font-size:clamp(.8rem,3.95vw,1.05rem);min-height:58px;padding-inline:4px}}
