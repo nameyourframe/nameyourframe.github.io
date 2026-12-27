@@ -162,4 +162,5 @@ progress{appearance:none;-webkit-appearance:none;height:14px;border:2px solid va
 /* Breites Bild über die ganze Breite, darunter Leitsatz und Knopf nebeneinander: Tablets und Handys */
 @media (min-width:600px) and (max-width:1000px),(min-width:1001px) and (pointer:coarse){.auftakt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto auto;padding-top:0;padding-bottom:20px;column-gap:clamp(20px,4vw,60px)}.auftakt .vbox{grid-column:1/3;grid-row:1;margin:0 calc(-1*clamp(16px,4vw,48px)) 18px}.vergleich{border-width:0 0 3px}.auftakt h1{grid-column:1;grid-row:2/4;align-self:center}.auftakt .unterzeile{grid-column:2;grid-row:2;margin:0 0 12px}.auftakt .los{grid-column:2;grid-row:3;margin:0}}
 @media (min-width:1001px) and (pointer:coarse){.auftakt h1{font-size:clamp(1.9rem,3.9vw,3.4rem)}.auftakt .unterzeile{font-size:1.2rem}.vtext{font-size:1.15rem;padding:7px 14px}.vhinweis{font-size:1.2rem;padding:11px 18px}.bandbild{width:clamp(130px,20vh,240px)}}
-
+html.handy{scrollbar-width:none}html.handy::-webkit-scrollbar{display:none}
+@media (max-width:640px){html[lang=de] #ansicht-nutzungsbedingungen h1{font-size:min(6.2vw,2.4rem)}}
