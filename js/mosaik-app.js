@@ -49,11 +49,11 @@ window.MosaikStart = function (H) {
       out: 'farbe', base: '#ffffff', base2: '', baseT: false, bmuster: 'papier', bw: 0, oz: 1, ox: 0.5, oy: 0.5, ob: 0, ok: 0, os: 0, ou: 0, oo: 1, oPad: 6, oRund: 4,
       hz: 1, hx: 0.5, hy: 0.5, hdreh: 0, hspiegel: false, hb: 0, hk: 0, hs: 0, hl: 'farbe', aussen: 'rechteck', wort: '50', kante: 'genau',
       klar: false, kx: 0.5, ky: 0.42, kr: 28, kw: 30, text: '', ts: 'dela', tg: 9, tc: '#ffffff', tk: 'auto', tp: 'unten',
-      form: 'quadrat', kachel: 25, fuge: 0, eck: 0, rahmen: 0, schatten: 40, abstand: 4, alleF: true, spiegeln: true, seed: 1, farbe: 0.55, durch: 0.2, fl: 'farbe', auffuellen: true, dpi: 300, bleed: 0 };
+      form: 'quadrat', kachel: 20, kFix: false, fuge: 0, eck: 0, rahmen: 0, schatten: 40, abstand: 4, alleF: true, spiegeln: true, seed: 1, farbe: 0.55, durch: 0.2, fl: 'farbe', auffuellen: true, dpi: 300, bleed: 0 };
   }
   var S = defaults(), R = { view: 'motiv', haupt: null, fotos: [], demo: [], plan: null, sig: '', fein: false, img2: null };
   try {
-    var tab = null, fest0 = null; try { tab = sessionStorage.getItem(NAME); } catch (e) {} try { fest0 = localStorage.getItem(NAME); } catch (e) {} var old = JSON.parse(tab || fest0 || 'null'); if (old && fest0) old.merken = true;
+    var tab = null, fest0 = null; try { tab = sessionStorage.getItem(NAME); } catch (e) {} try { fest0 = localStorage.getItem(NAME); } catch (e) {} var old = JSON.parse(tab || fest0 || 'null'); if (old && fest0) old.merken = true; if (old && old.kachel && old.kFix === undefined) old.kFix = old.kachel !== 25;
     if (old && old.v === 1) for (var k0 in S) if (old[k0] !== undefined && typeof old[k0] === typeof S[k0]) S[k0] = old[k0]; if (S.out === 'bild') S.out = 'farbe';
   } catch (e) { S = defaults(); }
   if (ALLE.indexOf(S.step) < 0) S.step = 'produkt';
@@ -84,6 +84,8 @@ window.MosaikStart = function (H) {
     if (isCloth()) { var a = VERH[S.verh], m = S.out === 'ohne' ? 0 : S.oPad / 100, o = clothOpts(); if (size) o.size = size; var g = Scene.garment(o), q = 1 + 2 * m, w = Math.min(S.printW, g.maxW, g.maxH * a), mw = w / q, mh = mw / a, r = mw * m; return { w: mw + 2 * r, h: mh + 2 * r, m: r, mw: mw, mh: mh, g: g }; }
     var rd = S.margin / 100 * Math.min(S.wcm, S.hcm); return { w: S.wcm, h: S.hcm, m: rd, mw: S.wcm - 2 * rd, mh: S.hcm - 2 * rd };
   }
+  /* Kachelgröße passend zur Bildfläche (rund 1.200 Kacheln), bis man sie selbst einstellt */
+  function kachelAuto() { if (S.kFix || isCloth()) return; var L = layout(); S.kachel = Math.max(12, Math.min(40, Math.round(Math.sqrt(L.mw * L.mh * 100 / 1200)))); }
   function autoPrint() { if (!isCloth() || !S.printAuto) return; var g = Scene.garment(clothOpts()), hood = S.product === 'hoodie' && S.side === 'vorn' ? 0.42 : 0.7; S.printW = Math.round(Math.min(g.half * 0.56, g.half * hood * VERH[S.verh]) * 2) / 2; }
   function grund() { return { art: S.out, c1: S.base, c2: S.base2, t1: S.baseT && S.out === 'verlauf', winkel: S.bw, muster: S.bmuster, b: S.ob, k: S.ok }; }
   function klar() { return S.out === 'verlauf' && (S.baseT || S.base2 === 'transparent') || S.out === 'bild' && S.oo < 1; }
@@ -184,7 +186,7 @@ window.MosaikStart = function (H) {
   [['schmal', 'Schmal'], ['mittel', 'Mittel'], ['korpulent', 'Korpulent']].forEach(function (q) { $('#m-wahlbuild').appendChild(el('label', {}, '<input type="radio" name="m-build" data-k="build" value="' + q[0] + '"><span><img data-figur="' + q[0] + '" alt="" width="240" height="319">' + q[1] + '</span>')); });
   function personen() { $$('[data-figur]').forEach(function (i) { var u = 'img/person/klein/' + S.who + '_' + i.dataset.figur + '.webp'; if (i.getAttribute('src') !== u) i.setAttribute('src', u); }); }
   function setProduct(p) {
-    var alt = S.product, warStoff = isCloth(); S.product = p; if (alt === p) return; if (isCloth()) { S.side = 'vorn'; if (!warStoff) { S.wandOut = S.out; S.out = 'ohne'; if (!S.sizeFix) S.size = Scene.natural[S.who][S.build]; S.kachel = Math.min(S.kachel, 14); } } else if (warStoff) { if (S.wandOut) S.out = S.wandOut; if (S.kachel < 18) S.kachel = 25; } autoPrint();
+    var alt = S.product, warStoff = isCloth(); S.product = p; if (alt === p) return; if (isCloth()) { S.side = 'vorn'; if (!warStoff) { S.wandOut = S.out; S.out = 'ohne'; if (!S.sizeFix) S.size = Scene.natural[S.who][S.build]; S.kachel = Math.min(S.kachel, 14); } } else if (warStoff) { if (S.wandOut) S.out = S.wandOut; if (S.kachel < 18) S.kachel = 20; } autoPrint();
   }
   /* Formate als Auswahlliste, dazu hoch oder quer. Eigene Maße nur auf Wunsch */
   function formats() {
@@ -356,7 +358,7 @@ window.MosaikStart = function (H) {
     if (k === 'product') { setProduct(v); produktZeigen(); } else if (k === 'view') { R.view = v; sync(); stage.stop(); redraw(true); return; } else if (k === 'posX') { S.pos[S.side][0] = v; clampPos(); } else if (k === 'posY') { S.pos[S.side][1] = v; clampPos(); } else S[k] = v;
     if (k === 'size') S.sizeFix = true; if ((k === 'who' || k === 'build') && !S.sizeFix) S.size = Scene.natural[S.who][S.build]; if (k === 'printW') S.printAuto = false; else if (/^(who|build|side|verh)$/.test(k) && S.printAuto) autoPrint();
     if (/^(room|side|size|who|build|height|gcolor|product|out|base|base2|bmuster|bw|frame|wcm|hcm|margin)$/.test(k) && (k === 'room' || S.step === 'produkt')) R.view = 'szene'; else if (/^(h[zxybksl]|aussen|wort|kante|klar|k[xyrw]|text|t[sgckp]|form|kachel|fuge|eck|rahmen|schatten|abstand|alleF|spiegeln|farbe|durch|fl)$/.test(k)) R.view = 'motiv';
-    if (k === 'out' && v === 'bild' && !R.img2) { sync(); save(); farbtafel(); return; } if (k === 'room') S.wall = [0, 0]; if (k === 'wcm' || k === 'hcm') S[k] = Math.max(10, Math.min(200, +v || 10)); if (k === 'base' && S.base2 !== 'transparent' && S.out !== 'verlauf') S.base2 = ''; if (k === 'form') R.neu = true;
+    if (k === 'out' && v === 'bild' && !R.img2) { sync(); save(); farbtafel(); return; } if (k === 'room') S.wall = [0, 0]; if (k === 'wcm' || k === 'hcm') S[k] = Math.max(10, Math.min(200, +v || 10)); if (k === 'base' && S.base2 !== 'transparent' && S.out !== 'verlauf') S.base2 = ''; if (k === 'form') R.neu = true; if (k === 'kachel') S.kFix = true; kachelAuto();
     changed(PLAN.test(k));
   }
   function onField(e) {
@@ -398,7 +400,7 @@ window.MosaikStart = function (H) {
 
   /* ================= Mosaik berechnen ================= */
   /* Ein Helfer rechnet schnell für die Vorschau, ein zweiter danach gründlich. Alles bleibt im Browser. */
-  function helfer() { var w = null; try { w = new Worker('js/mosaik-helfer.js?v=35'); } catch (e) {} return w; }
+  function helfer() { var w = null; try { w = new Worker('js/mosaik-helfer.js?v=36'); } catch (e) {} return w; }
   var schnell = helfer(), fein = null, wartet = {}, nr = 0;
   if (schnell) schnell.onmessage = function (e) { var d = e.data, f = wartet[d.nr]; if (!f) return; delete wartet[d.nr]; f(d); };
   function frage(q) { return new Promise(function (ok) { q.nr = ++nr; if (schnell) { wartet[q.nr] = ok; schnell.postMessage(q); } else setTimeout(function () { ok(q.art === 'merkmal' ? { m: Mosaik.merkmal(q.rgba, q.w, q.h, q.ar) } : { plan: Mosaik.plane(q.auftrag) }); }, 0); }); }
@@ -559,7 +561,7 @@ window.MosaikStart = function (H) {
 
   /* ================= Startseite ================= */
   /* Beispiele: Bild = eines der Beispielfotos oder das große Porträt, dazu die Einstellungen */
-  function beispiel(id) { var e = window.BEISPIELE.filter(function (q) { return q.id === id; })[0]; if (!e) return; var m = S.merken; S = Object.assign(defaults(), JSON.parse(JSON.stringify(e.s))); S.merken = m; S.pw = true; S.lagefest = false; R.nicht = []; demoLaden().then(function () { return e.bild === undefined ? R.portraet : Scene.load('img/mosaik/demo/m' + e.bild + '.webp').then(function (i) { var c = Pfeil.mk(i.naturalWidth, i.naturalHeight); c.getContext('2d').drawImage(i, 0, 0); c._id = 'm' + e.bild; c._w = c.width; c._h = c.height; return c; }); }).then(function (c) { if (!R.haupt) R.hauptDemo = c; R.sig = ''; R.neu = true; produktZeigen(); hist = []; histLast = snap(); histButtons(); sync(); go('studio'); }); }
+  function beispiel(id) { var e = window.BEISPIELE.filter(function (q) { return q.id === id; })[0]; if (!e) return; var m = S.merken; S = Object.assign(defaults(), JSON.parse(JSON.stringify(e.s))); S.merken = m; S.kFix = !!e.s.kachel; S.pw = true; S.lagefest = false; R.nicht = []; demoLaden().then(function () { return e.bild === undefined ? R.portraet : Scene.load('img/mosaik/demo/m' + e.bild + '.webp').then(function (i) { var c = Pfeil.mk(i.naturalWidth, i.naturalHeight); c.getContext('2d').drawImage(i, 0, 0); c._id = 'm' + e.bild; c._w = c.width; c._h = c.height; return c; }); }).then(function (c) { if (!R.haupt) R.hauptDemo = c; R.sig = ''; R.neu = true; produktZeigen(); hist = []; histLast = snap(); histButtons(); sync(); go('studio'); }); }
   /* ---------- Welche Bilder eignen sich? ---------- */
   (function () {
     var tp = $('#m-tipps'); $$('[data-tipps]').forEach(function (b) { b.onclick = function () { var z = $('#m-tippinhalt'); if (!z.firstChild) { z.appendChild(document.querySelector('.eignungpaar').cloneNode(true)); z.appendChild(document.querySelector('.eignungkopf .bandki').cloneNode(true)); } tp.showModal(); z.scrollTop = 0; $('#m-tt').focus(); }; }); $('#m-tippszu').onclick = function () { tp.close(); }; tp.addEventListener('click', function (e) { if (e.target === tp) tp.close(); });

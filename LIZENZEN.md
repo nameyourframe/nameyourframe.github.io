@@ -1,6 +1,8 @@
 # Lizenzen und Herkunft
 
-**Silhouetten** (`formen`): neutrale Formen ohne Marken- oder Produktvorbild. Ein Teil ist selbst gezeichnet (unter anderem Schallplatte, Plattenspieler, Kassetten, DVD, E-Gitarre, Discokugel, Herz, Steaks, Wein- und Biergläser, Flaschen). Der größere Teil, vor allem Tiere, Fahrzeuge, Personen und Gebäude, wurde mit dem Bildgenerator von Canva erzeugt und danach als Umriss nachgezeichnet. Dafür gelten die Canva-Bedingungen für KI-Inhalte.
+**Silhouetten** (`formen`): neutrale Formen ohne Marken- oder Produktvorbild. Ein Teil ist selbst gezeichnet (unter anderem Schallplatte, Plattenspieler, Kassetten, DVD, E-Gitarre, Discokugel, Herz, Steaks, Wein- und Biergläser, Flaschen, Porta Nigra, griechischer Tempel, Kreuze, Davidstern, Halbmond, Rad der Lehre, Yin und Yang). Der größere Teil, vor allem Tiere, Fahrzeuge, Personen, Gebäude, Sehenswürdigkeiten und die meisten religiösen Motive, wurde mit dem Bildgenerator von Canva erzeugt und danach als Umriss nachgezeichnet. Dafür gelten die Canva-Bedingungen für KI-Inhalte. Das Zeichen Om stammt aus Noto Sans Devanagari (SIL Open Font License 1.1), das Khanda aus DejaVu Sans (freie Bitstream-Vera-Lizenz).
+
+**Sehenswürdigkeiten**: nur Bauwerke, deren Urheber seit mehr als 70 Jahren tot sind, dazu Naturwahrzeichen und frei erfundene antike Bauten. Die Umrisse sind eigene Darstellungen, keine Kopien von Fotos.
 
 **Weltkarte, Kontinente und Länderumrisse**: Natural Earth, gemeinfrei (https://www.naturalearthdata.com), aufbereitet aus dem Paket world-atlas (ISC-Lizenz, Copyright Michael Bostock).
 

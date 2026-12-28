@@ -26,9 +26,14 @@
  *     auftrag.labor = { ... } überschreibt interne Stellgrößen (nur für Versuche).
  *
  * Verfahren: Vergleich in Oklab auf einem 6x6-Raster je Kachel (Mittelwert plus gewichtete Kosinus-Anteile der
- * Zeichnung), bis zu 46 Ausschnitte je Foto (Zoom bis 1,6, Lage, Spiegelung). Helle Fotos dürfen abgedunkelt
- * werden. Zuordnung gierig nach Wichtigkeit, danach Ersetzen und Tauschen. Der Ton gleicht je Kachel die Farbe
- * mit der kleinsten möglichen Deckkraft an und lässt die Zeichnung des Hauptbilds leicht durchscheinen.
+ * Zeichnung), bis zu 46 Ausschnitte je Foto (Zoom bis 1,6, Lage, Spiegelung), im gründlichen Lauf bis zu 120.
+ * Helle Fotos dürfen abgedunkelt werden. Zuordnung gierig nach Wichtigkeit, danach Ersetzen und Tauschen.
+ * Eine Wichtigkeitskarte des Hauptbilds (Zeichnung in Kachelgröße, Hautnähe, „Löcher“ in der Haut = Augen und
+ * Mund, Mitte) steuert drei Dinge: wichtige Kacheln wählen zuerst und achten stärker auf die Zeichnung; ihre Farbe
+ * wird genauer angeglichen; und die Zeichnung des Hauptbilds scheint dort stärker durch, in ruhigen Flächen kaum.
+ * Der Ton arbeitet je Kachel mit Tonwertkurven (Faktor zum Abdunkeln, Gamma zum Aufhellen) statt mit einem
+ * Farbschleier, trifft die Fernfarbe in linearem Licht und gleicht grobe Flecken (ab halber Kachelgröße) stärker
+ * aus als feine Zeichnung. farbe = 0 und durch = 0 lassen die Fotos unverändert.
  */
 (function (root) {
 'use strict';
@@ -65,6 +70,9 @@ var LIN = new Float32Array(256), GAM = new Float32Array(4098);
 })();
 function gam(v) { if (v <= 0) return 0; if (v >= 1) return 1; var f = v * 4096, k = f | 0; return GAM[k] + (GAM[k + 1] - GAM[k]) * (f - k); }
 function lin(v) { return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+var LINT = new Float32Array(2050);
+(function () { for (var i = 0; i < 2050; i++) LINT[i] = lin(i / 2048); })();
+function linT(v) { if (v <= 0) return 0; if (v >= 1) return 1; var f = v * 2048, k = f | 0; return LINT[k] + (LINT[k + 1] - LINT[k]) * (f - k); }
 function lin2lab(r, g, b, o, p) {
   var l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b),
       m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b),
@@ -321,6 +329,83 @@ function zielGanz(Z, x0, y0, x1, y1, out) {
   if (m < 0.5) return 0;
   out[0] = (I[a] - I[b] - I[c] + I[d]) / m; out[1] = (I[a + 1] - I[b + 1] - I[c + 1] + I[d + 1]) / m; out[2] = (I[a + 2] - I[b + 2] - I[c + 2] + I[d + 2]) / m;
   return m / ((x1 - x0) * (y1 - y0));
+}
+
+// ---------- Wichtigkeit ----------
+// Weichzeichner auf einem Raster: r = 0 → Binom [1 2 1], sonst dreimal Kasten mit Halbbreite r
+function weichR(a, w, h, r, tmp) {
+  var x, y, i, p, s, d;
+  if (!r) {
+    for (y = 0; y < h; y++) { p = y * w; for (x = 0; x < w; x++) tmp[p + x] = (a[p + (x ? x - 1 : 0)] + 2 * a[p + x] + a[p + (x < w - 1 ? x + 1 : x)]) / 4; }
+    for (y = 0; y < h; y++) { p = y * w; var po = (y ? y - 1 : 0) * w, pu = (y < h - 1 ? y + 1 : y) * w; for (x = 0; x < w; x++) a[p + x] = (tmp[po + x] + 2 * tmp[p + x] + tmp[pu + x]) / 4; }
+    return;
+  }
+  d = 2 * r + 1;
+  for (i = 0; i < 3; i++) {
+    for (y = 0; y < h; y++) {
+      p = y * w; s = 0;
+      for (x = -r; x <= r; x++) s += a[p + (x < 0 ? 0 : x >= w ? w - 1 : x)];
+      for (x = 0; x < w; x++) { tmp[p + x] = s / d; s += a[p + (x + r + 1 >= w ? w - 1 : x + r + 1)] - a[p + (x - r < 0 ? 0 : x - r)]; }
+    }
+    for (x = 0; x < w; x++) {
+      s = 0;
+      for (y = -r; y <= r; y++) s += tmp[(y < 0 ? 0 : y >= h ? h - 1 : y) * w + x];
+      for (y = 0; y < h; y++) { a[y * w + x] = s / d; s += tmp[(y + r + 1 >= h ? h - 1 : y + r + 1) * w + x] - tmp[(y - r < 0 ? 0 : y - r) * w + x]; }
+    }
+  }
+}
+// Karte 0..1: wo das Auge hinsieht. Zeichnung in der Größenordnung einer Kachel (Augen, Mund, Kanten),
+// verstärkt in Hautnähe (Gesicht) und zur Mitte hin. haut = Anteil Haut in der Umgebung.
+function wichtigkeit(P, Z, K) {
+  var q = 2.5 / K.pitch, w = Math.max(4, Math.round(P.B * q)), h = Math.max(4, Math.round(P.H * q));
+  if (w * h > 16000) { q *= Math.sqrt(16000 / (w * h)); w = Math.max(4, Math.round(P.B * q)); h = Math.max(4, Math.round(P.H * q)); }
+  var n = w * h, pp = q * K.pitch, L = new Float32Array(n), A = new Float32Array(n), Bb = new Float32Array(n), ok = new Float32Array(n), tmp = new Float32Array(n);
+  var t4 = new Float64Array(4), l3 = new Float32Array(3), fx = Z.w / w, fy = Z.h / h, x, y, i, nOk = 0, mL = 0, mA = 0, mB = 0;
+  for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+    i = y * w + x;
+    if (zielMittel(Z, x * fx, y * fy, (x + 1) * fx, (y + 1) * fy, t4) > 0.3) { lin2lab(t4[0], t4[1], t4[2], l3, 0); L[i] = l3[0]; A[i] = l3[1]; Bb[i] = l3[2]; ok[i] = 1; nOk++; mL += l3[0]; mA += l3[1]; mB += l3[2]; }
+  }
+  if (nOk) { mL /= nOk; mA /= nOk; mB /= nOk; }
+  if (nOk < n) for (i = 0; i < n; i++) if (!ok[i]) { L[i] = mL; A[i] = mA; Bb[i] = mB; }
+  // Haut: Farbton und Buntheit im Bereich von Hauttönen
+  var haut = new Float32Array(n), hf = new Float32Array(n), loch = new Float32Array(n), hs = new Float32Array(n), st;
+  for (i = 0; i < n; i++) {
+    var c = Math.hypot(A[i], Bb[i]), hu = Math.atan2(Bb[i], A[i]) * 57.2958;
+    haut[i] = ok[i] * klemm((hu - 18) / 14, 0, 1) * klemm((84 - hu) / 14, 0, 1) * klemm((c - 0.018) / 0.02, 0, 1) * klemm((0.19 - c) / 0.04, 0, 1) * klemm((L[i] - 0.22) / 0.12, 0, 1) * klemm((0.97 - L[i]) / 0.05, 0, 1);
+  }
+  // Löcher in der Haut (Augen, Zähne, Nasenlöcher): keine Haut, aber ringsum Haut. Zwei Größen, bezogen auf das Bild
+  hf.set(haut); weichR(hf, w, h, 0, tmp);
+  for (st = 0; st < 2; st++) {
+    hs.set(haut); weichR(hs, w, h, Math.max(1, Math.round(w * (st ? 0.05 : 0.025))), tmp);
+    for (i = 0; i < n; i++) { var lo = klemm(hs[i] - hf[i], 0, 1) * klemm((hs[i] - 0.3) / 0.25, 0, 1); if (lo > loch[i]) loch[i] = lo; }
+  }
+  weichR(loch, w, h, 0, tmp);
+  weichR(haut, w, h, Math.max(1, Math.round(pp * 1.3)), tmp);
+  // Zeichnung: Unterschied zwischen fein und grob geglätteter Helligkeit (dazu abgeschwächt die Farbe)
+  var E = new Float32Array(n), f = new Float32Array(n), g = new Float32Array(n), kan, rg = Math.max(1, Math.round(pp * 0.9));
+  for (kan = 0; kan < 3; kan++) {
+    var src = kan === 0 ? L : kan === 1 ? A : Bb, gw = kan === 0 ? 1 : 0.5;
+    f.set(src); g.set(src);
+    if (pp >= 3.2) weichR(f, w, h, 0, tmp);
+    weichR(g, w, h, rg, tmp);
+    for (i = 0; i < n; i++) { var d = f[i] - g[i]; E[i] += gw * d * d; }
+  }
+  weichR(E, w, h, Math.max(1, Math.round(pp * 0.35)), tmp);
+  var V = new Float32Array(n), so = [];
+  for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+    i = y * w + x;
+    var dx = (x + 0.5) / w - 0.5, dy = (y + 0.5) / h - 0.5, hn = klemm((haut[i] - 0.12) / 0.45, 0, 1);
+    haut[i] = hn;
+    V[i] = ok[i] ? Math.sqrt(E[i]) * (0.5 + 0.8 * hn + P.wl * Math.min(1, 2.5 * loch[i])) * (0.7 + 0.6 * Math.exp(-(dx * dx + dy * dy) / 0.18)) : 0;
+    if (ok[i]) so.push(V[i]);
+  }
+  var ref = Math.max(0.01, quant(Float32Array.from(so).sort(), P.wq)), mw = 0;
+  for (i = 0; i < n; i++) { V[i] = Math.pow(klemm(V[i] / ref, 0, 1), P.wp); mw += V[i]; }
+  return { a: V, haut: haut, w: w, h: h, mittel: nOk ? mw / nOk : 0 };
+}
+function karteBei(a, w, h, u, v) {
+  var x = klemm(u * w - 0.5, 0, w - 1), y = klemm(v * h - 0.5, 0, h - 1), xi = Math.min(w - 2, x | 0), yi = Math.min(h - 2, y | 0), ax = x - xi, ay = y - yi, p = yi * w + xi;
+  return (a[p] * (1 - ax) + a[p + 1] * ax) * (1 - ay) + (a[p + w] * (1 - ax) + a[p + w + 1] * ax) * ay;
 }
 
 // ---------- Raster der Formen ----------
@@ -619,7 +704,7 @@ function kurveBauen(zielL, fotoL, s, km) {
 }
 function kurve(ku, L) { var f = klemm(L, 0, 1) * 64, k = Math.min(63, f | 0); return ku[k] + (ku[k + 1] - ku[k]) * (f - k); }
 
-function abfragen(P, Z, K, F) {
+function abfragen(P, Z, K, F, Wk) {
   var n = K.n, zl = new Float32Array(n * GG * 3), t, c, i, k;
   var zielL = new Float32Array(n);
   for (t = 0; t < n; t++) {
@@ -640,15 +725,20 @@ function abfragen(P, Z, K, F) {
     en[t] = Math.sqrt(e);
     if (K.w[t] * K.h[t] > fmax) fmax = K.w[t] * K.h[t];
   }
-  var so = Float32Array.from(en).sort(), e90 = quant(so, 0.9) || 1e-6, folge = new Int32Array(n);
+  var so = Float32Array.from(en).sort(), e90 = quant(so, 0.9) || 1e-6, folge = new Int32Array(n), wk = new Float32Array(n), hk = new Float32Array(n), at = new Float32Array(n), a, b;
   for (t = 0; t < n; t++) {
-    var dx = K.x[t] / P.B - 0.5, dy = K.y[t] / P.H - 0.5, ce = Math.exp(-(dx * dx + dy * dy) / 0.18);
-    wi[t] = 0.6 * Math.min(1, en[t] / e90) + 0.4 * ce;
+    var dx = K.x[t] / P.B - 0.5, dy = K.y[t] / P.H - 0.5, ce = Math.exp(-(dx * dx + dy * dy) / 0.18), sw = 0, mw = 0, sh = 0;
+    for (b = -1; b <= 1; b++) for (a = -1; a <= 1; a++) {
+      var u = (K.x[t] + a * 0.3 * K.w[t]) / P.B, v = (K.y[t] + b * 0.3 * K.h[t]) / P.H, wv = karteBei(Wk.a, Wk.w, Wk.h, u, v);
+      sw += wv; if (wv > mw) mw = wv; sh += karteBei(Wk.haut, Wk.w, Wk.h, u, v);
+    }
+    wk[t] = 0.5 * sw / 9 + 0.5 * mw; hk[t] = sh / 9; at[t] = 1 + P.wa * wk[t] + P.wah * hk[t];
+    wi[t] = P.w1 * wk[t] + P.w2 * Math.min(1, en[t] / e90) + P.w3 * ce;
     gu[t] = 0.6 * ce + 0.4 * K.w[t] * K.h[t] / fmax;
     folge[t] = t;
   }
   Array.prototype.sort.call(folge, function (a, b) { return wi[b] - wi[a] || a - b; });
-  return { q: q, wichtig: wi, gunst: gu, kurve: ku, folge: folge };
+  return { q: q, wichtig: wi, gunst: gu, kurve: ku, folge: folge, wk: wk, hk: hk, at: at };
 }
 
 // ---------- Fotos ----------
@@ -692,6 +782,12 @@ function ausschnitte(par, kar, nmax, sx, sy, out, SA, SO) {
   for (b = 0; b < 3; b++) for (a = 0; a < 3; a++) dazu(1.15, a / 2, b / 2);
   for (b = 0; b < 3; b++) for (a = 0; a < 3; a++) dazu(1.45, a / 2, b / 2);
   for (b = 0; b < 4; b++) for (a = 0; a < 4; a++) dazu(1.6, a / 3, b / 3);
+  if (nmax > 46) {
+    for (b = 0; b < 5; b++) for (a = 0; a < 5; a++) dazu(1.3, a / 4, b / 4);
+    for (b = 0; b < 5; b++) for (a = 0; a < 5; a++) dazu(1.45, a / 4, b / 4);
+    for (b = 0; b < 6; b++) for (a = 0; a < 6; a++) dazu(1.6, a / 5, b / 5);
+    for (b = 0; b < 3; b++) for (a = 0; a < 3; a++) dazu(1.08, a / 2, b / 2);
+  }
   return n;
 }
 function fotoZellen(I, tw, th, x, y, w, h, Gi, out) {
@@ -717,8 +813,8 @@ function fotoZellen(I, tw, th, x, y, w, h, Gi, out) {
 }
 function kandidaten(P, K, F, merk) {
   var nk = K.klassen.length, Na = F.n, sets = [], c, p, v, k, i, x, y;
-  var nv = klemm(Math.floor(P.kand / (Na * nk)), 2, 46) | 0;
-  var aus = new Float32Array(64 * 5), zel = new Float32Array(GG * 3), I = new Float64Array((KB + 1) * (KB + 1) * 3), Gi = new Float64Array((G + 1) * (G + 1) * 3);
+  var nv = klemm(Math.floor(P.kand / (Na * nk)), 2, P.nvmax) | 0;
+  var aus = new Float32Array(160 * 5), zel = new Float32Array(GG * 3), I = new Float64Array((KB + 1) * (KB + 1) * 3), Gi = new Float64Array((G + 1) * (G + 1) * 3);
   for (c = 0; c < nk; c++) sets.push({ n: 0, cand: new Float32Array(Na * nv * D), pre: new Float32Array(Na * nv * D1), sx: new Float32Array(Na * nv), sy: new Float32Array(Na * nv),
     sw: new Float32Array(Na * nv), sh: new Float32Array(Na * nv), strafe: new Float32Array(Na * nv), von: new Int32Array(Na + 1), kmin: new Float32Array(Na * 3), kmax: new Float32Array(Na * 3), hw: 0 });
   for (p = 0; p < Na; p++) {
@@ -774,7 +870,7 @@ function suche(P, K, Q, C, F, bis, fort) {
     t = Q.folge[ii];
     var S = C[K.klasse[t]], pre = S.pre, von = S.von, kmin = S.kmin, kmax = S.kmax, hw = S.hw, o = t * D;
     for (k = 0; k < D; k++) qm[k] = q[o + k] * SGN[k];
-    var q0 = q[o], q1 = q[o + 1], q2 = q[o + 2], q3 = q[o + 3], q4 = q[o + 4], q5 = q[o + 5], q6 = q[o + 6], q7 = q[o + 7];
+    var q0 = q[o], q1 = q[o + 1], q2 = q[o + 2], q3 = q[o + 3], q4 = q[o + 4], q5 = q[o + 5], q6 = q[o + 6], q7 = q[o + 7], at = Q.at[t];
     var r3 = qm[3], r4 = qm[4], r5 = qm[5], r6 = qm[6], r7 = qm[7];
     var nt = 0, thr = Infinity, m1 = schnell ? Math.min(M1, 16) : M1;
     var lo = 0, hi = Na;
@@ -802,10 +898,10 @@ function suche(P, K, Q, C, F, bis, fort) {
         df = kp * c0 - q0; e += df * df; df = kp * pre[b + 1] - q1; e += df * df; df = kp * pre[b + 2] - q2; e += df * df;
         if (e >= best) continue;
         var a3 = kp * pre[b + 3], a4 = kp * pre[b + 4], a5 = kp * pre[b + 5], a6 = kp * pre[b + 6], a7 = kp * pre[b + 7];
-        s = e + (a3 - q3) * (a3 - q3) + (a4 - q4) * (a4 - q4) + (a5 - q5) * (a5 - q5) + (a6 - q6) * (a6 - q6) + (a7 - q7) * (a7 - q7);
+        s = e + at * ((a3 - q3) * (a3 - q3) + (a4 - q4) * (a4 - q4) + (a5 - q5) * (a5 - q5) + (a6 - q6) * (a6 - q6) + (a7 - q7) * (a7 - q7));
         if (s < best) best = s;
         if (sp) {
-          s = e + (a3 - r3) * (a3 - r3) + (a4 - r4) * (a4 - r4) + (a5 - r5) * (a5 - r5) + (a6 - r6) * (a6 - r6) + (a7 - r7) * (a7 - r7);
+          s = e + at * ((a3 - r3) * (a3 - r3) + (a4 - r4) * (a4 - r4) + (a5 - r5) * (a5 - r5) + (a6 - r6) * (a6 - r6) + (a7 - r7) * (a7 - r7));
           if (s < best) best = s;
         }
       }
@@ -823,12 +919,14 @@ function suche(P, K, Q, C, F, bis, fort) {
       for (v = von[p]; v < v2; v++) {
         b = v * D; c0 = cand[b];
         if (c0 > q0 && KM < 1) { kp = (c0 * q0 + LK) / (c0 * c0 + LK); if (kp < KM) kp = KM; e = st[v] + LK * (1 - kp) * (1 - kp); } else { kp = 1; e = st[v]; }
+        df = kp * c0 - q0; e += df * df; df = kp * cand[b + 1] - q1; e += df * df; df = kp * cand[b + 2] - q2; e += df * df;
+        if (e >= bd) continue;
         s = e;
-        for (k = 0; k < D; k++) { df = kp * cand[b + k] - q[o + k]; s += df * df; if (s >= bd) break; }
+        for (k = 3; k < D; k++) { df = kp * cand[b + k] - q[o + k]; s += at * df * df; if (s >= bd) break; }
         if (s < bd) { bd = s; bc = v * 2; bk = kp; }
         if (sp) {
           s = e;
-          for (k = 0; k < D; k++) { df = kp * cand[b + k] - qm[k]; s += df * df; if (s >= bd) break; }
+          for (k = 3; k < D; k++) { df = kp * cand[b + k] - qm[k]; s += at * df * df; if (s >= bd) break; }
           if (s < bd) { bd = s; bc = v * 2 + 1; bk = kp; }
         }
       }
@@ -885,16 +983,18 @@ function zuordnen(P, K, Q, C, Li, F, rnd, bis, fort) {
   function loese(t) { var p = wF[t], o = orte[p], i = o.indexOf(t); o[i] = o[o.length - 1]; o.pop(); nutz[p]--; wF[t] = -1; }
   function verboten(t, p) { return verbot !== null && verbot[t] !== undefined && verbot[t].indexOf(p) >= 0; }
   function genau(t, p, grenze) {
-    var S = C[K.klasse[t]], cand = S.cand, st = S.strafe, o = t * D, bd = grenze / (1 + P.wg * (Q.wichtig[t] - 0.5)), bc = -1, bk = 1, q0 = q[o], v, k, s, df, b, c0, kp, e;
+    var S = C[K.klasse[t]], cand = S.cand, st = S.strafe, o = t * D, bd = grenze / (1 + P.wg * (Q.wichtig[t] - 0.5)), bc = -1, bk = 1, q0 = q[o], at = Q.at[t], v, k, s, df, b, c0, kp, e;
     for (v = S.von[p]; v < S.von[p + 1]; v++) {
       b = v * D; c0 = cand[b];
       if (c0 > q0 && KM < 1) { kp = (c0 * q0 + LK) / (c0 * c0 + LK); if (kp < KM) kp = KM; e = st[v] + LK * (1 - kp) * (1 - kp); } else { kp = 1; e = st[v]; }
+      for (k = 0; k < 3; k++) { df = kp * cand[b + k] - q[o + k]; e += df * df; }
+      if (e >= bd) continue;
       s = e;
-      for (k = 0; k < D; k++) { df = kp * cand[b + k] - q[o + k]; s += df * df; if (s >= bd) break; }
+      for (k = 3; k < D; k++) { df = kp * cand[b + k] - q[o + k]; s += at * df * df; if (s >= bd) break; }
       if (s < bd) { bd = s; bc = v * 2; bk = kp; }
       if (sp) {
         s = e;
-        for (k = 0; k < D; k++) { df = kp * cand[b + k] - q[o + k] * SGN[k]; s += df * df; if (s >= bd) break; }
+        for (k = 3; k < D; k++) { df = kp * cand[b + k] - q[o + k] * SGN[k]; s += at * df * df; if (s >= bd) break; }
         if (s < bd) { bd = s; bc = v * 2 + 1; bk = kp; }
       }
     }
@@ -904,7 +1004,8 @@ function zuordnen(P, K, Q, C, Li, F, rnd, bis, fort) {
   function grob(S, p, t) {
     var b = S.von[p] * D1, o = t * D, c0 = S.pre[b], q0 = q[o], kp = 1, s = 0, k, df;
     if (c0 > q0 && KM < 1) { kp = (c0 * q0 + LK) / (c0 * c0 + LK); if (kp < KM) kp = KM; s = LK * (1 - kp) * (1 - kp); }
-    for (k = 0; k < D1; k++) { df = kp * S.pre[b + k] - q[o + k]; s += df * df; }
+    for (k = 0; k < 3; k++) { df = kp * S.pre[b + k] - q[o + k]; s += df * df; }
+    for (k = 3; k < D1; k++) { df = kp * S.pre[b + k] - q[o + k]; s += Q.at[t] * df * df; }
     return s * (1 + P.wg * (Q.wichtig[t] - 0.5));
   }
   function notwahl(t) {
@@ -1050,22 +1151,97 @@ function zuordnen(P, K, Q, C, Li, F, rnd, bis, fort) {
 }
 
 // ---------- Ton-Bild ----------
-function tonBauen(P, Z, K, Q, A, merk) {
-  var n = K.n, B = P.B, H = P.H, rf = K.rf, tw, th, i, t, c, x, y;
-  var R = P.tonR || (n <= 1200 ? 8 : n <= 3500 ? 6 : n <= 8000 ? 5 : 4);
-  if (K.cols) {
-    var arz = (B / K.cols) / (H / K.rows), rx = Math.max(2, Math.round(R * Math.sqrt(arz))), ry = Math.max(2, Math.round(R / Math.sqrt(arz)));
-    while (K.cols * rx > 1100 && rx > 2) rx--;
-    while (K.rows * ry > 1100 && ry > 2) ry--;
-    tw = K.cols * rx; th = K.rows * ry;
-  } else {
-    var s = R / K.pitch;
-    if (Math.max(B, H) * s > 1100) s = 1100 / Math.max(B, H);
-    tw = Math.max(2, Math.round(B * s)); th = Math.max(2, Math.round(H * s));
+// Rechenkerne des Ton-Bilds als eigene, kleine Funktionen (werden schneller übersetzt als eine große)
+// Grundton je Punkt: Schleier, Faktor und Gamma der Kachel auf das Foto anwenden; Summen je Kachel
+function tonKurve(np, own, Pf, kV, kG, kY, mS, lP, Sb, LI) {
+  var i, t, c, q, pb, sb;
+  for (i = 0; i < np; i++) {
+    t = own[i];
+    if (t < 0) continue;
+    for (c = 0; c < 3; c++) {
+      q = t * 3 + c; pb = Pf[i * 3 + c];
+      sb = kV[q] + (1 - kV[q]) * kG[q] * (kY[q] === 1 ? pb : Math.pow(pb, kY[q]));
+      mS[q] += sb;
+      if (Sb !== null) Sb[i * 3 + c] = sb; else if (LI) lP[q] += linT(sb);
+    }
   }
-  var np = tw * th, own = besitz(K, P, tw, th);
-  var Tz = new Float32Array(np * 3), To = new Float32Array(np * 3), Pf = new Float32Array(np * 3), gut = new Uint8Array(np);
-  var fx = Z.w / tw, fy = Z.h / th, t4 = new Float64Array(4), l3 = new Float32Array(3), ku = Q.kurve;
+}
+// Unterschied zwischen der Zeichnung des Hauptbilds und der des getönten Fotos, je Punkt
+function tonUnterschied(np, own, gut, Tz, sT, Sb, mS, Dd) {
+  var i, t, q, p;
+  for (i = 0; i < np; i++) {
+    t = own[i];
+    if (t < 0 || !gut[i]) continue;
+    q = t * 3; p = i * 3;
+    Dd[p] = (Tz[p] - sT[q]) - (Sb[p] - mS[q]); Dd[p + 1] = (Tz[p + 1] - sT[q + 1]) - (Sb[p + 1] - mS[q + 1]); Dd[p + 2] = (Tz[p + 2] - sT[q + 2]) - (Sb[p + 2] - mS[q + 2]);
+  }
+}
+// Glätten innerhalb der Kachel (erst waagerecht, dann senkrecht)
+function tonGrob(tw, th, own, gut, Dd, Dt, Dl, r) {
+  var x, y, i, j, k, t, s0, s1, s2, sn, k0, k1;
+  for (y = 0; y < th; y++) for (x = 0; x < tw; x++) {
+    i = y * tw + x; t = own[i];
+    if (t < 0) continue;
+    s0 = 0; s1 = 0; s2 = 0; sn = 0; k0 = x - r < 0 ? 0 : x - r; k1 = x + r > tw - 1 ? tw - 1 : x + r;
+    for (k = k0; k <= k1; k++) { j = y * tw + k; if (own[j] === t && gut[j] === 1) { s0 += Dd[j * 3]; s1 += Dd[j * 3 + 1]; s2 += Dd[j * 3 + 2]; sn++; } }
+    if (sn > 0) { Dt[i * 3] = s0 / sn; Dt[i * 3 + 1] = s1 / sn; Dt[i * 3 + 2] = s2 / sn; }
+  }
+  for (y = 0; y < th; y++) for (x = 0; x < tw; x++) {
+    i = y * tw + x; t = own[i];
+    if (t < 0) continue;
+    s0 = 0; s1 = 0; s2 = 0; sn = 0; k0 = y - r < 0 ? 0 : y - r; k1 = y + r > th - 1 ? th - 1 : y + r;
+    for (k = k0; k <= k1; k++) { j = k * tw + x; if (own[j] === t) { s0 += Dt[j * 3]; s1 += Dt[j * 3 + 1]; s2 += Dt[j * 3 + 2]; sn++; } }
+    if (sn > 0) { Dl[i * 3] = s0 / sn; Dl[i * 3 + 1] = s1 / sn; Dl[i * 3 + 2] = s2 / sn; }
+  }
+}
+// Endwert je Punkt und daraus Farbe und kleinste Deckkraft des Tons
+// ver = Nachstellwert je Kachel (oder null); lS = Summen der Fernfarbe je Kachel sammeln statt den Ton zu schreiben (oder null)
+function tonPunkte(np, tw, th, own, gut, Pf, Sb, Dd, Dl, WA, Ww, Wh, dg, du, d0, d1, n0, n1, TL, TN, AMAX, rgba, Fs, aus, ver, lS) {
+  var i, t, c, p, pb, sb, a, am, ab, gr, a8, aa, cq, dl, dn, wl, db, f, k, sA = 0, nA = 0, v0 = 0, v1 = 0, v2 = 0, x = 0, y = 0;
+  for (i = 0; i < np; i++, x++) {
+    if (x === tw) { x = 0; y++; }
+    t = own[i];
+    if (t < 0) continue;
+    p = i * 3; am = 0; ab = 0; dl = 0; dn = 0;
+    if (gut[i] === 1 && du > 0) {
+      wl = karteBei(WA, Ww, Wh, (x + 0.5) / tw, (y + 0.5) / th);
+      if (dg !== null) { db = dg[t]; dl = 1 - Math.pow(1 - db, d0 + (d1 - d0) * wl); dn = 1 - Math.pow(1 - db, n0 + (n1 - n0) * wl); if (dn < dl) dn = dl; }
+      else { f = wl * 64; k = f | 0; if (k > 64) k = 64; f -= k; dl = TL[k] + (TL[k + 1] - TL[k]) * f; dn = TN[k] + (TN[k + 1] - TN[k]) * f; }
+    }
+    for (c = 0; c < 3; c++) {
+      pb = Pf[p + c]; sb = Sb[p + c];
+      a = sb > pb ? (sb - pb) / (1 - pb > 1e-4 ? 1 - pb : 1e-4) : (pb - sb) / (pb > 1e-4 ? pb : 1e-4);
+      if (a > ab) ab = a;
+      if (dn > 0) sb += dn * Dl[p + c] + dl * (Dd[p + c] - Dl[p + c]);
+      if (ver !== null) sb += ver[t * 3 + c];
+      sb = sb < 0 ? 0 : sb > 1 ? 1 : sb;
+      if (c === 0) v0 = sb; else if (c === 1) v1 = sb; else v2 = sb;
+      a = sb > pb ? (sb - pb) / (1 - pb > 1e-4 ? 1 - pb : 1e-4) : (pb - sb) / (pb > 1e-4 ? pb : 1e-4);
+      if (a > am) am = a;
+    }
+    // die Zeichnung allein darf das Foto nie ganz ersetzen (der Grundton einer sehr dunklen oder hellen Fläche schon eher)
+    gr = ab > AMAX ? (ab < 0.97 || AMAX >= 1 ? ab : 0.97) : AMAX;
+    if (am > gr) { f = gr / am; v0 = Pf[p] + (v0 - Pf[p]) * f; v1 = Pf[p + 1] + (v1 - Pf[p + 1]) * f; v2 = Pf[p + 2] + (v2 - Pf[p + 2]) * f; am = gr; }
+    if (lS !== null) { lS[t * 3] += linT(v0); lS[t * 3 + 1] += linT(v1); lS[t * 3 + 2] += linT(v2); continue; }
+    a8 = Math.ceil(am * 255 - 1e-4);
+    if (a8 > 255) a8 = 255; else if (a8 < 0) a8 = 0;
+    aa = a8 / 255;
+    rgba[i * 4 + 3] = a8;
+    for (c = 0; c < 3; c++) {
+      sb = c === 0 ? v0 : c === 1 ? v1 : v2;
+      cq = a8 ? Math.round((Pf[p + c] + (sb - Pf[p + c]) / aa) * 255) : 0;
+      if (cq < 0) cq = 0; else if (cq > 255) cq = 255;
+      rgba[i * 4 + c] = cq;
+      Fs[p + c] = (1 - aa) * Pf[p + c] + aa * cq / 255;
+    }
+    sA += aa; nA++;
+  }
+  aus[0] = sA; aus[1] = nA;
+}
+// Hauptbild in Tonauflösung: To = wie es ist, Tz = an die Fotos angepasst (Helligkeitskurve); gut = hier liegt Bild
+function tonZiel(Z, tw, th, ku, Tz, To, gut) {
+  var x, y, i;
+  var fx = Z.w / tw, fy = Z.h / th, t4 = new Float64Array(4), l3 = new Float32Array(3);
   for (y = 0; y < th; y++) for (x = 0; x < tw; x++) {
     i = y * tw + x;
     if ((fx >= 2 && fy >= 2 ? zielGanz(Z, Math.round(x * fx), Math.round(y * fy), Math.round((x + 1) * fx), Math.round((y + 1) * fy), t4) : zielMittel(Z, x * fx, y * fy, (x + 1) * fx, (y + 1) * fy, t4)) > 0.05) {
@@ -1075,7 +1251,10 @@ function tonBauen(P, Z, K, Q, A, merk) {
       lab2srgb(kurve(ku, l3[0]), l3[1], l3[2], Tz, i * 3);
     }
   }
-  // Foto in Tonauflösung
+}
+// Foto jeder Kachel in Tonauflösung
+function tonFoto(P, K, A, merk, own, tw, th, Pf) {
+  var n = K.n, B = P.B, H = P.H, rf = K.rf, x, y, i, t;
   var co = new Float32Array(n), si = new Float32Array(n);
   for (t = 0; t < n; t++) { co[t] = Math.cos(K.dreh[t]); si[t] = Math.sin(K.dreh[t]); }
   var pw = B / tw, ph = H / th;
@@ -1093,64 +1272,10 @@ function tonBauen(P, Z, K, Q, A, merk) {
     var f = 1 / ((x1 - x0) * (y1 - y0) * SK);
     lab2srgb(a0 * f, a1 * f, a2 * f, Pf, i * 3);
   }
-  // je Kachel: Mittel von Foto und Ziel, kleinste Deckkraft für die Farbangleichung
-  var sP = new Float64Array(n * 3), sT = new Float64Array(n * 3), sO = new Float64Array(n * 3), nP = new Int32Array(n), nT = new Int32Array(n);
-  for (i = 0; i < np; i++) {
-    t = own[i];
-    if (t < 0) continue;
-    nP[t]++; sP[t * 3] += Pf[i * 3]; sP[t * 3 + 1] += Pf[i * 3 + 1]; sP[t * 3 + 2] += Pf[i * 3 + 2];
-    if (gut[i]) { nT[t]++; for (c = 0; c < 3; c++) { sT[t * 3 + c] += Tz[i * 3 + c]; sO[t * 3 + c] += To[i * 3 + c]; } }
-  }
-  var kA = new Float32Array(n), kC = new Float32Array(n * 3), kS = new Float32Array(n * 3), fa = P.farbe, du = P.durch, kap = fa > 0 ? P.kappe * (1 - fa) / fa : 0;
-  for (t = 0; t < n; t++) {
-    if (!nP[t]) continue;
-    var am = 0, ft = fa, dk = A.kp ? Math.pow(A.kp[t], 1.36) : 1;
-    for (c = 0; c < 3; c++) { sP[t * 3 + c] /= nP[t]; sT[t * 3 + c] = nT[t] ? sT[t * 3 + c] / nT[t] : sP[t * 3 + c]; }
-    if (kap > 0 && fa > 0 && fa < 1) {
-      // große Abweichungen stärker angleichen: der Rest nach dem Ton bleibt unter einer Kappe
-      lin2lab(lin(dk * sP[t * 3]), lin(dk * sP[t * 3 + 1]), lin(dk * sP[t * 3 + 2]), l3, 0);
-      var pl0 = l3[0], pl1 = l3[1], pl2 = l3[2];
-      lin2lab(lin(sT[t * 3]), lin(sT[t * 3 + 1]), lin(sT[t * 3 + 2]), l3, 0);
-      var de = Math.hypot(pl0 - l3[0], pl1 - l3[1], pl2 - l3[2]) * (1 - fa);
-      if (de > kap) ft = 1 - (1 - fa) * kap / de;
-    }
-    for (c = 0; c < 3; c++) {
-      var pm = sP[t * 3 + c], tm = sT[t * 3 + c], sm = dk * pm + ft * (tm - dk * pm), ac;
-      kS[t * 3 + c] = sm;
-      ac = sm > pm ? (sm - pm) / Math.max(1e-4, 1 - pm) : (pm - sm) / Math.max(1e-4, pm);
-      if (ac > am) am = ac;
-    }
-    am = Math.min(1, am); kA[t] = am;
-    for (c = 0; c < 3; c++) kC[t * 3 + c] = am > 1e-5 ? klemm(sP[t * 3 + c] + (kS[t * 3 + c] - sP[t * 3 + c]) / am, 0, 1) : 0;
-  }
-  // je Punkt: Grundton plus Zeichnung des Hauptbilds, wieder mit kleinster Deckkraft
-  // (bei gemischten Größen scheint in großen Kacheln mehr durch, in kleinen weniger)
-  var dg = null;
-  if (K.form === 'detail' && du > 0 && du < 1) { dg = new Float32Array(n); for (t = 0; t < n; t++) dg[t] = 1 - Math.pow(1 - du, klemm(Math.sqrt(K.w[t] * K.h[t]) / K.pitch, 0.5, 3)); }
-  var rgba = new Uint8ClampedArray(np * 4), Fs = new Float32Array(np * 3), sA = 0, nA = 0, sv = new Float32Array(3);
-  for (i = 0; i < np; i++) {
-    t = own[i];
-    if (t < 0) continue;
-    var ak = kA[t], am2 = 0;
-    for (c = 0; c < 3; c++) {
-      var pb = Pf[i * 3 + c], sb = (1 - ak) * pb + ak * kC[t * 3 + c];
-      if (gut[i] && du > 0) sb += (dg ? dg[t] : du) * ((Tz[i * 3 + c] - sT[t * 3 + c]) - (sb - kS[t * 3 + c]));
-      sb = klemm(sb, 0, 1); sv[c] = sb;
-      var a = sb > pb ? (sb - pb) / Math.max(1e-4, 1 - pb) : (pb - sb) / Math.max(1e-4, pb);
-      if (a > am2) am2 = a;
-    }
-    var a8 = Math.min(255, Math.ceil(am2 * 255 - 1e-4));
-    if (a8 < 0) a8 = 0;
-    var aa = a8 / 255;
-    rgba[i * 4 + 3] = a8;
-    for (c = 0; c < 3; c++) {
-      var cq = a8 ? klemm(Math.round((Pf[i * 3 + c] + (sv[c] - Pf[i * 3 + c]) / aa) * 255), 0, 255) : 0;
-      rgba[i * 4 + c] = cq;
-      Fs[i * 3 + c] = (1 - aa) * Pf[i * 3 + c] + aa * cq / 255;
-    }
-    sA += aa; nA++;
-  }
-  // Lücken zwischen Kacheln: Ton der Nachbarn fortsetzen, damit er am Rand nicht ausläuft
+}
+// Lücken zwischen Kacheln: Ton der Nachbarn fortsetzen, damit er am Rand nicht ausläuft
+function tonLuecken(rgba, own, tw, th) {
+  var np = tw * th, i, x, y;
   var voll = new Uint8Array(np), durchgang, neu;
   for (i = 0; i < np; i++) voll[i] = own[i] >= 0 ? 1 : 0;
   for (durchgang = 0; durchgang < 2; durchgang++) {
@@ -1172,17 +1297,10 @@ function tonBauen(P, Z, K, Q, A, merk) {
     }
     for (i = 0; i < neu.length; i++) voll[neu[i]] = 1;
   }
-  // Kennwerte
-  var fe = 0, nf = 0, la = new Float32Array(3), lb = new Float32Array(3), sF = new Float64Array(n * 3), farbe = new Uint8Array(n * 3);
-  for (i = 0; i < np; i++) { t = own[i]; if (t >= 0 && gut[i]) { sF[t * 3] += Fs[i * 3]; sF[t * 3 + 1] += Fs[i * 3 + 1]; sF[t * 3 + 2] += Fs[i * 3 + 2]; } }
-  for (t = 0; t < n; t++) {
-    farbe[t * 3] = Math.round(sP[t * 3] * 255); farbe[t * 3 + 1] = Math.round(sP[t * 3 + 1] * 255); farbe[t * 3 + 2] = Math.round(sP[t * 3 + 2] * 255);
-    if (!nT[t]) continue;
-    lin2lab(lin(sF[t * 3] / nT[t]), lin(sF[t * 3 + 1] / nT[t]), lin(sF[t * 3 + 2] / nT[t]), la, 0);
-    lin2lab(lin(sO[t * 3] / nT[t]), lin(sO[t * 3 + 1] / nT[t]), lin(sO[t * 3 + 2] / nT[t]), lb, 0);
-    fe += Math.hypot(la[0] - lb[0], la[1] - lb[1], la[2] - lb[2]); nf++;
-  }
-  // Struktur: Übereinstimmung der feinen Helligkeitszeichnung
+}
+// Struktur: Übereinstimmung der feinen Helligkeitszeichnung von Mosaik (Fs) und Hauptbild (To)
+function tonStruktur(own, gut, Fs, To, tw, th, n) {
+  var np = tw * th, i, x, y;
   var rr = Math.max(2, Math.round(Math.sqrt(np / n))), W1 = tw + 1, IF = new Float64Array(W1 * (th + 1)), IT = new Float64Array(W1 * (th + 1)), IN = new Float64Array(W1 * (th + 1));
   var yf = new Float32Array(np), yt = new Float32Array(np);
   for (y = 0; y < th; y++) {
@@ -1206,7 +1324,149 @@ function tonBauen(P, Z, K, Q, A, merk) {
     var hf = yf[i] - (IF[q11] - IF[q01] - IF[q10] + IF[q00]) / nn, ht = yt[i] - (IT[q11] - IT[q01] - IT[q10] + IT[q00]) / nn;
     sff += hf * hf; stt += ht * ht; sft += hf * ht;
   }
-  return { ton: { rgba: rgba, w: tw, h: th }, farbe: farbe, farbfehler: nf ? fe / nf * 100 : 0, struktur: sff > 0 && stt > 0 ? Math.max(0, sft / Math.sqrt(sff * stt)) : 0, deckkraft: nA ? sA / nA : 0 };
+  return sff > 0 && stt > 0 ? Math.max(0, sft / Math.sqrt(sff * stt)) : 0;
+}
+function tonBauen(P, Z, K, Q, A, merk, Wk) {
+  var n = K.n, B = P.B, H = P.H, rf = K.rf, tw, th, i, t, c, x, y;
+  var R = P.tonR || (P.zeit >= 2500 ? (n <= 1200 ? 8 : n <= 3500 ? 6 : n <= 8000 ? 5 : 4) : (n <= 1200 ? 6 : n <= 2500 ? 5 : 4));
+  if (K.cols) {
+    var arz = (B / K.cols) / (H / K.rows), rx = Math.max(2, Math.round(R * Math.sqrt(arz))), ry = Math.max(2, Math.round(R / Math.sqrt(arz)));
+    while (K.cols * rx > 1100 && rx > 2) rx--;
+    while (K.rows * ry > 1100 && ry > 2) ry--;
+    tw = K.cols * rx; th = K.rows * ry;
+  } else {
+    var s = R / K.pitch;
+    if (Math.max(B, H) * s > 1100) s = 1100 / Math.max(B, H);
+    tw = Math.max(2, Math.round(B * s)); th = Math.max(2, Math.round(H * s));
+  }
+  var np = tw * th, own = besitz(K, P, tw, th), sv = new Float32Array(3), q;
+  var Tz = new Float32Array(np * 3), To = new Float32Array(np * 3), Pf = new Float32Array(np * 3), gut = new Uint8Array(np);
+  var l3 = new Float32Array(3);
+  tonZiel(Z, tw, th, Q.kurve, Tz, To, gut);
+  tonFoto(P, K, A, merk, own, tw, th, Pf);
+  // je Kachel: Mittel von Foto und Ziel, dazu die Fernfarbe (Mittel in linearem Licht, so mischt das Auge aus der Entfernung)
+  var sP = new Float64Array(n * 3), sT = new Float64Array(n * 3), sO = new Float64Array(n * 3), lP = new Float64Array(n * 3), lT = new Float64Array(n * 3), nP = new Int32Array(n), nT = new Int32Array(n);
+  for (i = 0; i < np; i++) {
+    t = own[i];
+    if (t < 0) continue;
+    nP[t]++;
+    for (c = 0; c < 3; c++) { sP[t * 3 + c] += Pf[i * 3 + c]; lP[t * 3 + c] += linT(Pf[i * 3 + c]); }
+    if (gut[i]) { nT[t]++; for (c = 0; c < 3; c++) { sT[t * 3 + c] += Tz[i * 3 + c]; sO[t * 3 + c] += To[i * 3 + c]; lT[t * 3 + c] += linT(Tz[i * 3 + c]); } }
+  }
+  var kS = new Float32Array(n * 3), fa = P.farbe, du = P.durch, kap = fa > 0 ? P.kappe * (1 - fa) / fa : 0;
+  var fP = new Float32Array(n * 3), eK = new Float32Array(n * 3), eM = new Float32Array(n * 3), fS = new Float32Array(n * 3), dkk = new Float32Array(n), wk = Q.wk, LI = P.licht > 0;
+  // Fehler je Kachel: Ziel minus (abgedunkeltes) Foto, in der Fernfarbe
+  for (t = 0; t < n; t++) {
+    if (!nP[t]) continue;
+    var dk = nT[t] && A.kp ? Math.pow(A.kp[t], 1.36) : 1;
+    dkk[t] = dk;
+    for (c = 0; c < 3; c++) {
+      sP[t * 3 + c] /= nP[t]; fP[t * 3 + c] = LI ? gam(lP[t * 3 + c] / nP[t]) : sP[t * 3 + c];
+      if (nT[t]) { sT[t * 3 + c] /= nT[t]; eK[t * 3 + c] = (LI ? gam(lT[t * 3 + c] / nT[t]) : sT[t * 3 + c]) - dk * fP[t * 3 + c]; } else sT[t * 3 + c] = sP[t * 3 + c];
+    }
+  }
+  // gemeinsamer Fehler der Umgebung (über etwa zwei Kacheln geglättet): ihn sieht man aus der Entfernung als Farbstich,
+  // die Abweichung der einzelnen Kachel dagegen mittelt sich weg. Darum wird er stärker ausgeglichen.
+  var gc = Math.round(B / K.pitch), gr = Math.round(H / K.pitch), ti = P.tief < 99 && gc >= 3 && gr >= 3;
+  if (ti) {
+    var gn = gc * gr, gk = [new Float32Array(gn), new Float32Array(gn), new Float32Array(gn)], gw = new Float32Array(gn), gt = new Float32Array(gn), ar;
+    for (t = 0; t < n; t++) {
+      if (!nT[t]) continue;
+      q = klemm((K.y[t] / H * gr) | 0, 0, gr - 1) * gc + klemm((K.x[t] / B * gc) | 0, 0, gc - 1); ar = K.w[t] * K.h[t];
+      gw[q] += ar; for (c = 0; c < 3; c++) gk[c][q] += ar * eK[t * 3 + c];
+    }
+    for (c = 0; c < 4; c++) { weichR(c < 3 ? gk[c] : gw, gc, gr, 0, gt); weichR(c < 3 ? gk[c] : gw, gc, gr, 0, gt); }
+    for (t = 0; t < n; t++) {
+      if (!nT[t]) continue;
+      var gu = K.x[t] / B, gv = K.y[t] / H, gs = karteBei(gw, gc, gr, gu, gv);
+      for (c = 0; c < 3; c++) eM[t * 3 + c] = gs > 1e-9 ? karteBei(gk[c], gc, gr, gu, gv) / gs : eK[t * 3 + c];
+    }
+  } else eM.set(eK);
+  // Grundton je Kachel und Farbkanal als Tonwertkurve statt als Schleier: abdunkeln = Faktor (Schwarz bleibt schwarz),
+  // aufhellen = Gamma (Schwarz und Weiß bleiben stehen), erst bei sehr großem Bedarf zusätzlich ein Schleier.
+  // So sieht die Kachel aus wie ein anders belichtetes Foto, nicht wie ein Foto unter einer Farbfolie.
+  var kG = new Float32Array(n * 3), kY = new Float32Array(n * 3), kV = new Float32Array(n * 3), YMIN = P.ymin, KU = P.kurven > 0;
+  function grundton(t) {
+    var c, pm, sm, y, mg;
+    for (c = 0; c < 3; c++) {
+      pm = sP[t * 3 + c]; sm = klemm(kS[t * 3 + c], 0, 1); kG[t * 3 + c] = 1; kY[t * 3 + c] = 1; kV[t * 3 + c] = 0;
+      if (sm <= pm) kG[t * 3 + c] = pm > 1e-4 ? sm / pm : 1;
+      else if (!KU || pm < 0.03 || sm > 0.995) kV[t * 3 + c] = (sm - pm) / Math.max(1e-4, 1 - pm);
+      else {
+        y = Math.log(sm) / Math.log(pm);
+        if (y < YMIN) { y = YMIN; mg = Math.pow(pm, y); kV[t * 3 + c] = sm > mg ? (sm - mg) / Math.max(1e-4, 1 - mg) : 0; }
+        kY[t * 3 + c] = y;
+      }
+    }
+  }
+  var fT = fa > 0 ? Math.pow(fa, P.tief < 99 ? P.tief : 1) : 0;
+  for (t = 0; t < n; t++) {
+    if (!nP[t]) continue;
+    // Stärke: wichtige Kacheln (Gesicht, Augen, Kanten) genauer, der Rest bleibt näher am Foto
+    var wf = Math.max(wk[t], P.wh * Q.hk[t]), fK = fa > 0 ? Math.pow(fa, P.fh0 + (P.fh1 - P.fh0) * wf) : 0, fM = Math.max(fK, fT), o3 = t * 3, rn = 0, en = 0;
+    for (c = 0; c < 3; c++) { sv[c] = eK[o3 + c] - (fM * eM[o3 + c] + fK * (eK[o3 + c] - eM[o3 + c])); rn += sv[c] * sv[c]; en += eK[o3 + c] * eK[o3 + c]; }
+    if (kap > 0 && fa < 1 && en > 1e-10 && rn > 1e-10) {
+      // große Abweichungen stärker angleichen: der Rest nach dem Ton bleibt unter einer Kappe
+      lin2lab(lin(dkk[t] * fP[o3]), lin(dkk[t] * fP[o3 + 1]), lin(dkk[t] * fP[o3 + 2]), l3, 0);
+      var pl0 = l3[0], pl1 = l3[1], pl2 = l3[2];
+      lin2lab(lin(klemm(dkk[t] * fP[o3] + eK[o3], 0, 1)), lin(klemm(dkk[t] * fP[o3 + 1] + eK[o3 + 1], 0, 1)), lin(klemm(dkk[t] * fP[o3 + 2] + eK[o3 + 2], 0, 1)), l3, 0);
+      var de = Math.hypot(pl0 - l3[0], pl1 - l3[1], pl2 - l3[2]) * Math.sqrt(rn / en), kt = kap * (P.kw0 + (P.kw1 - P.kw0) * wf);
+      if (de > kt) for (c = 0; c < 3; c++) sv[c] *= kt / de;
+    }
+    for (c = 0; c < 3; c++) { fS[o3 + c] = dkk[t] * fP[o3 + c] + eK[o3 + c] - sv[c]; kS[o3 + c] = sP[o3 + c] + fS[o3 + c] - fP[o3 + c]; }
+    grundton(t);
+  }
+  // nachstellen: die Fernfarbe nach dem Ton soll den Sollwert treffen (der Ton mischt in sRGB, das Auge in Licht);
+  // im letzten Durchlauf nur noch das erreichte Mittel und den Grundton je Punkt festhalten
+  var durchlauf, mS = new Float32Array(n * 3), DL = P.zeit >= 2500 ? 2 : 1, Sb = new Float32Array(np * 3);
+  for (durchlauf = 0; durchlauf <= DL; durchlauf++) {
+    for (i = 0; i < n * 3; i++) { lP[i] = 0; mS[i] = 0; }
+    tonKurve(np, own, Pf, kV, kG, kY, mS, lP, durchlauf === DL ? Sb : null, LI);
+    for (t = 0; t < n; t++) {
+      if (!nP[t]) continue;
+      for (c = 0; c < 3; c++) { q = t * 3 + c; mS[q] /= nP[t]; if (durchlauf < DL) kS[q] = klemm(kS[q], 0, 1) + fS[q] - (LI ? gam(lP[q] / nP[t]) : mS[q]); }
+      if (durchlauf < DL) grundton(t);
+    }
+  }
+  // je Punkt: Grundton plus Zeichnung des Hauptbilds, wieder mit kleinster Deckkraft. Die Zeichnung scheint dort
+  // stärker durch, wo das Auge sie braucht (Augen, Mund, klare Kanten), und in ruhigen Flächen kaum.
+  // (bei gemischten Größen scheint in großen Kacheln mehr durch, in kleinen weniger)
+  var dg = null, d0 = P.dm0, d1 = P.dm1, k;
+  if (Wk.mittel > 1e-3 && d0 + (d1 - d0) * Wk.mittel > P.dmm) d1 = d0 + (P.dmm - d0) / Wk.mittel;
+  if (K.form === 'detail' && du > 0 && du < 1) { dg = new Float32Array(n); for (t = 0; t < n; t++) dg[t] = 1 - Math.pow(1 - du, klemm(Math.sqrt(K.w[t] * K.h[t]) / K.pitch, 0.5, 3)); }
+  var rgba = new Uint8ClampedArray(np * 4), Fs = new Float32Array(np * 3), Dd = new Float32Array(np * 3), Dl = new Float32Array(np * 3), aus2 = new Float64Array(2);
+  if (du > 0) {
+    tonUnterschied(np, own, gut, Tz, sT, Sb, mS, Dd);
+    // grober Anteil des Unterschieds (Flecken von halber Kachelgröße aufwärts), innerhalb der Kachel geglättet.
+    // Er entscheidet über die Fernwirkung und darf stärker ausgeglichen werden, ohne dass das Foto seine Zeichnung verliert.
+    tonGrob(tw, th, own, gut, Dd, new Float32Array(np * 3), Dl, Math.max(1, Math.round(P.dr * Math.sqrt(np / n))));
+  }
+  // Stärke über der Wichtigkeit als Tabelle: fein (dl) und grob (dn)
+  var TL = new Float32Array(66), TN = new Float32Array(66);
+  for (k = 0; k < 66; k++) { TL[k] = du >= 1 ? 1 : du > 0 ? 1 - Math.pow(1 - du, d0 + (d1 - d0) * k / 64) : 0; TN[k] = du >= 1 ? 1 : du > 0 ? Math.max(TL[k], 1 - Math.pow(1 - du, P.dn0 + (P.dn1 - P.dn0) * k / 64)) : 0; }
+  // die Zeichnung verändert die Fernfarbe der Kachel ein wenig (weniger Kontrast = dunkler im Licht): einmal nachstellen
+  var ver = null, AM = fa >= 1 || du >= 1 ? 1 : P.amax;
+  if (LI && du > 0 && fa > 0 && P.zeit >= 2500) {
+    for (i = 0; i < n * 3; i++) lP[i] = 0;
+    tonPunkte(np, tw, th, own, gut, Pf, Sb, Dd, Dl, Wk.a, Wk.w, Wk.h, dg, du, d0, d1, P.dn0, P.dn1, TL, TN, AM, rgba, Fs, aus2, null, lP);
+    ver = new Float32Array(n * 3);
+    for (t = 0; t < n; t++) if (nP[t] && nT[t]) for (c = 0; c < 3; c++) ver[t * 3 + c] = klemm(fS[t * 3 + c], 0, 1) - gam(lP[t * 3 + c] / nP[t]);
+  }
+  tonPunkte(np, tw, th, own, gut, Pf, Sb, Dd, Dl, Wk.a, Wk.w, Wk.h, dg, du, d0, d1, P.dn0, P.dn1, TL, TN, AM, rgba, Fs, aus2, ver, null);
+  var sA = aus2[0], nA = aus2[1];
+  tonLuecken(rgba, own, tw, th);
+  // Kennwerte
+  var fe = 0, nf = 0, la = new Float32Array(3), lb = new Float32Array(3), sF = new Float64Array(n * 3), farbe = new Uint8Array(n * 3);
+  for (i = 0; i < np; i++) { t = own[i]; if (t >= 0 && gut[i]) { sF[t * 3] += Fs[i * 3]; sF[t * 3 + 1] += Fs[i * 3 + 1]; sF[t * 3 + 2] += Fs[i * 3 + 2]; } }
+  for (t = 0; t < n; t++) {
+    farbe[t * 3] = Math.round(sP[t * 3] * 255); farbe[t * 3 + 1] = Math.round(sP[t * 3 + 1] * 255); farbe[t * 3 + 2] = Math.round(sP[t * 3 + 2] * 255);
+    if (!nT[t]) continue;
+    lin2lab(lin(sF[t * 3] / nT[t]), lin(sF[t * 3 + 1] / nT[t]), lin(sF[t * 3 + 2] / nT[t]), la, 0);
+    lin2lab(lin(sO[t * 3] / nT[t]), lin(sO[t * 3 + 1] / nT[t]), lin(sO[t * 3 + 2] / nT[t]), lb, 0);
+    fe += Math.hypot(la[0] - lb[0], la[1] - lb[1], la[2] - lb[2]); nf++;
+  }
+  var struktur = tonStruktur(own, gut, Fs, To, tw, th, n);
+  return { ton: { rgba: rgba, w: tw, h: th }, farbe: farbe, farbfehler: nf ? fe / nf * 100 : 0, struktur: struktur, deckkraft: nA ? sA / nA : 0 };
 }
 
 // ---------- Plan ----------
@@ -1224,12 +1484,20 @@ function param(au) {
   var f = P.farbe;
   P.m = 1;                                                // Gewicht des Mittelwerts gegenüber der Zeichnung
   P.anpassen = 0.5;                           // Stärke der Helligkeitsanpassung des Hauptbilds
-  P.kand = 7000; P.nv1 = 9;                               // Ausschnitte insgesamt, je Foto in der Vorauswahl
+  P.kand = 7000; P.nv1 = 9; P.nvmax = 46;                 // Ausschnitte insgesamt, je Foto in der Vorauswahl, höchstens je Foto
+  if (P.zeit >= 2500) { P.kand = 20000; P.nvmax = 120; }  // gründlicher Lauf: feinere Lage der Ausschnitte (wird bei vielen Kacheln unten begrenzt)
   P.m1 = P.zeit >= 2500 ? 72 : 44; P.mx = P.zeit >= 2500 ? 56 : 32;   // Fotos je Kachel nach Vorauswahl und in der Liste
   P.lu = 0.003; P.lp = 0.04; P.lf = 0.004; P.la = 0.05; P.tonR = 0;   // Preise: Übernutzung, Nähe gleicher Fotos, Lieblingsfoto, Pflichtnutzung
   P.beta = 30; P.ac = 1; P.bunt = 0.6; P.kappe = 0.03;   // Gewichte der Zeichnung, Kappe für den Restfehler nach dem Ton
   P.wg = 0.5; P.sa = 0.001; P.so = 0.0007;                           // Strafen: kleiner Ausschnitt, Ausschnitt abseits der Zeichnung
   P.km = 1 - 0.5 * Math.min(1, 2 * f); P.lk = 0.016;   // stärkstes Abdunkeln (Oklab-Faktor) und sein Preis
+  P.wl = 2.2; P.wq = 0.975; P.wp = 1.15;                  // Wichtigkeit: Gewicht der Löcher in der Haut, Bezugsquantil, Steilheit
+  P.w1 = 0.45; P.w2 = 0.3; P.w3 = 0.25;                   // Rangfolge der Kacheln: Wichtigkeit, Zeichnung, Mitte
+  P.wa = 1; P.wah = 0.3; P.wh = 0.6;                      // wichtige Kacheln und Haut: Zeichnung zählt beim Vergleich mehr; Haut zählt bei der Farbangleichung mit
+  P.fh0 = 1.2; P.fh1 = 0.55; P.tief = 1;               // Farbangleichung: Hochzahl in ruhigen und in wichtigen Kacheln, für den gemeinsamen Fehler der Umgebung
+  P.licht = 1; P.kurven = 1; P.ymin = 0.5; P.kw0 = 1; P.kw1 = 0.7;                               // Kappe für den Restfehler: in ruhigen Kacheln lockerer, in wichtigen strenger
+  P.dm0 = 0.45; P.dm1 = 3.2; P.dmm = 1.15;                // Durchscheinen: Faktor in ruhigen Flächen und an wichtigen Stellen, Obergrenze im Mittel
+  P.dn0 = 3.5; P.dn1 = 4; P.dr = 0.15; P.amax = 0.85;                  // dasselbe für den groben Anteil (Flecken ab halber Kachelgröße), Glättungsbreite in Kacheln
   for (var k in lb) if (Object.prototype.hasOwnProperty.call(lb, k)) P[k] = lb[k];
   return P;
 }
@@ -1252,13 +1520,13 @@ M.plane = function (au, fort) {
   }
   for (i = 0; i < F.n; i++) { F.e[i] = n * F.gew[i] / F.sg; F.mL[i] = P.m * F.L[i]; }
   fort(0.05);
-  var Q = abfragen(P, Z, K, F), C = kandidaten(P, K, F, au.merkmale);
+  var Wk = wichtigkeit(P, Z, K), Q = abfragen(P, Z, K, F, Wk), C = kandidaten(P, K, F, au.merkmale);
   fort(0.2);
   var t1 = jetzt();
   var Li = suche(P, K, Q, C, F, t0 + P.zeit * 0.5, fort);
   var t2 = jetzt();
-  // Zeit für das Ton-Bild freihalten: es braucht etwa das 1,4-Fache der Vorbereitung
-  var A = zuordnen(P, K, Q, C, Li, F, rnd, t0 + P.zeit - Math.max(50, 1.4 * (t1 - t0)), fort);
+  // Zeit für das Ton-Bild freihalten: es braucht etwa das 1,6-Fache der Vorbereitung
+  var A = zuordnen(P, K, Q, C, Li, F, rnd, t0 + P.zeit - Math.max(60, 1.6 * (t1 - t0)), fort);
   var t3 = jetzt();
   fort(0.9);
   for (t = 0; t < n; t++) {
@@ -1266,7 +1534,7 @@ M.plane = function (au, fort) {
     E.foto[t] = nr; E.spiegel[t] = A.wC[t] & 1; E.sx[t] = S.sx[c]; E.sy[t] = S.sy[c]; E.sw[t] = S.sw[c]; E.sh[t] = S.sh[c];
     E.nutzung[nr]++;
   }
-  var To = tonBauen(P, Z, K, Q, { foto: E.foto, sp: E.spiegel, sx: E.sx, sy: E.sy, sw: E.sw, sh: E.sh, kp: A.wK }, au.merkmale);
+  var To = tonBauen(P, Z, K, Q, { foto: E.foto, sp: E.spiegel, sx: E.sx, sy: E.sy, sw: E.sw, sh: E.sh, kp: A.wK }, au.merkmale, Wk);
   E.ton = To.ton; E.farbe = To.farbe;
   var ung = 0;
   for (i = 0; i < F.n; i++) if (!A.nutz[i]) ung++;
@@ -1431,8 +1699,8 @@ M.male = function (ctx, plan, bild, o) {
 };
 
 M.FORMEN = FORMEN;
-M.version = '1.0';
-M._intern = { zielZellen: zielZellen, befehle: befehle, vieleck: vieleck, drin: drin, raster: raster, besitz: besitz, zielBauen: zielBauen, param: param, fotosOrdnen: fotosOrdnen };
+M.version = '1.1';
+M._intern = { wichtigkeit: wichtigkeit, zielZellen: zielZellen, befehle: befehle, vieleck: vieleck, drin: drin, raster: raster, besitz: besitz, zielBauen: zielBauen, param: param, fotosOrdnen: fotosOrdnen };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = M;
 root.Mosaik = M;

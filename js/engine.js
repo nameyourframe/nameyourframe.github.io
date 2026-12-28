@@ -5,6 +5,11 @@
    3 "mosaik" – Lieblinge groß, die zweite Stufe in mittleren Kacheln, dazwischen bündige Kacheln aus vielen kleinen Namen
    Allen gemeinsam: Glieder (Arme, Beine, Äste) tragen gebogene Namen, übrige Taschen werden mit bündigen Kacheln gefüllt,
    zum Schluss wächst jeder gerade Name, bis er anstößt. Gleiche Namen halten Abstand, kein Name fehlt (retten).
+   Verformte Namen (Glieder, Ringe, gewölbte Zeilen) werden gezähmt und hart geprüft: Kein Buchstabe faltet sich oder klappt zusammen,
+   die Höhe springt nicht (zaehme, maschOk). Zeilen, die die Prüfung nicht bestehen, fallen weg; leere Glieder und Ringe geben ihren Platz zurück.
+   Rangfolge: Die oberste vergebene Stufe gilt als Lieblinge, keine Stufe überragt die Stufe über sich (verteile).
+   Feinarbeit im endgültigen Lauf (ab 2500 ms, Klar und Dicht): Mit den Tintenbildern der Namen wird gefüllt, was am Rand eines Namens
+   neben Ober- und Unterlängen oder in der Ecke eines L wirklich frei ist (freiGenau).
    Zeit: Die Vorbereitung kostet einen festen Teil, der Rest von ms wird geteilt (plan). Füllen und Wachsen laufen immer mindestens einmal.
    Schreibrichtung: quer, hoch oder beides                                                     */
 'use strict';
@@ -256,7 +261,7 @@ function ringe(m, W, H, G, area, t, runden) {
       // Leserichtung: oben im Uhrzeigersinn, unten dagegen, damit nichts auf dem Kopf steht
       var ri = new Int8Array(n), f = Math.round(t * 1.1 / st); for (i = 0; i < n; i++) { var s = 0; for (j = -f; j <= f; j++) s += T[im(i + j)][0] >= -0.3 ? 1 : -1; ri[i] = s >= 0 ? 1 : -1; }
       var start = 0; for (i = 0; i < n; i++) if (!gut[i] || ri[i] !== ri[im(i - 1)]) { start = i; break; }
-      var lauf = []; function ab() { if (lauf.length * st >= t * 2.1) neu.push(bauen(lauf)); lauf = []; }
+      var lauf = []; function ab() { if (lauf.length * st >= t * 2.1) { var bb = bauen(lauf); if (bb) neu.push(bb); } lauf = []; }
       for (j = 0; j < n; j++) { i = im(start + j); if (!gut[i] || (lauf.length && ri[i] !== ri[lauf[lauf.length - 1]])) ab(); if (gut[i]) lauf.push(i); } ab();
       function bauen(l) {
         var kopf = ri[l[0]] < 0, z = kopf ? l.slice().reverse() : l, P = z.map(function (i) { return q[i]; }), N = P.length;
@@ -264,6 +269,9 @@ function ringe(m, W, H, G, area, t, runden) {
         function mm(A, r, f) { return A.map(function (_, i) { var v = f ? 0 : 1e9, c = 0; for (var j = Math.max(0, i - r); j <= Math.min(N - 1, i + r); j++) { if (f) { v += A[j]; c++; } else v = Math.min(v, A[j]); } return f ? v / c : v; }); } OO = mm(mm(OO, 4), 4, 1); UU = mm(mm(UU, 4), 4, 1);
         // am Stoß zweier Bänder etwas Luft lassen
         var weg = Math.min(Math.ceil(G * 0.8 / st), (N / 8) | 0); P = P.slice(weg, N - weg); TT = TT.slice(weg, N - weg); OO = OO.slice(weg, N - weg); UU = UU.slice(weg, N - weg); N = P.length;
+        // Faltschutz und stetige Höhe wie bei den Gliedern; wird der Ring dabei zu schmal, endet er dort
+        TT = ruhig(TT, Math.max(2, Math.round(t / st * 0.5))); zaehme(TT, OO, UU, st); var b0 = 0, b1 = -1, s0 = 0, ii; for (ii = 0; ii <= N; ii++) if (ii === N || OO[ii] + UU[ii] < t * 0.5) { if (ii - s0 > b1 - b0) { b0 = s0; b1 = ii - 1; } s0 = ii + 1; }
+        if ((b1 - b0) * st < t * 2.1) return null; if (b0 > 0 || b1 < N - 1) { P = P.slice(b0, b1 + 1); TT = TT.slice(b0, b1 + 1); OO = OO.slice(b0, b1 + 1); UU = UU.slice(b0, b1 + 1); N = P.length; }
         var w = OO.map(function (v, i) { return v + UU[i]; }), wm = w.reduce(function (a, b) { return a + b; }, 0) / N, La = [0], dr = 0; for (var i = 1; i < N; i++) { La.push(La[i - 1] + st * 2 / (w[i] + w[i - 1])); dr += Math.asin(Math.max(-1, Math.min(1, TT[i - 1][0] * TT[i][1] - TT[i - 1][1] * TT[i][0]))); }
         return { band: 1, ring: 1, p: P, T: TT, O: OO, U: UU, w: w, n: N, L: (N - 1) * st, wm: wm, La: La, lam: La[N - 1], a: (N - 1) * st * wm, dreh: Math.abs(dr) * 57.3, wi: 0, rows: [] };
       }
@@ -277,7 +285,7 @@ function ringe(m, W, H, G, area, t, runden) {
    Freie Rechtecke werden der Größe nach gesucht und mit bündigen Zeilen gefüllt: Jede Zeile ist genau so lang wie ihre Kachel.
    So liegen die Namen dicht an dicht, ohne ausgefranste Ränder. o: {quer, hoch, top, low, lang, tief, bunt} */
 function kacheln(job, frei, words, R, area, o) {
-  var W = job.W, H = job.H, G = job.gap, q = Math.max(1, Math.min(3, Math.round(o.low / 7))) + (o.grob ? 1 : 0), cw = (W / q) | 0, ch = (H / q) | 0, F = new Uint8Array(cw * ch), x, y, i, out = [], pool = words, used = {}, stellen = {}, kurz = 1e9;
+  var W = job.W, H = job.H, G = job.gap, q = o.fein ? o.fein : Math.max(1, Math.min(3, Math.round(o.low / 7))) + (o.grob ? 1 : 0), cw = (W / q) | 0, ch = (H / q) | 0, F = new Uint8Array(cw * ch), x, y, i, out = [], pool = words, used = {}, stellen = {}, kurz = 1e9;
   for (y = 0; y < ch; y++) for (x = 0; x < cw; x++) { var ok = 1; for (var a = 0; a < q && ok; a++) for (var b = 0; b < q; b++) if (!frei[(y * q + a) * W + x * q + b]) { ok = 0; break; } F[y * cw + x] = ok; }
   if (o.used) used = o.used; var orte = o.orte || {}, rad = Math.sqrt(area) * 0.17, nahe = Math.sqrt(area) * 0.1, gesetzt = 0;
   pool.forEach(function (w) { if (used[w.i] === undefined) used[w.i] = o.schon && o.schon[w.i] ? 1 + (w.p === 1 ? 0.5 : 0) : 0; kurz = Math.min(kurz, w.vars[0][0]); });
@@ -405,6 +413,50 @@ function glatt(p, k) { return p.map(function (q, i) { var o = [0, 0, 0], n = 0; 
 /* gleichmäßig neu abtasten */
 function takt(p, st) { var s = [0], i, n = p.length; for (i = 1; i < n; i++) s.push(s[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); var L = s[n - 1], N = Math.max(1, Math.round(L / st)), o = [], j = 0; for (i = 0; i <= N; i++) { var z = L * i / N; while (j < n - 2 && s[j + 1] < z) j++; var f = (z - s[j]) / (s[j + 1] - s[j] || 1); o.push(p[j].map(function (v, k) { return v + (p[j + 1][k] - v) * f; })); } return o; }
 
+/* Band zähmen: Die Zeilen eines Bandes dürfen sich nicht falten, und die Buchstabenhöhe darf nicht springen.
+   1. Auf der Innenseite einer Biegung reicht der Rand höchstens bis zu 38 Prozent des Krümmungsradius, außen bis zu 45 Prozent:
+      So bleibt die innere Kante eines Buchstabens mindestens 0,4-mal so lang wie die äußere.
+   2. Jeder Rand ändert seinen Abstand zur Mittellinie höchstens um 13 Prozent der Strecke: Arme und Beine dürfen sich
+      verjüngen, aber die Höhe springt nicht von einem Buchstaben zum nächsten und wächst über einen Namen höchstens auf gut das Doppelte.
+   Was das Band dadurch nicht mehr belegt, bleibt frei für gerade Namen. T: Richtungen, O, U: Ränder (werden verändert), st: Schrittweite */
+/* Richtungen einer Mittellinie über k Schritte nach beiden Seiten mitteln: Die Ränder der Zeilen liegen weit von der Mittellinie entfernt,
+   dort wird aus jedem kleinen Zittern der Richtung eine gestauchte oder gezerrte Stelle im Buchstaben. */
+function ruhig(T, k) { var n = T.length; return T.map(function (_, i) { var a = 0, b = 0; for (var j = Math.max(0, i - k); j <= Math.min(n - 1, i + k); j++) { a += T[j][0]; b += T[j][1]; } var l = Math.hypot(a, b) || 1; return [a / l, b / l]; }); }
+function zaehme(T, O, U, st) {
+  var n = T.length, i, k = 3, mx = 0.13 * st;
+  for (i = 0; i < n; i++) {
+    var ia = Math.max(0, i - k), ib = Math.min(n - 1, i + k), a = T[ia], b = T[ib], ds = (ib - ia) * st; if (!ds) continue;
+    var ka = Math.atan2(Math.abs(a[0] * b[1] - a[1] * b[0]), a[0] * b[0] + a[1] * b[1]) / ds; if (ka < 1e-4) continue;
+    var ri = 0.38 / ka, ra = 0.45 / ka, innen = (b[0] - a[0]) * T[i][1] - (b[1] - a[1]) * T[i][0]; // > 0: Die Mitte der Biegung liegt auf der oberen Seite
+    if (innen > 0) { if (O[i] > ri) O[i] = ri; if (U[i] > ra) U[i] = ra; } else { if (U[i] > ri) U[i] = ri; if (O[i] > ra) O[i] = ra; }
+  }
+  [O, U].forEach(function (A) { for (i = 1; i < n; i++) if (A[i] > A[i - 1] + mx) A[i] = A[i - 1] + mx; for (i = n - 2; i >= 0; i--) if (A[i] > A[i + 1] + mx) A[i] = A[i + 1] + mx; });
+}
+/* Harte Prüfung eines verformten Namens (Netz M mit nu x nv Maschen): Kein Buchstabe darf sich falten oder zusammenklappen.
+   Jede Masche behält ihre Orientierung und bleibt offen (kein Eckwinkel unter etwa 15 Grad), die obere und die untere Kante
+   eines Streifens unterscheiden sich höchstens um das 2,5-Fache, und kein Streifen quer zum Namen ist mehr als 2,5-mal
+   so groß oder weniger als 0,4-mal so groß wie der mittlere. band: Auch die Höhe darf von Streifen zu Streifen nicht springen. */
+function maschOk(M, nu, nv, band, nb) {
+  var n1 = nu + 1, fl = [], hs = [], ko = [], ku = [], i, j, c, d;
+  for (i = 0; i <= nu; i++) { var h = 0; for (j = 0; j < nv; j++) { c = (j * n1 + i) * 2; d = c + 2 * n1; h += Math.hypot(M[d] - M[c], M[d + 1] - M[c + 1]); } hs.push(h); }
+  for (i = 0; i < nu; i++) {
+    var A = 0; for (j = 0; j < nv; j++) {
+      c = (j * n1 + i) * 2; d = c + 2 * n1; var ux0 = M[c + 2] - M[c], uy0 = M[c + 3] - M[c + 1], ux1 = M[d + 2] - M[d], uy1 = M[d + 3] - M[d + 1], vx0 = M[d] - M[c], vy0 = M[d + 1] - M[c + 1], vx1 = M[d + 2] - M[c + 2], vy1 = M[d + 3] - M[c + 3];
+      var c00 = ux0 * vy0 - uy0 * vx0, c10 = ux0 * vy1 - uy0 * vx1, c01 = ux1 * vy0 - uy1 * vx0, c11 = ux1 * vy1 - uy1 * vx1, nen = (Math.hypot(ux0, uy0) + Math.hypot(ux1, uy1)) * (Math.hypot(vx0, vy0) + Math.hypot(vx1, vy1)) / 4;
+      if (!(Math.min(c00, c10, c01, c11) > 0.25 * nen)) return false; A += (c00 + c10 + c01 + c11) / 4;
+    }
+    c = i * 2; d = (nv * n1 + i) * 2; var lo = Math.hypot(M[c + 2] - M[c], M[c + 3] - M[c + 1]), lu = Math.hypot(M[d + 2] - M[d], M[d + 3] - M[d + 1]); if (lo < 0.4 * lu || lu < 0.4 * lo) return false; ko.push(lo); ku.push(lu);
+    if (band) { var dd = Math.hypot(M[c + 2] + M[d + 2] - M[c] - M[d], M[c + 3] + M[d + 3] - M[c + 1] - M[d + 1]) / 2; if (Math.abs(hs[i + 1] - hs[i]) > 0.43 * dd + 0.02 * hs[i]) return false; }
+    fl.push(A);
+  }
+  var so = fl.slice().sort(function (x, y) { return x - y; }), med = so[so.length >> 1]; if (so[0] < 0.4 * med || so[so.length - 1] > 2.5 * med) return false;
+  /* dasselbe je Buchstabe (nb gleich lange Abschnitte des Namens): Fläche zwischen 0,4 und 2,5 des mittleren Buchstabens,
+     obere zu unterer Kante mindestens 0,4, Höhe zum Nachbarn höchstens 1,36-fach */
+  if (nb > 1) { var B = [], k; for (k = 0; k < nb; k++) { var a0 = k / nb * nu, a1 = (k + 1) / nb * nu, Ar = 0, Lo = 0, Lu = 0; for (i = Math.floor(a0); i < Math.ceil(a1) && i < nu; i++) { var g = Math.min(i + 1, a1) - Math.max(i, a0); if (g <= 0) continue; Ar += fl[i] * g; Lo += ko[i] * g; Lu += ku[i] * g; } var mi = (a0 + a1) / 2, i0 = Math.min(nu - 1, mi | 0); B.push([Ar, Math.min(Lo, Lu) / (Math.max(Lo, Lu) || 1), hs[i0] + (hs[i0 + 1] - hs[i0]) * (mi - i0)]); }
+    so = B.map(function (q) { return q[0]; }).sort(function (x, y) { return x - y; }); med = so[so.length >> 1] || 1;
+    for (k = 0; k < nb; k++) { if (B[k][0] < 0.4 * med || B[k][0] > 2.5 * med || B[k][1] < 0.4) return false; if (k && (B[k][2] > 1.36 * B[k - 1][2] || B[k - 1][2] > 1.36 * B[k][2])) return false; } }
+  return true;
+}
 /* Glied abwickeln: Mittellinie bis an die Spitzen verlängern, links und rechts den wahren Rand messen und den Platz belegen */
 function abwickeln(g, m, W, H, G, min) {
   function at(x, y) { x = Math.round(x); y = Math.round(y); return x >= 0 && y >= 0 && x < W && y < H && m[y * W + x]; }
@@ -427,11 +479,17 @@ function abwickeln(g, m, W, H, G, min) {
   p = p.slice(bs, be + 1); T = T.slice(bs, be + 1); O = O.slice(bs, be + 1); U = U.slice(bs, be + 1); w = w.slice(bs, be + 1); n = p.length;
   var kr = 0, ki = 0; for (i = 0; i < n; i++) { var kw = Math.max(3, Math.round(w[i] / st / 2)), A1 = T[Math.max(0, i - kw)], B1 = T[Math.min(n - 1, i + kw)], an = Math.abs(Math.asin(Math.max(-1, Math.min(1, A1[0] * B1[1] - A1[1] * B1[0])))); if (A1[0] * B1[0] + A1[1] * B1[1] < 0) an = Math.PI - an; if (an > kr) { kr = an; ki = i; } }
   if (kr > 0.62) return { knick: p[ki], wert: kr };
+  // Faltschutz und stetige Höhe; danach noch einmal das längste Stück, das breit genug ist
+  var wr = 0; for (i = 0; i < n; i++) wr += w[i]; T = ruhig(T, Math.max(2, Math.round(wr / n / st * 0.5))); zaehme(T, O, U, st); for (i = 0; i < n; i++) w[i] = O[i] + U[i];
+  bs = 0; be = -1; s0 = 0; for (i = 0; i <= n; i++) if (i === n || w[i] < lim) { if (i - s0 > be - bs) { bs = s0; be = i - 1; } s0 = i + 1; } if (be - bs < 6) return null;
+  if (bs > 0 || be < n - 1) { p = p.slice(bs, be + 1); T = T.slice(bs, be + 1); O = O.slice(bs, be + 1); U = U.slice(bs, be + 1); w = w.slice(bs, be + 1); n = p.length; }
   var L = (n - 1) * st, wm = w.reduce(function (a, b) { return a + b; }, 0) / n, La = [0]; for (i = 1; i < n; i++) La.push(La[i - 1] + st * 2 / (w[i] + w[i - 1])); var dreh = 0; for (i = 1; i < n; i++) dreh += Math.asin(Math.max(-1, Math.min(1, T[i - 1][0] * T[i][1] - T[i - 1][1] * T[i][0])));
   var ex = p[n - 1][0] - p[0][0], ey = p[n - 1][1] - p[0][1], wi = Math.atan2(Math.abs(ey), Math.abs(ex)) * 57.3;
   return { band: 1, p: p, T: T, O: O, U: U, w: w, n: n, L: L, wm: wm, La: La, lam: La[n - 1], a: L * wm, dreh: Math.abs(dreh) * 57.3, wi: Math.min(wi, 90 - wi), steil: wi > 45, rows: [] };
 }
 function belegen(b, m, W, H, G) { for (var i = 0; i < b.n; i++) for (var h = 0; h < 2; h++) { var j = Math.min(b.n - 1, i + h), x = (b.p[i][0] + b.p[j][0]) / 2, y = (b.p[i][1] + b.p[j][1]) / 2, t = b.T[i]; for (var s = -b.U[i] - G; s <= b.O[i] + G; s += 0.6) { var X = Math.round(x + t[1] * s), Y = Math.round(y - t[0] * s); if (X >= 0 && Y >= 0 && X < W && Y < H) m[Y * W + X] = 0; } } }
+/* Glied oder Ring ohne Namen wieder freigeben: Der Platz geht zurück an die Füllung (orig = Form vor dem Belegen) */
+function freigeben(b, m, orig, W, H, G) { for (var i = 0; i < b.n; i++) for (var h = 0; h < 2; h++) { var j = Math.min(b.n - 1, i + h), x = (b.p[i][0] + b.p[j][0]) / 2, y = (b.p[i][1] + b.p[j][1]) / 2, t = b.T[i]; for (var s = -b.U[i] - G; s <= b.O[i] + G; s += 0.6) { var X = Math.round(x + t[1] * s), Y = Math.round(y - t[0] * s); if (X >= 0 && Y >= 0 && X < W && Y < H) m[Y * W + X] = orig[Y * W + X]; } } }
 /* alle Glieder einer Form; m wird dabei freigeräumt. art 'k' = Kontur, 'g' = gerade: nur schräge und gebogene Glieder */
 function baender(m, W, H, G, min, art, richt, platz) {
   var L = glieder(m, W, H, { rmin: Math.max(min * 0.55, 5) }), out = [], area = 0, i; for (i = 0; i < m.length; i++) area += m[i];
@@ -480,11 +538,13 @@ function regionsOf(m, W, H, area) {
 }
 /* Zeilen auf Glieder und Flächen verteilen. Kosten: Verzerrung, Größe nach Wichtigkeit, Lesbarkeit, Wiederholungen */
 function verteile(job, zonen, words, R, bis, frei) {
-  var G = job.gap, n = words.length, nein = job.repeat === 'nein', W = words.map(function (w) { return { i: w.i, p: w.p, a: w.vars[0][0], vars: w.vars }; }), Z = zonen, tot = 0, i; Z.forEach(function (r) { tot += r.a; }); Z.forEach(function (r) { r.fr = r.a / tot; r.rows = []; });
-  var sum = 0; W.forEach(function (w) { sum += w.a * KP[w.p] * KP[w.p]; }); var u = Math.sqrt(0.8 * tot / sum), low = Math.max(job.klein || 13, job.minCap), lieb = words.some(function (w) { return w.p === 1; }), basis = n, viel = Math.min(1, n / 7);
+  var G = job.gap, n = words.length, nein = job.repeat === 'nein', W = words.map(function (w) { return { i: w.i, p: w.p, a: w.vars[0][0], vars: w.vars, nz: w.nz }; }), Z = zonen, tot = 0, i; Z.forEach(function (r) { tot += r.a; }); Z.forEach(function (r) { r.fr = r.a / tot; r.rows = []; });
+  var sum = 0; W.forEach(function (w) { sum += w.a * KP[w.p] * KP[w.p]; }); var u = Math.sqrt(0.8 * tot / sum), low = Math.max(job.klein || 13, job.minCap), pT = 9, stf = {}, basis = n, viel = Math.min(1, n / 7);
+  /* Die oberste vergebene Stufe gilt als Lieblinge, auch wenn niemand Stufe 1 hat: Sie bekommt die großen Plätze, die Stufen darunter bleiben sichtbar kleiner */
+  words.forEach(function (w) { if (w.p < pT) pT = w.p; stf[w.p] = 1; }); if (Object.keys(stf).length < 2) pT = 1; var KT = KP[pT], lieb = words.some(function (w) { return w.p === pT; });
   // größte sinnvolle Höhe: was das passendste Feld für einen Liebling hergibt
   function gross(w) { var b = 0; Z.forEach(function (r) { var h = r.band ? Math.min(r.wm, r.L / (w.a * 1.02)) : r.frei ? Math.sqrt(r.a * 0.5 / w.a) : Math.min(r.h, r.avg / w.a); b = Math.max(b, h); }); return b; }
-  function deckel() { var c = 1e9; W.slice(0, basis).forEach(function (w) { if (w.p === 1 || n < 4) c = Math.min(c, gross(w) * 0.92 / KP[w.p]); }); return c; } var uM = deckel(); u = Math.min(u, uM);
+  function deckel() { var c = 1e9; W.slice(0, basis).forEach(function (w) { if (w.p === pT || n < 4) c = Math.min(c, gross(w) * 0.92 / KP[w.p]); }); return c; } var uM = deckel(); u = Math.min(u, uM);
   function lue(h) { return Math.max(G * 1.7, h * 0.17); }
   function breite(r, a, b, erste, letzte) {
     var i0 = Math.max(0, Math.min(r.h - 1, a | 0)), i1 = Math.max(0, Math.min(r.h - 1, b | 0)), mid = Math.max(0, Math.min(r.h - 1, ((a + b) / 2) | 0));
@@ -508,7 +568,10 @@ function verteile(job, zonen, words, R, bis, frei) {
     r.rows.forEach(function (row, i) {
       row.forEach(function (w, j) {
         var o = W[w], h = r.frei ? L.frei * KP[o.p] : L.hs[i], q = Math.log(h / (u * KP[o.p])), wdh = w >= basis;
-        if (h < low) c += (wdh ? 7 : 5) * (low / h - 1) + 0.9; if (wdh) { c += r.frei ? 0.5 : 0.1 + 0.16 * Math.min(4, Math.max(0, (zahl[o.i] || 1) - 2)) * viel; var z = Math.log(h / (u * KP[1])); if (z > -0.15) c += 1.6 * (z + 0.15); if (lieb && !r.band && z > -0.3) c += 5 * (z + 0.3); if (q < 0) c += 0.3 * q * q; } else { c += q * q * (o.p === 1 ? 1 : 0.38) * (q < 0 ? 1 : 0.7); if (o.p === 1 && q < -0.3) c += 2.6 * (-0.3 - q); if (o.p === 1 && r.ring) c += 1.5; if (o.p >= 2 && q > 0.4) c += (o.p === 2 ? 1.6 : 1) * (q - 0.4); var zf = Math.log(h / (u * KP[1])); if (o.p >= 2 && zf > -0.1 && lieb) c += 2.2 * (zf + 0.1); if (o.p > 1 && lieb && !r.band && zf > -0.3) c += 5 * (zf + 0.3); }
+        if (h < low) c += (wdh ? 7 : 5) * (low / h - 1) + 0.9; if (wdh) { c += r.frei ? 0.5 : 0.1 + 0.16 * Math.min(4, Math.max(0, (zahl[o.i] || 1) - 2)) * viel; var z = Math.log(h / (u * KT)); if (z > -0.15) c += 1.6 * (z + 0.15); if (lieb && !r.band && z > -0.3) c += 5 * (z + 0.3); if (q < 0) c += 0.3 * q * q; if (o.p0 > pT && stf[o.p0 - 1]) { var zw = Math.log(h / (u * KP[o.p0 - 1])); if (zw > -0.12) c += 1.7 * (zw + 0.12); } } // auch als Wiederholung überragt kein Name die Stufe über sich
+        else { c += q * q * (o.p === pT ? 1 : 0.38) * (q < 0 ? 1 : 0.7); if (o.p === pT && q < -0.3) c += 2.6 * (-0.3 - q); if (o.p === pT && r.ring) c += 1.5; if (o.p > pT && q > 0.4) c += (o.p === 2 ? 1.6 : 1) * (q - 0.4); var zf = Math.log(h / (u * KT)); if (o.p > pT && zf > -0.1 && lieb) c += 2.2 * (zf + 0.1); if (o.p > pT && lieb && !r.band && zf > -0.3) c += 5 * (zf + 0.3);
+          if (o.p > pT && stf[o.p - 1]) { var zo = Math.log(h / (u * KP[o.p - 1])); if (zo > -0.12) c += 2 * (zo + 0.12); } // kein Name reicht an die Zielgröße der nächsthöheren Stufe heran
+          if (o.p > pT && stf[o.p + 1] && q < -0.18) c += 1.1 * (-0.18 - q); } // und die mittlere Stufe sinkt nicht auf die Größe der Stufe darunter
         if (!r.frei) { if (da[o.i]) c += 0.3 * viel + 0.04; da[o.i] = 1; if (j && W[row[j - 1]].i === o.i) c += 0.5; if (i) r.rows[i - 1].forEach(function (z) { if (W[z].i === o.i) c += 0.22; }); }
       });
     });
@@ -519,7 +582,7 @@ function verteile(job, zonen, words, R, bis, frei) {
   function setze(w) { var o = W[w], best = null, bv = -1e9; Z.forEach(function (r) { var h = u * KP[o.p], mxh = r.band ? r.wm : r.frei ? 1e9 : r.h, v = r.a / (last(r) + o.a * KP[o.p] * KP[o.p]) * Math.min(1, Math.pow(mxh / h, 2) + 0.05); if (v > bv) { bv = v; best = r; } }); var hh = u * KP[o.p], lw = best.band ? best.L : best.frei ? 1e9 : best.avg, zl = null; if (best.frei) { if (!best.rows.length) best.rows.push([]); best.rows[0].push(w); return; } best.rows.forEach(function (q) { var s = o.a; q.forEach(function (z) { s += W[z].a; }); if (s * hh < lw * 1.1) zl = q; }); if (zl) zl.push(w); else best.rows.push([w]); }
   W.map(function (_, i) { return i; }).sort(function (a, b) { return W[a].p - W[b].p || W[b].a - W[a].a; }).forEach(setze);
   var zahl = {}; W.forEach(function (w) { zahl[w.i] = 1; }); var letzte = 0;
-  function neu() { var k = (R() * basis) | 0; for (var t = 0; t < 3; t++) { var j = (R() * basis) | 0; if (zahl[W[j].i] < zahl[W[k].i] || (zahl[W[j].i] === zahl[W[k].i] && W[j].p < W[k].p && R() < 0.4)) k = j; } W.push({ i: W[k].i, p: 3, a: W[k].a, vars: W[k].vars }); return W.length - 1; }
+  function neu() { var k = (R() * basis) | 0; for (var t = 0; t < 3; t++) { var j = (R() * basis) | 0; if (zahl[W[j].i] < zahl[W[k].i] || (zahl[W[j].i] === zahl[W[k].i] && W[j].p < W[k].p && R() < 0.4)) k = j; } W.push({ i: W[k].i, p: 3, p0: W[k].p0 || W[k].p, a: W[k].a, vars: W[k].vars, nz: W[k].nz }); return W.length - 1; }
   function zaehl(rows, sg) { rows.forEach(function (q) { q.forEach(function (w) { if (w >= basis) zahl[W[w].i] += sg; }); }); }
   /* Feld neu belegen: passende Zeilenzahl, eigene Namen zuerst, dann Wiederholungen, bis die Zeilen ohne Verzerrung voll sind */
   function fuelle(r) {
@@ -536,7 +599,7 @@ function verteile(job, zonen, words, R, bis, frei) {
     if ((it++ & 63) === 0) {
       uu = (uhr() - t0) / ms; if (uu >= 1) break; T = 0.7 * Math.pow(0.0012, uu);
       if (uu - letzte > 0.08 && uu < 0.7) { // Zielgröße nachführen
-        letzte = uu; var lg = 0, ng = 0; Z.forEach(function (r) { var L = anlage(r); if (!L || L.bad) return; r.rows.forEach(function (row, i) { row.forEach(function (w) { if (w >= basis) return; var g = W[w].p === 1 ? 2 : 1; lg += g * Math.log((r.frei ? L.frei * KP[W[w].p] : L.hs[i]) / KP[W[w].p]); ng += g; }); }); }); if (ng) { u = Math.min(uM, Math.max(low / KP[3], Math.exp(lg / ng) * 1.04)); cs = Z.map(kosten); C = cs.reduce(function (a, b) { return a + b; }, 0); B = C; snap = Z.map(function (r) { return r.rows.map(function (q) { return q.slice(); }); }); }
+        letzte = uu; var lg = 0, ng = 0; Z.forEach(function (r) { var L = anlage(r); if (!L || L.bad) return; r.rows.forEach(function (row, i) { row.forEach(function (w) { if (w >= basis) return; var g = W[w].p === pT ? 2 : 1; lg += g * Math.log((r.frei ? L.frei * KP[W[w].p] : L.hs[i]) / KP[W[w].p]); ng += g; }); }); }); if (ng) { u = Math.min(uM, Math.max(low / KP[3], Math.exp(lg / ng) * 1.04)); cs = Z.map(kosten); C = cs.reduce(function (a, b) { return a + b; }, 0); B = C; snap = Z.map(function (r) { return r.rows.map(function (q) { return q.slice(); }); }); }
       }
     }
     var a = wahl(), b = R() < 0.45 ? a : wahl(), ra = Z[a], rb = Z[b], q = R(), sa = ra.rows.map(function (q) { return q.slice(); }), sb = a === b ? null : rb.rows.map(function (q) { return q.slice(); }), dz = false, nl = W.length;
@@ -572,49 +635,68 @@ function kante(r, a, b) {
 function formen(job, Z, V) {
   var G = job.gap, items = [], NU = 30, NV = 6, W = V.W; function lerp(A, t) { t = Math.max(0, Math.min(A.length - 1.001, t)); var i = t | 0; return A[i] + (A[i + 1] - A[i]) * (t - i); }
   Z.forEach(function (r) {
-    if (r.frei || !r.rows.length) return; var L = V.anlage(r); if (!L || L.bad) return; r.gesetzt = 1;
+    if (r.frei || !r.rows.length) return; var L = V.anlage(r); if (!L || L.bad) return;
+    /* Jede Zeile wird geprüft, bevor sie gilt: Faltet sich ein Name oder klappt er zusammen, fällt die ganze Zeile weg.
+       Ihr Platz geht zurück an die Füllung, ihre Namen an die geraden Namen oder an die Rettung am Schluss. */
+    function nimm(zl, band) { for (var q = 0; q < zl.length; q++) if (!maschOk(zl[q].m, NU, NV, band, zl[q].nz)) return false; zl.forEach(function (b) { items.push(b); }); r.gesetzt = 1; return true; }
     if (r.band) {
-      var k = r.rows.length, f0 = 0, nutz = r.wm - G * (k - 1), gf = G / r.wm;
+      var k = r.rows.length, f0 = 0, Gk = G * (k - 1); // f0: Anteil der Zeilen darüber. Der Abstand zwischen den Zeilen bleibt auch an schmalen Stellen des Bandes G
       // Stelle zu einer Strecke im Maß der örtlichen Höhe
       function stelle(l) { var A = r.La, lo = 0, hi = r.n - 1; if (l <= 0) return 0; if (l >= A[hi]) return hi; while (hi - lo > 1) { var m = (lo + hi) >> 1; if (A[m] <= l) lo = m; else hi = m; } return lo + (l - A[lo]) / (A[hi] - A[lo] || 1); }
       r.rows.forEach(function (row, ri) {
-        var ff = L.f[ri] * nutz / r.wm, A = 0; row.forEach(function (w) { A += W[w].a; }); A += (row.length - 1) * 0.2; var je = r.lam / A, x = 0; if (row.length === 1 && L.s < 0.9) { }
+        var ff = L.f[ri], A = 0; row.forEach(function (w) { A += W[w].a; }); A += (row.length - 1) * 0.2; var je = r.lam / A, x = 0, zl = [];
         row.forEach(function (w) {
           var a = W[w].a, M = new Float32Array((NU + 1) * (NV + 1) * 2), o = 0, q0 = stelle(x * je), q1 = stelle((x + a) * je), cap = 1e9;
-          for (var iv = 0; iv <= NV; iv++) for (var iu = 0; iu <= NU; iu++) { var q = stelle((x + a * iu / NU) * je), i = Math.min(r.n - 2, q | 0), t = q - i, px = r.p[i][0] + (r.p[i + 1][0] - r.p[i][0]) * t, py = r.p[i][1] + (r.p[i + 1][1] - r.p[i][1]) * t, tx = r.T[i][0] + (r.T[i + 1][0] - r.T[i][0]) * t, ty = r.T[i][1] + (r.T[i + 1][1] - r.T[i][1]) * t, O = r.O[i] + (r.O[i + 1] - r.O[i]) * t, U = r.U[i] + (r.U[i + 1] - r.U[i]) * t, s = O - (O + U) * (f0 + ff * iv / NV); M[o++] = px + ty * s; M[o++] = py - tx * s; if (!iv) cap = Math.min(cap, (O + U) * ff); }
-          items.push({ t: 'm', w: W[w].i, p: w >= V.basis ? 3 : W[w].p, nu: NU, nv: NV, m: M, cap: cap, vz: Math.exp(Math.abs(Math.log(L.s))), sc: 0 }); x += a + 0.2;
+          for (var iv = 0; iv <= NV; iv++) for (var iu = 0; iu <= NU; iu++) { var q = stelle((x + a * iu / NU) * je), i = Math.min(r.n - 2, q | 0), t = q - i, px = r.p[i][0] + (r.p[i + 1][0] - r.p[i][0]) * t, py = r.p[i][1] + (r.p[i + 1][1] - r.p[i][1]) * t, tx = r.T[i][0] + (r.T[i + 1][0] - r.T[i][0]) * t, ty = r.T[i][1] + (r.T[i + 1][1] - r.T[i][1]) * t, O = r.O[i] + (r.O[i + 1] - r.O[i]) * t, U = r.U[i] + (r.U[i + 1] - r.U[i]) * t, wl = O + U, nl = Math.max(wl - Gk, wl * 0.3), gl = k > 1 ? (wl - nl) / (k - 1) : 0, s = O - (f0 * nl + ri * gl + ff * nl * iv / NV); M[o++] = px + ty * s; M[o++] = py - tx * s; if (!iv) cap = Math.min(cap, nl * ff); }
+          zl.push({ t: 'm', w: W[w].i, p: w >= V.basis ? 3 : W[w].p, nu: NU, nv: NV, m: M, cap: cap, vz: Math.exp(Math.abs(Math.log(L.s))), sc: 0, nz: W[w].nz }); x += a + 0.2;
         });
-        f0 += ff + gf;
+        if (!nimm(zl, 1)) r.loch = 1; f0 += ff;
       });
       return;
     }
     var y = 0; r.rows.forEach(function (row, ri) {
-      var h = L.hs[ri], A = 0, erste = ri === 0, letzte = ri === r.rows.length - 1, wd = V.breite(r, y, y + h, erste, letzte), g = V.lue(h); row.forEach(function (w) { A += W[w].a; }); var usable = wd - g * (row.length - 1), x = 0, i1 = Math.min(r.h - 1, (y + h) | 0), i0 = Math.max(0, y | 0), xl = 0, xr = 0, K = kante(r, y, y + h);
+      var h = L.hs[ri], A = 0, erste = ri === 0, letzte = ri === r.rows.length - 1, wd = V.breite(r, y, y + h, erste, letzte), g = V.lue(h); row.forEach(function (w) { A += W[w].a; }); var usable = wd - g * (row.length - 1), i1 = Math.min(r.h - 1, (y + h) | 0), i0 = Math.max(0, y | 0), xl = 0, xr = 0, K = kante(r, y, y + h);
       var cT = erste && r.gT && r.R[Math.min(2, r.h - 1)] - r.L[Math.min(2, r.h - 1)] < 0.8 * (r.R[i1] - r.L[i1]), cB = letzte && r.gB && r.R[r.h - 3] - r.L[r.h - 3] < 0.8 * (r.R[i0] - r.L[i0]); if (cT || cB) { var k2 = Math.max(0, Math.min(r.h - 1, (y + h * 0.5) | 0)); xl = r.L[k2]; xr = r.R[k2]; }
-      row.forEach(function (w) {
+      /* Folgt die Zeile einer Wölbung, steigt und fällt ihre Kante höchstens um 18 Prozent der Strecke (9, wenn oben und unten gewölbt):
+         Die Buchstaben sind hier überall gleich breit, am Zeilenende aber nur halb so hoch, dort wirkt jede Stufe doppelt.
+         So ändert sich die Höhe von Buchstabe zu Buchstabe nur wenig. Die Kante bleibt immer auf der Innenseite der Wölbung. */
+      var tz = null, bz = null, x0i = 0, nx = 0; if (cT || cB) { x0i = Math.floor(xl); nx = Math.max(2, Math.ceil(xr) - x0i + 2); var mz = cT && cB ? 0.09 : 0.18, xi; tz = new Float64Array(nx); bz = new Float64Array(nx);
+        for (xi = 0; xi < nx; xi++) { var qq = Math.max(0, Math.min(r.T.length - 1.001, x0i + xi - r.x0)); tz[xi] = cT ? Math.min(lerp(r.T, qq), y + h * 0.5) : y; bz[xi] = cB ? Math.max(lerp(r.B, qq), y + h * 0.5) : y + h; }
+        for (xi = 1; xi < nx; xi++) { if (tz[xi] < tz[xi - 1] - mz) tz[xi] = tz[xi - 1] - mz; if (bz[xi] > bz[xi - 1] + mz) bz[xi] = bz[xi - 1] + mz; }
+        for (xi = nx - 2; xi >= 0; xi--) { if (tz[xi] < tz[xi + 1] - mz) tz[xi] = tz[xi + 1] - mz; if (bz[xi] > bz[xi + 1] + mz) bz[xi] = bz[xi + 1] + mz; } }
+      function setze(cT, cB) { var x = 0, zl = []; row.forEach(function (w) {
         var ww = usable * W[w].a / A, M = new Float32Array((NU + 1) * (NV + 1) * 2), o = 0;
         for (var iv = 0; iv <= NV; iv++) for (var iu = 0; iu <= NU; iu++) {
           var s = (x + ww * iu / NU) / wd, v = iv / NV, X, Y;
-          if (cT || cB) { X = xl + (xr - xl) * s; var q = Math.max(0, Math.min(r.T.length - 1.001, X - r.x0)), tp = cT ? lerp(r.T, q) : y, bt = cB ? lerp(r.B, q) : y + h; if (cT) tp = Math.min(tp, y + h * 0.5); if (cB) bt = Math.max(bt, y + h * 0.5); Y = r.y0 + tp + (bt - tp) * v; }
+          if (cT || cB) { X = xl + (xr - xl) * s; var q = X - x0i, tp = cT ? lerp(tz, q) : y, bt = cB ? lerp(bz, q) : y + h; Y = r.y0 + tp + (bt - tp) * v; }
           else { var y2 = y + h * v, z = y2 - K.i0, l2 = K.l.steil ? K.l.o + K.l.s * z : lerp(r.sL, y2), rz = K.r.steil ? K.r.o + K.r.s * z : lerp(r.sR, y2); X = l2 + (rz - l2) * s; Y = r.y0 + y2; }
           M[o++] = X; M[o++] = Y;
         }
         if (r.tr) for (o = 0; o < M.length; o += 2) { X = M[o]; M[o] = M[o + 1]; M[o + 1] = job.H - X; }
-        items.push({ t: 'm', w: W[w].i, p: w >= V.basis ? 3 : W[w].p, nu: NU, nv: NV, m: M, cap: h, vz: Math.exp(Math.abs(Math.log(L.s))), sc: Math.max(Math.abs(K.l.s), Math.abs(K.r.s)) }); x += ww + g;
-      }); y += h + G;
+        zl.push({ t: 'm', w: W[w].i, p: w >= V.basis ? 3 : W[w].p, nu: NU, nv: NV, m: M, cap: h, vz: Math.exp(Math.abs(Math.log(L.s))), sc: Math.max(Math.abs(K.l.s), Math.abs(K.r.s)), nz: W[w].nz }); x += ww + g;
+      }); return zl; }
+      // folgt die Zeile einer gewölbten Kante und besteht die Prüfung nicht, wird sie mit geraden Kanten gesetzt
+      if (!nimm(setze(cT, cB), 0) && (cT || cB)) nimm(setze(false, false), 0); y += h + G;
     });
   });
   return items;
 }
 /* Ober- und Unterkante einer Fläche: Ist sie ruhig gewölbt, folgen ihr die Namen. Hat sie Zacken oder Stufen, wird sie abgeschnitten und später mit kleinen Namen gefüllt. */
-function bereiche(m, W, H, area) {
+function bereiche(m, W, H, area, G) {
   function ruhig(r, oben) { // Verlauf zwischen den Rändern auf halber Höhe der ersten 22 Prozent
     if (r.h <= 20) return false; var y = Math.max(3, Math.round(Math.min(r.h * 0.22, r.avg * 0.3))), k = oben ? y : r.h - 1 - y, a = r.L[k] - r.x0, b = r.R[k] - r.x0 - 1, A = oben ? r.T : r.B, s = 0, auf = 0, d0 = 0; for (var x = a; x + 8 <= b; x += 4) { var d = (A[x + 8] - A[x]) / 8; s = Math.max(s, Math.abs(d)); if (Math.abs(d) > 0.12) { if (d0 && d * d0 < 0) auf++; d0 = d; } } return s < 1.7 && auf <= 1; }
   return regionsOf(m, W, H, area).map(function (r) {
     r.gT = ruhig(r, 1); r.gB = ruhig(r, 0); var t0 = 0, t1 = r.h, br = function (y) { return r.R[y] - r.L[y]; }; if (!r.gT) while (t0 < r.h * 0.35 && br(t0) < r.avg * 0.66) t0++; if (!r.gB) while (t1 > r.h * 0.65 && br(t1 - 1) < r.avg * 0.66) t1--;
     if (t0 || t1 < r.h) { r.y0 += t0; r.L = r.L.slice(t0, t1); r.R = r.R.slice(t0, t1); r.sL = r.sL.slice(t0, t1); r.sR = r.sR.slice(t0, t1); r.h = t1 - t0; r.a = 0; for (var i = 0; i < r.h; i++) r.a += r.R[i] - r.L[i]; r.avg = r.a / Math.max(1, r.h); for (i = 0; i < r.T.length; i++) { r.T[i] = Math.max(0, r.T[i] - t0); r.B[i] = Math.min(r.h, r.B[i] - t0); } }
     return r;
-  }).filter(function (r) { return r.h >= 14 && r.avg >= 16; });
+  }).filter(function (r) { return r.h >= 14 && r.avg >= 16; }).map(function (r, i, alle) {
+    // Flächen, die ohne Abstand übereinander liegen, rücken auseinander: Sonst berühren sich ihre Zeilen an der Naht
+    var g2 = Math.ceil((G || 0) / 2 + 0.5), oben = 0, unten = 0; alle.forEach(function (s) { if (s === r || s.x1 <= r.x0 || s.x0 >= r.x1) return; var se = s.y0 + s.h, re = r.y0 + r.h; if (se <= r.y0 + g2 && se > r.y0 - g2) oben = g2; if (s.y0 >= re - g2 && s.y0 < re + g2) unten = g2; });
+    r.nahtO = oben; r.nahtU = unten; return r;
+  }).map(function (r) {
+    var t0 = r.nahtO, t1 = r.h - r.nahtU; if ((!t0 && t1 === r.h) || t1 - t0 < 14) return r;
+    r.y0 += t0; r.L = r.L.slice(t0, t1); r.R = r.R.slice(t0, t1); r.sL = r.sL.slice(t0, t1); r.sR = r.sR.slice(t0, t1); r.h = t1 - t0; r.a = 0; for (var i = 0; i < r.h; i++) r.a += r.R[i] - r.L[i]; r.avg = r.a / Math.max(1, r.h); for (i = 0; i < r.T.length; i++) { r.T[i] = Math.max(0, r.T[i] - t0); r.B[i] = Math.min(r.h, r.B[i] - t0); } r.kc = null; return r;
+  });
 }
 /* Platz sperren, den verformte Namen wirklich belegen (samt Abstand). Was eine Fläche an Ecken und Schrägen übrig lässt, bleibt frei für kleine Namen. */
 function decke(items, rest, W, H, G) {
@@ -638,15 +720,16 @@ function packContour(job, m, area, words, R, bis) {
   var B = baender(rest, W, H, G, low, 'k', richt, Math.max(low * 1.4, 16) * kurz), quer = rest, hoch = null;
   if (richt === 'hoch') { hoch = rest; quer = null; }
   else if (richt === 'beides') { // schmale hohe Flächen ganz, breite nur an den Seiten senkrecht
-    hoch = new Uint8Array(W * H); quer = new Uint8Array(W * H);
+    hoch = new Uint8Array(W * H); quer = new Uint8Array(W * H); var gN = Math.ceil(G / 2 + 0.5); // Luft an den Nähten zwischen den Flächen
     regionsOf(rest, W, H, area).forEach(function (r) {
       var mitte = r.h > r.avg * 1.25 ? null : [r.x0 + r.mw * 0.23, r.x1 - r.mw * 0.23];
-      for (var y = 0; y < r.h; y++) { var z = (r.y0 + y) * W, a = r.L[y], b = r.R[y]; if (!mitte) hoch.fill(1, z + a, z + b); else { if (mitte[0] - G / 2 > a) hoch.fill(1, z + a, z + Math.min(b, Math.floor(mitte[0] - G / 2))); if (mitte[1] + G / 2 < b) hoch.fill(1, z + Math.max(a, Math.ceil(mitte[1] + G / 2)), z + b); var p = Math.max(a, Math.ceil(mitte[0] + G / 2)), q = Math.min(b, Math.floor(mitte[1] - G / 2)); if (q > p) quer.fill(1, z + p, z + q); } }
+      for (var y = gN; y < r.h - gN; y++) { var z = (r.y0 + y) * W, a = r.L[y], b = r.R[y]; if (!mitte) hoch.fill(1, z + a, z + b); else { if (mitte[0] - G / 2 > a) hoch.fill(1, z + a, z + Math.min(b, Math.floor(mitte[0] - G / 2))); if (mitte[1] + G / 2 < b) hoch.fill(1, z + Math.max(a, Math.ceil(mitte[1] + G / 2)), z + b); var p = Math.max(a, Math.ceil(mitte[0] + G / 2)), q = Math.min(b, Math.floor(mitte[1] - G / 2)); if (q > p) quer.fill(1, z + p, z + q); } }
     });
   }
-  var regs = quer ? bereiche(quer, W, H, area) : [], regH = hoch ? bereiche(dreheM(hoch, W, H), H, W, area) : []; regH.forEach(function (r) { r.tr = 1; });
+  var regs = quer ? bereiche(quer, W, H, area, G) : [], regH = hoch ? bereiche(dreheM(hoch, W, H), H, W, area, G) : []; regH.forEach(function (r) { r.tr = 1; });
   var Z = RI.concat(B, regs, regH); if (!Z.length) return { items: [], rest: rest };
   var V = verteile(job, Z, words, R, typeof bis === 'function' ? bis() : bis), items = formen(job, Z, V);
+  RI.concat(B).forEach(function (r) { if (!r.gesetzt || r.loch) freigeben(r, rest, m, W, H, G); }); // leere Ringe und Glieder (auch solche mit verworfenen Zeilen) nicht gesperrt lassen; was steht, sperrt decke unten
   /* Die größte Fassung eines Namens trägt seine Farbe: Steht eine Wiederholung im Band größer als das Original in der Mitte, tauschen beide die Rolle.
      Lieblinge bleiben, wo sie sind. So mischen sich die Farben auch in den Bändern, und die zweite Stufe ist sichtbar größer als die dritte. */
   var stufen = {}, pm = 9; words.forEach(function (w) { stufen[w.p] = 1; if (w.p < pm) pm = w.p; }); var mehr = Object.keys(stufen).length > 1;
@@ -670,16 +753,84 @@ function retten(items, words) {
 }
 function addRepeats(words, count, p) { var o = words.slice(), k = 0, s = words.slice().sort(function (a, b) { return a.p - b.p; }); while (o.length < count) { var w = s[k++ % s.length]; o.push({ i: w.i, p: p, vars: w.vars }); } return o; }
 
+/* ===== Feinarbeit mit echten Buchstaben =====
+   Das Packen rechnet mit Kästen. Die Tintenbilder der Namen (ink, vom Hauptprogramm) zeigen, wo wirklich Farbe liegt:
+   In den Lücken großer Buchstaben und neben schrägen Kanten bleibt Platz, den ein Kasten verdeckt. */
+/* Belegt ist die Tinte und alles, was zwischen den Buchstaben liegt. Frei bleiben nur lange offene Streifen am Rand des Namens:
+   über kleinen Buchstaben neben Oberlängen, unter der Grundlinie neben Unterlängen, in der Ecke eines L oder unter dem Balken eines T am Wortende.
+   Kleine Namen rücken dort hinein, aber nie zwischen die Striche eines Buchstabens. */
+function huelle(k) {
+  var w = k.w, h = k.h, d = k.d, o = new Uint8Array(w * h).fill(1), v = new Uint8Array(w * h), x, y, a, t = Math.round(h * 0.42), lang = Math.round(h * 0.9), hoch = Math.round(h * 0.5);
+  for (x = 0; x < w; x++) { for (y = 0; y < t && !d[y * w + x]; y++) v[y * w + x] |= 1; for (y = h - 1; y >= h - t && !d[y * w + x]; y--) v[y * w + x] |= 2; }
+  for (y = 0; y < h; y++) { for (x = 0; x < t && x < w && !d[y * w + x]; x++) v[y * w + x] |= 4; for (x = w - 1; x >= w - t && x >= 0 && !d[y * w + x]; x--) v[y * w + x] |= 8; }
+  for (var bit = 1; bit <= 2; bit *= 2) for (y = 0; y < h; y++) for (x = 0; x < w;) { while (x < w && !(v[y * w + x] & bit)) x++; a = x; while (x < w && (v[y * w + x] & bit)) x++; if (x - a >= lang) o.fill(0, y * w + a, y * w + x); }
+  for (bit = 4; bit <= 8; bit *= 2) for (x = 0; x < w; x++) for (y = 0; y < h;) { while (y < h && !(v[y * w + x] & bit)) y++; a = y; while (y < h && (v[y * w + x] & bit)) y++; if (y - a >= hoch) for (var q = a; q < y; q++) o[q * w + x] = 0; }
+  return o;
+}
+function summe(k) { // Summentafel der Hülle eines Tintenbilds, einmal je Bild
+  if (k.I) return k.I; var w = k.w, h = k.h, I = new Int32Array((w + 1) * (h + 1)), x, y, s, d = huelle(k);
+  for (y = 0; y < h; y++) { s = 0; for (x = 0; x < w; x++) { s += d[y * w + x]; I[(y + 1) * (w + 1) + x + 1] = I[y * (w + 1) + x + 1] + s; } }
+  return (k.I = I);
+}
+var cu0 = new Int32Array(4100), cu1 = new Int32Array(4100), cv0 = new Int32Array(4100), cv1 = new Int32Array(4100);
+/* Tinte eines geraden Namens ins Raster A schreiben (test = 0) oder prüfen, ob sie ganz auf freien Punkten liegt (test = 1).
+   Ein Rasterpunkt gilt als bedruckt, sobald ihn der Buchstabe anschneidet. Ohne Tintenbild zählt der ganze Kasten. */
+function tinteR(b, wo, Gz, W, H, A, test) {
+  var ink = wo && wo.ink && wo.ink[b.v], as = wo ? wo.vars[b.v] : null, x, y, i, j;
+  if (!ink || !as) {
+    var bx0 = Math.floor(b.x), by0 = Math.floor(b.y), bx1 = Math.ceil(b.x + b.W), by1 = Math.ceil(b.y + b.H); if (bx0 < 0 || by0 < 0 || bx1 > W || by1 > H) { if (test) return false; bx0 = Math.max(0, bx0); by0 = Math.max(0, by0); bx1 = Math.min(W, bx1); by1 = Math.min(H, by1); }
+    for (y = by0; y < by1; y++) for (x = bx0; x < bx1; x++) { if (!test) A[y * W + x] = 1; else if (!A[y * W + x]) return false; } return true;
+  }
+  var k = as.length, wd = b.r ? b.H : b.W, ht = (b.r ? b.W : b.H) - Gz * (k - 1), s = 0, l, off = 0; for (l = 0; l < k; l++) s += 1 / as[l];
+  for (l = 0; l < k; l++) {
+    var hl = ht / as[l] / s, q = ink[l], I = summe(q), sw = q.w, sh = q.h, sw1 = sw + 1, x0, x1, y0, y1;
+    if (!b.r) { x0 = Math.floor(b.x); x1 = Math.ceil(b.x + wd); y0 = Math.floor(b.y + off); y1 = Math.ceil(b.y + off + hl); } else { x0 = Math.floor(b.x + off); x1 = Math.ceil(b.x + off + hl); y0 = Math.floor(b.y); y1 = Math.ceil(b.y + b.H); }
+    var na = b.r ? y1 - y0 : x1 - x0, nc = b.r ? x1 - x0 : y1 - y0, a, e;
+    for (i = 0; i < na; i++) { var u0 = b.r ? b.y + b.H - (y0 + i) - 1 : x0 + i - b.x; a = Math.floor((u0 < 0 ? 0 : u0) / wd * sw); e = Math.ceil((u0 + 1 > wd ? wd : u0 + 1) / wd * sw); if (e > sw) e = sw; if (a >= e) a = e - 1; if (a < 0) a = 0; cu0[i] = a; cu1[i] = e; }
+    for (j = 0; j < nc; j++) { var v0 = (b.r ? x0 - b.x : y0 - b.y) + j - off; a = Math.floor((v0 < 0 ? 0 : v0) / hl * sh); e = Math.ceil((v0 + 1 > hl ? hl : v0 + 1) / hl * sh); if (e > sh) e = sh; if (a >= e) a = e - 1; if (a < 0) a = 0; cv0[j] = a * sw1; cv1[j] = e * sw1; }
+    for (y = y0; y < y1; y++) for (x = x0; x < x1; x++) {
+      var ia = b.r ? y - y0 : x - x0, ic = b.r ? x - x0 : y - y0;
+      if (I[cv1[ic] + cu1[ia]] - I[cv0[ic] + cu1[ia]] - I[cv1[ic] + cu0[ia]] + I[cv0[ic] + cu0[ia]] > 0) {
+        if (x < 0 || y < 0 || x >= W || y >= H) { if (test) return false; continue; }
+        if (!test) A[y * W + x] = 1; else if (!A[y * W + x]) return false;
+      }
+    }
+    off += hl + Gz;
+  }
+  return true;
+}
+/* verformte Namen: ihr ganzes Feld zählt als bedruckt */
+function tinteM(b, W, H, A) {
+  var M = b.m, nu = b.nu, nv = b.nv, P = [], y0 = 1e9, y1 = -1e9, i, y; function nd(iu, iv) { var c = (iv * (nu + 1) + iu) * 2; P.push(M[c], M[c + 1]); if (M[c + 1] < y0) y0 = M[c + 1]; if (M[c + 1] > y1) y1 = M[c + 1]; }
+  for (i = 0; i <= nu; i++) nd(i, 0); for (i = 1; i <= nv; i++) nd(nu, i); for (i = nu - 1; i >= 0; i--) nd(i, nv); for (i = nv - 1; i > 0; i--) nd(0, i);
+  var n = P.length / 2, xs = []; for (y = Math.max(0, Math.floor(y0)); y <= Math.min(H - 1, Math.ceil(y1)); y++) {
+    for (var h = 0; h < 2; h++) { var yy = y + 0.25 + 0.5 * h, k = 0; for (i = 0; i < n; i++) { var j = (i + 1) % n, ya = P[2 * i + 1], yb = P[2 * j + 1]; if ((ya <= yy && yb > yy) || (yb <= yy && ya > yy)) xs[k++] = P[2 * i] + (yy - ya) / (yb - ya) * (P[2 * j] - P[2 * i]); }
+      xs.length = k; xs.sort(function (a, c) { return a - c; }); for (i = 0; i + 1 < k; i += 2) { var xa = Math.max(0, Math.floor(xs[i])), xb = Math.min(W, Math.ceil(xs[i + 1])); if (xb > xa) A.fill(1, y * W + xa, y * W + xb); } }
+  }
+}
+/* Raster um r Punkte nach allen Seiten verbreitern (Quadrat) */
+function dehne(T, W, H, r) {
+  var o = new Uint8Array(W * H), o2 = new Uint8Array(W * H), x, y, i, c;
+  for (y = 0; y < H; y++) { i = y * W; c = -1e9; for (x = 0; x < W; x++) { if (T[i + x]) c = x; if (x - c <= r) o[i + x] = 1; } c = 1e9; for (x = W - 1; x >= 0; x--) { if (T[i + x]) c = x; if (c - x <= r) o[i + x] = 1; } }
+  for (x = 0; x < W; x++) { c = -1e9; for (y = 0; y < H; y++) { i = y * W + x; if (o[i]) c = y; if (y - c <= r) o2[i] = 1; } c = 1e9; for (y = H - 1; y >= 0; y--) { i = y * W + x; if (o[i]) c = y; if (c - y <= r) o2[i] = 1; } }
+  return o2;
+}
+/* wirklich freie Fläche: innerhalb der Form (m, schon mit Randabstand) und überall mindestens G von jeder Tinte entfernt */
+function freiGenau(m, items, byI, W, H, G, Gz) {
+  var T = new Uint8Array(W * H), i; items.forEach(function (b) { if (b.t === 'r') tinteR(b, byI[b.w], Gz, W, H, T, 0); else tinteM(b, W, H, T); });
+  var D = dehne(T, W, H, Math.max(1, Math.round(G))), F = new Uint8Array(W * H); for (i = 0; i < F.length; i++) F[i] = m[i] && !D[i] ? 1 : 0; return F;
+}
+
 self.onmessage = function (ev) {
   var j = ev.data; if (j.takt) { var vz = 0, tk = j.takt; uhr = function () { return (vz += tk); }; }
-  var t0 = uhr(), R = RNG(j.seed), dauer = j.ms || 4000, t1 = t0, zeit = dauer, halt = 0;
+  var t0 = uhr(), R = RNG(j.seed), dauer = j.ms || 4000, t1 = t0, zeit = dauer, halt = 0, tE = 0; // tE: Dauer der ersten Abstandsrechnung, Maß für das Tempo des Geräts
   /* Zeitplan: Nach der Vorbereitung (Ränder, Glieder) wird die übrige Zeit geteilt. Füllen und Wachsen bekommen ihren festen Teil,
      das Packen den Rest. bis(f) = Zeitpunkt nach dem Anteil f der übrigen Zeit */
-  function plan() { t1 = uhr(); zeit = Math.max(dauer * 1.1 - (t1 - t0), dauer * (j.variant === 'kontur' ? 0.55 : 0.42)); halt = Math.min(0.7 * zeit, (j.variant === 'mosaik' ? 170 : 120) + 0.1 * zeit); if (j.repeat === 'nein') halt = Math.min(halt, 40 + 0.03 * zeit); }
+  function plan() { t1 = uhr(); zeit = Math.max(dauer * 1.1 - (t1 - t0), dauer * (j.variant === 'kontur' ? 0.55 : 0.42)); halt = Math.min(0.7 * zeit, (j.variant === 'mosaik' ? 170 : 120) + 0.1 * zeit + (dauer >= 2500 && j.variant !== 'kontur' ? 3.5 * tE : 0) + (j.variant === 'kontur' ? 0.035 : 0.02) * dauer); if (j.repeat === 'nein') halt = Math.min(halt, 40 + 0.03 * zeit); } // im endgültigen Lauf kommt die Feinarbeit dazu; Prüfen und Nachfüllen brauchen etwas mehr Zeit, das Packen endet entsprechend früher
   function pack(f) { return t1 + (zeit - halt) * (f || 1); } function nach(f) { return t1 + zeit - halt * (1 - f); }
   try {
     var W = j.W, H = j.H, e = erode(j.mask, W, H, j.pad), area = e.n, words = j.words, items, n = words.length, z;
-    if (area < 400 || !n) { self.postMessage({ id: j.id, variant: j.variant, items: [], error: 'leer' }); return; }
+    tE = uhr() - t0; if (area < 400 || !n) { self.postMessage({ id: j.id, variant: j.variant, items: [], error: 'leer' }); return; }
     var richt = j.richtung = j.richtung || 'beides', nie = j.repeat === 'nein', wu = Math.sqrt(area), klein = Math.max(j.minCap, Math.min(13, wu * 0.03)); j.klein = klein;
     // senkrecht wird gedreht gesetzt und zurückgedreht
     function gerade(mask, tu) { if (richt !== 'hoch') return tu(j, mask); return zurueck(tu(dreheJ(j), dreheM(mask, W, H)), H); }
@@ -689,15 +840,26 @@ self.onmessage = function (ev) {
     function orteVon(items) { var o = {}; items.forEach(function (b) { var l = o[b.w] || (o[b.w] = []), x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; if (b.t === 'r') { x0 = b.x; y0 = b.y; x1 = b.x + b.W; y1 = b.y + b.H; } else for (var k = 0; k < b.m.length; k += 2) { if (b.m[k] < x0) x0 = b.m[k]; if (b.m[k] > x1) x1 = b.m[k]; if (b.m[k + 1] < y0) y0 = b.m[k + 1]; if (b.m[k + 1] > y1) y1 = b.m[k + 1]; } if (richt === 'hoch') l.push(H - 1 - y1, x0, H - 1 - y0, x1); else l.push(x0, y0, x1, y1); }); return o; }
     /* freie Taschen mit bündigen Kacheln füllen. st merkt sich über mehrere Durchgänge, was wo schon steht */
     function fuellen(items, rest, pool, top, low, bunt, dichte, frist, st) { return gerade(uebrig(rest, items, W, H, j.gap), function (J, M) { return kacheln(J, M, pool, R, area, { quer: 1, hoch: richt === 'beides', top: top, low: low, lang: st.lang || top * 11, tief: top * 4.2, fern: st.fern, bunt: bunt, dichte: dichte, schon: st.schon, used: st.used, orte: st.orte, max: st.max, einmal: st.einmal, grob: dauer < 700, mind: st.einmal ? 2 : 8, bis: frist }); }); }
+    /* letzter Durchgang: Was zwischen den Buchstaben und am Rand wirklich noch frei ist, bekommt kleine Namen */
+    var byI = {}; words.forEach(function (w) { byI[w.i] = w; });
+    function nachfuellen(items, low, top, bunt, st, frist) {
+      var Fg = freiGenau(e.m, items, byI, W, H, j.gap, j.gapZ || j.gap);
+      return gerade(Fg, function (J, M) { return kacheln(J, M, words, R, area, { quer: 1, hoch: richt === 'beides', top: top, low: low, lang: top * 11, tief: top * 4.2, bunt: bunt, dichte: 0.6, schon: st.schon, used: st.used, orte: st.orte, fein: 2, mind: 2, bis: frist }); });
+    }
+    /* Feinarbeit nur im endgültigen Lauf und nur, wenn das Gerät sie in der Zeit schafft (gemessen am Tempo der ersten Abstandsrechnung) */
+    var genau = !nie && dauer >= 2500 && j.variant !== 'kontur' && words.some(function (w) { return w.ink; }); function nochZeit() { return uhr() + 3.5 * tE < t0 + dauer * 1.06; }
     if (j.variant === 'kontur') {
       var res = packContour(j, e.m, area, words, R, function () { plan(); return pack(); }); items = res.items;
-      if (!nie) { var lo = Math.max(j.minCap, klein * 0.95), f = fuellen([], res.rest, words, Math.max(lo * 1.5, wu * 0.05), lo, 0, 0.7, nach(0.75), { schon: {}, used: {}, orte: orteVon(items) }); wachse(f, res.rest, W, H, j.gap, words, nach(1)); items = items.concat(f); }
+      if (!nie) { var lo = Math.max(j.minCap, klein * 0.95), stK = { schon: {}, used: {}, orte: orteVon(items) }, f = fuellen([], res.rest, words, Math.max(lo * 1.5, wu * 0.05), lo, 0, 0.7, nach(0.75), stK); wachse(f, res.rest, W, H, j.gap, words, nach(1)); items = items.concat(f); }
     } else {
       // schräge und gebogene Glieder zuerst, der Rest wird gerade gesetzt
       var rest = e.m.slice(), B = baender(rest, W, H, j.gap, Math.max(j.minCap * 1.3, 10), 'g'), ar = 0; for (z = 0; z < rest.length; z++) ar += rest[z]; var wf = words, fertig = [];
       if (B.length) {
         var Z = B.slice(), F = { frei: 1, a: ar * 0.92, rows: [] }; if (ar > area * 0.03) Z.push(F); var V = verteile(j, Z, words, R, uhr() + Math.max(30, Math.min(700, dauer * 0.12))); fertig = formen(j, Z, V);
+        var leer = 0; B.forEach(function (b) { if (!b.gesetzt || b.loch) { freigeben(b, rest, e.m, W, H, j.gap); leer++; } }); if (leer) { decke(fertig, rest, W, H, j.gap); ar = 0; for (z = 0; z < rest.length; z++) ar += rest[z]; } // Glieder ohne Namen oder mit verworfenen Zeilen gehen zurück an die geraden Namen; was steht, bleibt gesperrt
         wf = []; (F.rows[0] || []).forEach(function (w) { if (w < V.basis) wf.push(words[w]); }); if (!nie && ar > area * 0.03) { var hat = {}; wf.forEach(function (w) { hat[w.i] = 1; }); words.slice().sort(function (a, b) { return a.p - b.p; }).forEach(function (w) { if (!hat[w.i] && (wf.length < 3 || w.p === 1 && wf.length < n)) wf.push(w); }); }
+        // wer in keinem Glied steht (verworfene Zeile), wird gerade gesetzt
+        var steht = {}; fertig.forEach(function (b) { steht[b.w] = 1; }); wf.forEach(function (w) { steht[w.i] = 1; }); words.forEach(function (w) { if (!steht[w.i]) wf.push(w); });
       }
       items = []; var low, top; plan();
       if (wf.length && ar > 300) {
@@ -727,7 +889,8 @@ self.onmessage = function (ev) {
           if (lowB < low * 0.92) { fu = fuellen(items, rest, words, low, lowB, 0, 0.6, nach(0.82), st2); items = items.concat(fu); }
         }
       }
-      wachse(items, rest, W, H, j.gap, words, nach(1)); items = fertig.concat(items);
+      wachse(items, rest, W, H, j.gap, words, nach(genau ? 0.8 : 1)); items = fertig.concat(items);
+      if (genau && nochZeit()) { var lowF = j.variant === 'mosaik' ? low : lowB, stF = { schon: schon(items), used: st2.used, orte: orteVon(items) }; items = items.concat(nachfuellen(items, lowF, lowF * 1.5, j.variant === 'mosaik' ? 1 : 0, stF, nach(1))); }
     }
     if (!nie) retten(items, words);
     self.postMessage({ id: j.id, variant: j.variant, items: items, area: area, ms: uhr() - t0 });

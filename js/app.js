@@ -173,7 +173,7 @@
   var KASSE = window.Kasse || null; try { delete window.Kasse; } catch (e) {}
   var VIEWS = ['start', 'studio', 'mosaik', 'nutzungsbedingungen', 'ki', 'impressum', 'datenschutz'], wo = 'start';
   /* Das Programm für das Mosaik kommt erst, wenn es gebraucht wird */
-  var mosaik = null, mosaikP = null, FASSUNG = '?v=35';
+  var mosaik = null, mosaikP = null, FASSUNG = '?v=36';
   function mosaikLaden() {
     if (mosaikP) return mosaikP; mosaikP = ['mosaik'].concat(EN ? ['mosaik-en'] : [], ['mosaik-app']).reduce(function (p, n) { return p.then(function () { return new Promise(function (ok, nein) { var s = document.createElement('script'); s.src = 'js/' + n + '.js' + FASSUNG; s.onload = ok; s.onerror = function () { nein(new Error('Das Mosaik lässt sich gerade nicht laden. Prüf Deine Verbindung und lade die Seite neu.')); }; document.head.appendChild(s); }); }); }, Promise.resolve()).then(function () { var an = window.MosaikStart; delete window.MosaikStart; mosaik = an({ go: go, kasse: KASSE, zaehlen: zaehlen, da: function () { return wo === 'mosaik'; } }); return mosaik; }); mosaikP.catch(function () { mosaikP = null; }); return mosaikP;
   }
@@ -309,7 +309,7 @@
   /* ---------- 3 Kontur ---------- */
   var ebene = { cat: '', g: '' };
   /* Formen: erst das Thema, dann das Motiv, dann die Ansicht. Alles andere verschwindet */
-  var KACHEL = { musik: 'gitarre', tiere: 'katze-1', familie: 'herz', genuss: 'wein-rot', wort: 'w-home', film: 'klappe', buch: 'buchoffen', reise: 'koffer', fahrzeuge: 'auto-sport', sport: 'fussballer', natur: 'baum', hobby: 'werkzeug' };
+  var KACHEL = { musik: 'gitarre', tiere: 'katze-1', familie: 'herz', genuss: 'wein-rot', wort: 'w-home', film: 'klappe', buch: 'buchoffen', reise: 'koffer', bauwerke: 'brandenburger-tor', religion: 'friedenstaube', fahrzeuge: 'auto-sport', sport: 'fussballer', natur: 'baum', hobby: 'werkzeug' };
   function ebeneAusForm() { var s = SHAPES.get(S.shape); ebene = S.shape === 'eigene' ? { cat: 'foto', g: '' } : S.shape === 'text' ? { cat: 'eigen', g: '' } : s && S.fw ? { cat: s.cat, g: s.g && SHAPES.group(s).length > 1 ? s.g : '' } : { cat: '', g: '' }; }
   function ebeneWahl(c, g) { ebene = { cat: c, g: g || '' }; $('#formsuche').value = ''; ebeneZeigen(); if (c) $('#pfadtitel').focus({ preventScroll: true }); else $('#formsuche').blur(); }
   $$('.eigenwahl button').forEach(function (b) { b.onclick = function () { ebeneWahl(ebene.cat === b.dataset.e ? '' : b.dataset.e); if (ebene.cat === 'eigen' && matchMedia('(pointer:fine)').matches) $('#textform').focus({ preventScroll: true }); }; });

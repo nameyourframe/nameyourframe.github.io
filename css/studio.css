@@ -318,3 +318,5 @@ section.eignung{padding:clamp(40px,5vw,72px) clamp(16px,4vw,48px) 0}.eignungkopf
 @media (min-width:1001px) and (min-height:781px) and (max-height:860px) and (pointer:fine){.laufband{padding:10px 0 12px}.bandkopf{padding-bottom:8px}.bandbild{width:clamp(110px,17vh,150px)}}
 /* Filmstart im Querformat: Knopf unten in der Mitte, das Logo im Standbild bleibt frei */
 .filmbild.quer .filmstart{justify-content:center;align-items:flex-end;padding:0 0 2.6%}.filmbild.quer .filmstart span{align-self:auto}
+/* Lange Themennamen (Sehenswürdigkeiten) bleiben neben dem Knopf in einer Zeile */
+@media (max-width:640px){.pfad{gap:10px;max-width:100%}.pfad .knopf{flex:none}.pfad h3{min-width:0;hyphens:auto;overflow-wrap:anywhere;font-size:clamp(.92rem,4vw,1.35rem)}}

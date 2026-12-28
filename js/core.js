@@ -20,8 +20,9 @@
         if (lines.length) words.push({ text: t, raw: raw, p: w.p, lines: lines, faux: F.faux });
       });
       if (!words.length) throw new Error(bad.length ? 'Diese Schriftzeichen kennt keine der Schriften.' : 'Gib mindestens einen Namen ein.');
-      var gap = cfg.gap || 4.5, all = words.map(function (w, i) { return { i: i, p: w.p, vars: w.lines.map(function (l) { return l.map(function (t) { return geo[t].a; }); }) }; }), one = null;
+      var gap = cfg.gap || 4.5, fein = (cfg.ms || 4000) >= 2500, all = words.map(function (w, i) { return { i: i, p: w.p, nz: w.text.replace(/\s/g, '').length, vars: w.lines.map(function (l) { return l.map(function (t) { return geo[t].a; }); }), ink: fein ? w.lines.map(function (l) { return l.map(function (t) { return tinte(geo[t], w.faux); }); }) : undefined }; }), one = null;
       if (S.solo) one = solo(S.solo, all, gap);
+      // (fein: Tintenbilder braucht nur der endgültige Lauf, die Vorschau bleibt so schnell wie bisher)
       // Schmale Striche (Schriftzüge, Beine, Hälse): Abstände und kleinste Schrift passen sich der Strichbreite an
       var frei = Motif.shapeMask(S, 0, det, false, cfg.detW), pm = frei.m, ar = 0, ra = 0, pi, pw = frei.W; for (pi = pw; pi < pm.length - pw; pi++) if (pm[pi]) { ar++; if (!pm[pi - 1] || !pm[pi + 1] || !pm[pi - pw] || !pm[pi + pw]) ra++; }
       var strich = ra ? 2 * ar / ra : 100, minCap = cfg.minCap || 8; if (strich < 62) { var enger = Math.max(0.34, strich / 62); gap *= enger; minCap = Math.max(4, minCap * enger); }
@@ -36,39 +37,78 @@
         if (!list.length) { finish(v, []); return null; }
         function lauf(enger) {
           return new Promise(function (ok, no) {
-            var k = new Worker('js/engine.js?v=35'), me = { k: k, tag: cfg.tag || '' }; laufend.push(me); function weg() { k.terminate(); laufend = laufend.filter(function (q) { return q !== me; }); }
+            var k = new Worker('js/engine.js?v=36'), me = { k: k, tag: cfg.tag || '' }; laufend.push(me); function weg() { k.terminate(); laufend = laufend.filter(function (q) { return q !== me; }); }
             k.onmessage = function (e) { weg(); var r = e.data; if (r.error === 'leer') { if (rund.length) { ok(finish(v, [])); return; } no(new Error('Die Form ist zu klein für Namen.')); return; } if (r.error) { no(new Error(r.error)); return; } ok(finish(v, r.items)); };
             k.onerror = function (e) { weg(); no(new Error(e.message || 'Generator konnte nicht starten')); };
-            k.postMessage({ id: id, variant: v, W: mask.W, H: mask.H, mask: mask.m, words: list, gap: gap * enger, pad: (gap + 1.5) * enger, seed: (cfg.seed || 1) * 97 + n * 13 + (enger < 1 ? 5 : 0), ms: cfg.ms || 4000, repeat: cfg.repeat || 'auto', richtung: cfg.richtung || 'beides', minCap: minCap * enger, takt: cfg.takt || 0 });
+            k.postMessage({ id: id, variant: v, W: mask.W, H: mask.H, mask: mask.m, words: list, gap: gap * enger, gapZ: gap, pad: (gap + 1.5) * enger, seed: (cfg.seed || 1) * 97 + n * 13 + (enger < 1 ? 5 : 0), ms: cfg.ms || 4000, repeat: cfg.repeat || 'auto', richtung: cfg.richtung || 'beides', minCap: minCap * enger, takt: cfg.takt || 0 });
           });
         }
         // Kein Name darf fehlen: zur Not enger und kleiner noch einmal setzen
-        return lauf(1).then(function (D) { return D.used.length ? lauf(0.62) : D; }).then(function (D) { return D.used.length ? lauf(0.4) : D; }).then(function (D) { if (onDone) onDone(v, D); });
+        // (Stand ein Name nur auf einem Bogen und fiel dort weg, kommt er vorher in die Liste für die übrige Fläche)
+        function neu(D, enger) { if (!D.used.length) return D; var dazu = all.filter(function (w) { return D.used.indexOf(words[w.i].raw) >= 0 && list.indexOf(w) < 0; }); if (dazu.length) { list = list.concat(dazu); enger = Math.min(1, enger * 1.6); } return lauf(enger); }
+        return lauf(1).then(function (D) { return neu(D, 0.62); }).then(function (D) { return neu(D, 0.62); }).then(function (D) { return neu(D, 0.4); }).then(function (D) { if (onDone) onDone(v, D); });
       })).then(function () { return res; });
     });
   }
-  /* Letzte Kontrolle: Kein Name darf eine Linie der Innenzeichnung oder den Rand berühren.
-     Wer anstößt, wird kleiner. Hilft das nicht, fällt er weg, sofern er noch einmal vorkommt. */
+  /* Tintenbild eines Namens: grobes Raster seines Umrisses (Höhe 48). Damit prüft der Generator Buchstaben statt Kästen,
+     kleine Namen dürfen in die Lücken großer Buchstaben. Jeder angeschnittene Rasterpunkt zählt als bedruckt. */
+  var tinteC = null;
+  function tinte(g, faux) {
+    var key = faux ? 'inkF' : 'ink'; if (g[key]) return g[key];
+    var h = 48, w = Math.max(6, Math.min(1200, Math.round(h * g.a))), d = '', i, j; if (!tinteC) tinteC = document.createElement('canvas'); if (tinteC.width < w) tinteC.width = w; if (tinteC.height < h) tinteC.height = h;
+    var x = tinteC.getContext('2d', { willReadFrequently: true }); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); x.fillStyle = '#000';
+    g.c.forEach(function (c) { d += c[0]; for (i = 1; i < c.length; i += 2) d += (i > 1 ? ' ' : '') + c[i] * w + ' ' + c[i + 1] * h; }); x.fill(new Path2D(d));
+    var q = x.getImageData(0, 0, w, h).data, o = new Uint8Array(w * h); for (i = 0; i < o.length; i++) o[i] = q[i * 4 + 3] > 20 ? 1 : 0;
+    if (faux) { var o2 = o.slice(); for (j = 0; j < h; j++) for (i = 0; i < w; i++) if (o[j * w + i]) { if (i) o2[j * w + i - 1] = 1; if (i < w - 1) o2[j * w + i + 1] = 1; if (j) o2[(j - 1) * w + i] = 1; if (j < h - 1) o2[(j + 1) * w + i] = 1; } o = o2; }
+    return (g[key] = { w: w, h: h, d: o });
+  }
+  /* Letzte Kontrolle: Kein Name darf eine Linie der Innenzeichnung, den Rand oder einen anderen Namen berühren.
+     Wer anstößt, wird kleiner. Hilft das nicht, fällt er weg; kommt er sonst nicht mehr vor, wird der Lauf enger wiederholt (generate). */
   var pruefC = null;
   function sauber(items, words, geo, gap, frei) {
     var W = frei.W, H = frei.H, m = frei.m; if (!pruefC) pruefC = document.createElement('canvas'); var x = pruefC.getContext('2d', { willReadFrequently: true }), zahl = {}; items.forEach(function (i) { zahl[i.w] = (zahl[i.w] || 0) + 1; }); var belegt = new Uint8Array(W * H), letzter = null;
     function hits(it) {
       var q = Motif.buildPaths([it], words, geo, gap)[0], x0 = Math.floor(q.x0) - 2, y0 = Math.floor(q.y0) - 2, w = Math.ceil(q.x1) - x0 + 3, h = Math.ceil(q.y1) - y0 + 3; if (pruefC.width < w || pruefC.height < h) { pruefC.width = Math.max(pruefC.width, w); pruefC.height = Math.max(pruefC.height, h); }
       x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); x.setTransform(1, 0, 0, 1, -x0, -y0); x.fillStyle = x.strokeStyle = '#000'; x.fill(q.path); if (q.faux) { x.lineJoin = 'round'; x.lineWidth = Math.min(q.cap * 0.055, gap * 1.1); x.stroke(q.path); }
-      var d = x.getImageData(0, 0, w, h).data, n = 0, u = 0; letzter = { d: d, w: w, h: h, x: x0, y: y0 }; for (var j = 0; j < h; j++) for (var i = 0; i < w; i++) if (d[(j * w + i) * 4 + 3] > 90) { var X = i + x0, Y = j + y0; if (X < 0 || Y < 0 || X >= W || Y >= H || !m[Y * W + X]) n++; else if (belegt[Y * W + X]) u++; } return n || (u > 2 ? u : 0);
+      var d = x.getImageData(0, 0, w, h).data, n = 0, u = 0; letzter = { d: d, w: w, h: h, x: x0, y: y0 }; for (var j = 0; j < h; j++) for (var i = 0; i < w; i++) if (d[(j * w + i) * 4 + 3] > 90) { var X = i + x0, Y = j + y0; if (X < 0 || Y < 0 || X >= W || Y >= H || !m[Y * W + X]) n++; else if (belegt[Y * W + X]) u++; } return n || u;
     }
     function klein(it, f) { var o = Object.assign({}, it), i; if (it.t === 'r') { o.x = it.x + it.W * (1 - f) / 2; o.y = it.y + it.H * (1 - f) / 2; o.W = it.W * f; o.H = it.H * f; } else { // im eigenen Verlauf kleiner werden: Höhe um die Mittellinie, Länge um die Wortmitte
         var A = it.m, nu = it.nu, nv = it.nv, M = new Float32Array(A.length), z = 0, l = 1 - (1 - f) * 0.7; for (var j = 0; j <= nv; j++) for (i = 0; i <= nu; i++) { var U = (0.5 + (i / nu - 0.5) * l) * nu, V = (0.5 + (j / nv - 0.5) * f) * nv, p = Math.min(nu - 1, U | 0), q = Math.min(nv - 1, V | 0), u = U - p, v = V - q, c = (q * (nu + 1) + p) * 2, d = c + (nu + 1) * 2; M[z] = (A[c] * (1 - u) + A[c + 2] * u) * (1 - v) + (A[d] * (1 - u) + A[d + 2] * u) * v; M[z + 1] = (A[c + 1] * (1 - u) + A[c + 3] * u) * (1 - v) + (A[d + 1] * (1 - u) + A[d + 3] * u) * v; z += 2; } o.m = M; o.cap = it.cap * f; } return o; }
     /* Platz merken, den ein gesetzter Name belegt: Kein Name darf einen anderen berühren */
-    function merke() { var q = letzter; for (var j = 0; j < q.h; j++) for (var i = 0; i < q.w; i++) if (q.d[(j * q.w + i) * 4 + 3] > 90) { var X = i + q.x, Y = j + q.y; if (X >= 0 && Y >= 0 && X < W && Y < H) belegt[Y * W + X] = 1; } return true; }
+    function merke() { var q = letzter; for (var j = 0; j < q.h; j++) for (var i = 0; i < q.w; i++) if (q.d[(j * q.w + i) * 4 + 3] > 90) { var X = i + q.x, Y = j + q.y; if (X > 0 && Y > 0 && X < W - 1 && Y < H - 1) { var z = Y * W + X; belegt[z] = belegt[z - 1] = belegt[z + 1] = belegt[z - W] = belegt[z + W] = 1; } } return true; } // samt einem Punkt Luft ringsum: Namen berühren sich nicht
     function hoehe(it) { return it.t === 'r' ? Math.min(it.W, it.H) : it.cap; } var reihe = items.map(function (_, i) { return i; }).sort(function (a, b) { return (items[a].p || 3) - (items[b].p || 3) || hoehe(items[b]) - hoehe(items[a]); }), gut = {};
     reihe.forEach(function (k) {
       var it = items[k]; gut[k] = (function () {
-        if (!hits(it)) return merke(); for (var f = 0.95; f > 0.5; f -= 0.05) { var o = klein(it, f); if (!hits(o)) { Object.assign(it, o); return merke(); } } if (zahl[it.w] > 1) { zahl[it.w]--; return false; }
-        for (; f > 0.12; f -= 0.04) { o = klein(it, f); if (!hits(o)) break; } Object.assign(it, o); return merke();
+        if (!hits(it)) return merke(); for (var f = 0.98; f > 0.5; f -= f > 0.95 ? 0.02 : f > 0.9 ? 0.03 : 0.05) { var o = klein(it, f); if (!hits(o)) { Object.assign(it, o); return merke(); } } if (zahl[it.w] > 1) { zahl[it.w]--; return false; }
+        // letzter Versuch für einen Namen, der sonst fehlen würde: noch kleiner, solange er lesbar bleibt. Passt er auch dann nicht, fällt er weg:
+        // Lieber fehlt er in diesem Lauf (der dann enger wiederholt wird), als dass er einen anderen berührt oder über die Form ragt
+        for (; f > 0.3; f -= 0.04) { o = klein(it, f); if (hoehe(o) < 5.5) break; if (!hits(o)) { Object.assign(it, o); return merke(); } } zahl[it.w]--; return false;
       })();
     });
     return items.filter(function (_, k) { return gut[k]; });
+  }
+  /* Harte Prüfung eines verformten Namens, dieselbe wie im Generator: Keine Masche des Netzes darf ihre Orientierung verlieren oder zum Strich werden,
+     obere und untere Kante eines Streifens unterscheiden sich höchstens um das 2,5-Fache, kein Streifen ist mehr als 2,5-mal so groß oder weniger als
+     0,4-mal so groß wie der mittlere, und die Höhe springt nicht von Streifen zu Streifen. */
+  function maschOk(M, nu, nv, nb) {
+    var n1 = nu + 1, fl = [], hs = [], ko = [], ku = [], i, j, c, d;
+    for (i = 0; i <= nu; i++) { var h = 0; for (j = 0; j < nv; j++) { c = (j * n1 + i) * 2; d = c + 2 * n1; h += Math.hypot(M[d] - M[c], M[d + 1] - M[c + 1]); } hs.push(h); }
+    for (i = 0; i < nu; i++) {
+      var A = 0; for (j = 0; j < nv; j++) {
+        c = (j * n1 + i) * 2; d = c + 2 * n1; var ux0 = M[c + 2] - M[c], uy0 = M[c + 3] - M[c + 1], ux1 = M[d + 2] - M[d], uy1 = M[d + 3] - M[d + 1], vx0 = M[d] - M[c], vy0 = M[d + 1] - M[c + 1], vx1 = M[d + 2] - M[c + 2], vy1 = M[d + 3] - M[c + 3];
+        var c00 = ux0 * vy0 - uy0 * vx0, c10 = ux0 * vy1 - uy0 * vx1, c01 = ux1 * vy0 - uy1 * vx0, c11 = ux1 * vy1 - uy1 * vx1, nen = (Math.hypot(ux0, uy0) + Math.hypot(ux1, uy1)) * (Math.hypot(vx0, vy0) + Math.hypot(vx1, vy1)) / 4;
+        if (!(Math.min(c00, c10, c01, c11) > 0.25 * nen)) return false; A += (c00 + c10 + c01 + c11) / 4;
+      }
+      c = i * 2; d = (nv * n1 + i) * 2; var lo = Math.hypot(M[c + 2] - M[c], M[c + 3] - M[c + 1]), lu = Math.hypot(M[d + 2] - M[d], M[d + 3] - M[d + 1]); if (lo < 0.4 * lu || lu < 0.4 * lo) return false; ko.push(lo); ku.push(lu);
+      var dd = Math.hypot(M[c + 2] + M[d + 2] - M[c] - M[d], M[c + 3] + M[d + 3] - M[c + 1] - M[d + 1]) / 2; if (Math.abs(hs[i + 1] - hs[i]) > 0.43 * dd + 0.02 * hs[i]) return false;
+      fl.push(A);
+    }
+    var so = fl.slice().sort(function (x, y) { return x - y; }), med = so[so.length >> 1]; if (so[0] < 0.4 * med || so[so.length - 1] > 2.5 * med) return false;
+    // dasselbe je Buchstabe (nb gleich lange Abschnitte): Fläche, Kantenverhältnis und Höhe zum Nachbarn
+    if (nb > 1) { var B = [], k; for (k = 0; k < nb; k++) { var a0 = k / nb * nu, a1 = (k + 1) / nb * nu, Ar = 0, Lo = 0, Lu = 0; for (i = Math.floor(a0); i < Math.ceil(a1) && i < nu; i++) { var g = Math.min(i + 1, a1) - Math.max(i, a0); if (g <= 0) continue; Ar += fl[i] * g; Lo += ko[i] * g; Lu += ku[i] * g; } var mi = (a0 + a1) / 2, i0 = Math.min(nu - 1, mi | 0); B.push([Ar, Math.min(Lo, Lu) / (Math.max(Lo, Lu) || 1), hs[i0] + (hs[i0 + 1] - hs[i0]) * (mi - i0)]); }
+      so = B.map(function (q) { return q[0]; }).sort(function (x, y) { return x - y; }); med = so[so.length >> 1] || 1;
+      for (k = 0; k < nb; k++) { if (B[k][0] < 0.4 * med || B[k][0] > 2.5 * med || B[k][1] < 0.4) return false; if (k && (B[k][2] > 1.36 * B[k - 1][2] || B[k - 1][2] > 1.36 * B[k][2])) return false; } }
+    return true;
   }
   /* Namen entlang gebogener Bänder: Reifen, Ringe, Ankerarme, Schwänze.
      Jedes Band hat eine Mittellinie. Die wahre freie Breite wird an der Maske nachgemessen. */
@@ -85,13 +125,16 @@
       var t = P.map(function (_, i) { return T(i); }), h = P.map(function (p, i) { var mx = p[2] * 1.12 + 2, a = 0, c = 0; while (a < mx && at(p[0] - t[i][1] * a, p[1] + t[i][0] * a)) a += 0.7; while (c < mx && at(p[0] + t[i][1] * c, p[1] - t[i][0] * c)) c += 0.7; return Math.min(a, c); });
       function win(A, r, fn) { return A.map(function (_, i) { var v = []; for (var k = -r; k <= r; k++) { var o = b.zu ? (i + k + N) % N : Math.max(0, Math.min(N, i + k)); v.push(A[o]); } return fn(v); }); }
       h = win(win(h, 3, function (v) { return Math.min.apply(0, v); }), 3, function (v) { return v.reduce(function (a, c) { return a + c; }, 0) / v.length; });
-      var pad = Math.max(1.6, gap * 0.62), min = 3.1, u = h.map(function (v) { return v - pad; }), turn = 0; for (i = 1; i <= N; i++) { var cr = t[i - 1][0] * t[i][1] - t[i - 1][1] * t[i][0]; turn += Math.asin(Math.max(-1, Math.min(1, cr))); }
+      var pad = Math.max(1.6, gap * 0.62), min = 3.1, u = h.map(function (v) { return v - pad; }), turn = 0, sw = L / N;
+      // Faltschutz und stetige Höhe wie im Generator: in Biegungen höchstens 38 Prozent des Krümmungsradius, und die halbe Höhe ändert sich höchstens um 13 Prozent der Strecke
+      for (i = 0; i <= N; i++) { var ta = t[b.zu ? (i - 2 + N) % N : Math.max(0, i - 2)], tb = t[b.zu ? (i + 2) % N : Math.min(N, i + 2)], ka = Math.atan2(Math.abs(ta[0] * tb[1] - ta[1] * tb[0]), ta[0] * tb[0] + ta[1] * tb[1]) / (4 * sw); if (ka > 1e-4 && u[i] > 0.38 / ka) u[i] = 0.38 / ka; }
+      for (i = 1; i <= N; i++) if (u[i] > u[i - 1] + 0.13 * sw) u[i] = u[i - 1] + 0.13 * sw; for (i = N - 1; i >= 0; i--) if (u[i] > u[i + 1] + 0.13 * sw) u[i] = u[i + 1] + 0.13 * sw; for (i = 1; i <= N; i++) { var cr = t[i - 1][0] * t[i][1] - t[i - 1][1] * t[i][0]; turn += Math.asin(Math.max(-1, Math.min(1, cr))); }
       // Ringe an der linken und rechten Kante teilen, damit oben und unten lesbar bleibt
       var cut = [0, N]; if (b.zu || Math.abs(turn) > 4.1) { var lo = 0, hi = 0; for (i = 0; i <= N; i++) { if (P[i][0] < P[lo][0]) lo = i; if (P[i][0] > P[hi][0]) hi = i; } [lo, hi].forEach(function (k) { if (k > N * 0.14 && k < N * 0.86) cut.push(k); }); } cut.sort(function (a, b) { return a - b; });
       for (var c = 0; c + 1 < cut.length; c++) { var A = cut[c], B = cut[c + 1]; if (B - A < 6) continue; for (i = A; i <= B;) { while (i <= B && u[i] < min) i++; var a0 = i; while (i <= B && u[i] >= min) i++; if (i - a0 > 8) seg(a0, i - 1, cut.length > 2); } }
       function seg(a, e, ring) {
         var idx = [], k, i; for (i = a; i <= e; i++) idx.push(i); var dx = P[e][0] - P[a][0], dy = P[e][1] - P[a][1], rev = Math.abs(dx) > 0.22 * (e - a) * L / N ? dx < 0 : dy > 0; if (rev) idx.reverse();
-        var st = L / N, len = (idx.length - 1) * st, hm = 0; idx.forEach(function (i) { hm += u[i]; }); hm = 2 * hm / idx.length; if (ring) len -= hm * 0.3; var off = ring ? hm * 0.15 : 0, sep = hm * 0.4, best = null, gross = hm > strich * 0.8; // dickster Teil der Form? Dann gehören die Lieblinge hierher
+        var st = L / N, len = (idx.length - 1) * st, hm = 0, hr = 0; idx.forEach(function (i) { hm += u[i]; hr += h[i] - pad; }); hm = 2 * hm / idx.length; hr = 2 * hr / idx.length; if (ring) len -= hm * 0.3; var off = ring ? hm * 0.15 : 0, sep = hm * 0.4, best = null, gross = hr > strich * 0.8; // hr: Höhe vor dem Zähmen, sie entscheidet, ob das Band zum dicksten Teil der Form gehört // dickster Teil der Form? Dann gehören die Lieblinge hierher
         for (var tr = 0; tr < 90; tr++) {
           var pick = [], sum = 0, cost = 0, loc = {}; while (pick.length < 40) {
             var w = null, bv = 1e9; for (k = 0; k < order.length; k++) { var o = order[k]; if (nein && (used[o.i] || loc[o.i])) continue; var v = (used[o.i] + (loc[o.i] || 0)) * 1.4 + (gross ? (o.p - 1) * 0.55 : o.p === 1 ? 1.1 : o.p === 2 ? 0.45 : 0) + R() * 1.7; if (v < bv) { bv = v; w = o; } } if (!w) break;
@@ -99,14 +142,23 @@
           }
           if (!pick.length) break; var fl = sum - sep * (pick.length - 1), sc = (len - sep * (pick.length - 1)) / fl, val = Math.abs(Math.log(sc)) * 3 + cost / pick.length; if (sc < 0.72) val += 9; if (!best || val < best.v) best = { v: val, pick: pick, sc: sc };
         }
-        if (!best || best.sc < 0.72) return; var sc = Math.min(1.24, best.sc), wsum = 0; best.pick.forEach(function (w) { wsum += w.vars[0][0] * hm * sc; }); var g = best.pick.length > 1 ? Math.min(hm * 1.5, (len - wsum) / (best.pick.length - 1)) : 0, pos = off + (len - wsum - g * (best.pick.length - 1)) / 2;
+        if (!best || best.sc < 0.72) return; var sc = Math.min(1.24, best.sc), wsum = 0; best.pick.forEach(function (w) { wsum += w.vars[0][0] * hm * sc; }); var g = best.pick.length > 1 ? Math.min(hm * 1.5, (len - wsum) / (best.pick.length - 1)) : 0, pos = off + (len - wsum - g * (best.pick.length - 1)) / 2, steht = [];
         function get(z) { var f = Math.max(0, Math.min(idx.length - 1.0001, z / st)), i0 = f | 0, r = f - i0, i1 = idx[i0], i2 = idx[Math.min(idx.length - 1, i0 + 1)], p = P[i1], q2 = P[i2], sg = rev ? -1 : 1, tx = (t[i1][0] * (1 - r) + t[i2][0] * r) * sg, ty = (t[i1][1] * (1 - r) + t[i2][1] * r) * sg; return [p[0] * (1 - r) + q2[0] * r, p[1] * (1 - r) + q2[1] * r, tx, ty, u[i1] * (1 - r) + u[i2] * r]; }
+        var neu = [], heil = true;
         best.pick.forEach(function (w) {
           var wd = w.vars[0][0] * hm * sc, nu = Math.max(4, Math.ceil(wd / 5)), nv = 2, M = new Float32Array((nu + 1) * (nv + 1) * 2), o = 0, cap = 1e9; for (var iv = 0; iv <= nv; iv++) for (var iu = 0; iu <= nu; iu++) { var z = get(pos + wd * iu / nu), d = (iv / nv - 0.5) * 2 * z[4]; M[o++] = z[0] - z[3] * d; M[o++] = z[1] + z[2] * d; cap = Math.min(cap, 2 * z[4]); }
-          items.push({ t: 'm', w: w.i, p: w.p, nu: nu, nv: nv, m: M, cap: cap }); used[w.i]++; pos += wd + g;
+          if (!maschOk(M, nu, nv, w.nz)) heil = false; neu.push({ t: 'm', w: w.i, p: w.p, nu: nu, nv: nv, m: M, cap: cap }); steht.push(pos, pos + wd); pos += wd + g;
         });
-        // Band im übrigen Motiv freihalten
-        idx.forEach(function (i) { var r = h[i] + 1.5, x0 = Math.max(0, Math.floor(P[i][0] - r)), x1 = Math.min(W - 1, Math.ceil(P[i][0] + r)), y0 = Math.max(0, Math.floor(P[i][1] - r)), y1 = Math.min(H - 1, Math.ceil(P[i][1] + r)); for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) if ((x - P[i][0]) * (x - P[i][0]) + (y - P[i][1]) * (y - P[i][1]) <= r * r) mask.m[y * W + x] = 0; });
+        if (!heil) return; // faltet sich ein Name oder springt seine Höhe, bleibt das Band frei für den Generator
+        neu.forEach(function (q) { items.push(q); used[q.w]++; });
+        // Band im übrigen Motiv freihalten, aber nur dort, wo Namen stehen, und mit geradem Abschluss:
+        // Leere Enden, große Lücken zwischen den Namen und der Platz hinter dem Bandende gehören dem Generator
+        var luft = gap * 1.2;
+        for (var z = -luft; z <= len + luft; z += 1) {
+          var da = false; for (var q = 0; q < steht.length; q += 2) if (z >= steht[q] - luft && z <= steht[q + 1] + luft) { da = true; break; } if (!da) continue;
+          var c = get(Math.max(0, Math.min(len, z))), ex = z < 0 ? z : z > len ? z - len : 0, r = c[4] + pad + 1.5, px = c[0] + c[2] * ex, py = c[1] + c[3] * ex;
+          for (var sq = -r; sq <= r; sq += 0.6) { var X = Math.round(px - c[3] * sq), Y = Math.round(py + c[2] * sq); if (X >= 0 && Y >= 0 && X < W && Y < H) mask.m[Y * W + X] = 0; }
+        }
       }
     });
     return items;

@@ -40,7 +40,7 @@ und `http://localhost:8000` öffnen.
 | `en.html`, `js/en.js` | englische Fassung: gleicher Aufbau, alle Texte übersetzt |
 | `css/style.css` | Gestaltung der Seite |
 | `css/studio.css` | Gestaltung des Studios: Kategorien, Namensliste, Karte zum angetippten Teil |
-| `formen/*.json` | 324 Silhouetten, nach Themen getrennt |
+| `formen/*.json` | 392 Silhouetten, nach Themen getrennt |
 | `js/formen.js` | Verzeichnis der Silhouetten (Name, Thema, Maße) |
 | `js/shapes.js` | lädt Silhouetten bei Bedarf |
 | `js/ideen.js` | Beispiele, ausgedachte Namenslisten, 60 Farbvorlagen |
