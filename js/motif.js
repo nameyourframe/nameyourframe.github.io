@@ -1,6 +1,8 @@
 /* NameYourFrame – Schriften, Formen, Motiv zeichnen und als SVG ausgeben */
 (function (root) {
   'use strict';
+  /* So breit wird der Rand der hellen Flächen nachgezogen (in Einheiten der Form, rund 2000 breit). Er schließt haarfeine Spalten zwischen zwei Flächen */
+  var NAHT = 2;
   var FONTS = [
     { id: 'anton', name: 'Anton', n: 'anton-400', b: null, art: 'kräftig und schmal' },
     { id: 'bebas', name: 'Bebas Neue', n: 'bebas-neue-400', b: null, art: 'klar und schmal' },
@@ -204,7 +206,7 @@
       if (st.bgMode === 'bild' && st.img && !mono) { var q = imgBox(st.img, S.W, S.H, st.imgZoom, st.imgX, st.imgY, st.imgFit); S.out.forEach(function (p) { x.save(); x.clip(p, S.rule); x.globalAlpha = st.imgOp === undefined ? 1 : st.imgOp; x.imageSmoothingQuality = 'high'; x.drawImage(st.img, q.x, q.y, q.w, q.h); x.restore(); }); }
     }
     if (st.det !== 'aus' && !(mono && st.bgMode !== 'ohne')) {
-      x.fillStyle = x.strokeStyle = mono || st.detC; S.a.forEach(function (p) { x.fill(p, 'evenodd'); }); if (S.b) { x.fill(S.b, 'evenodd'); if (st.detW > 1) { x.lineWidth = (st.detW - 1) * 3; x.stroke(S.b); } } S.l.forEach(function (l) { x.lineWidth = Math.max(0.6, l[1] * st.detW); x.stroke(l[0]); });
+      x.fillStyle = x.strokeStyle = mono || st.detC; S.a.forEach(function (p) { x.fill(p, 'evenodd'); }); if (S.b) { x.fill(S.b, 'evenodd'); x.lineWidth = Math.max(NAHT * S.u, (st.detW - 1) * 3); x.stroke(S.b); } S.l.forEach(function (l) { x.lineWidth = Math.max(0.6, l[1] * st.detW); x.stroke(l[0]); });
       if (D.rille) { if (!D.rilleP) D.rilleP = new Path2D(D.rille.d); x.globalAlpha = mono ? 1 : 0.62; x.lineWidth = D.rille.w * Math.min(1.5, st.detW); x.lineCap = 'round'; x.stroke(D.rilleP); x.globalAlpha = 1; }
     }
     if (S.g.length && !(mono && st.bgMode !== 'ohne') && !(st.bgMode === 'bild' && st.img && !mono)) S.out.forEach(function (p) { x.save(); x.clip(p, S.rule); S.g.forEach(function (z) { if (z[1] === 'N') return; x.fillStyle = mono || ton(st, z[1]); x.fill(z[0]); }); x.restore(); });
@@ -243,7 +245,7 @@
       var f = '<rect x="-3" y="-3" width="' + n2(S.W + 6) + '" height="' + n2(S.H + 6) + '" fill="' + (st.bgMode === 'verlauf' ? 'url(#verlauf)' : st.bg1) + '"/>'; if (st.bgMode === 'bild' && imgData) { var q = imgBox(st.img, S.W, S.H, st.imgZoom, st.imgX, st.imgY, st.imgFit); f += '<image href="' + imgData + '" x="' + n2(q.x) + '" y="' + n2(q.y) + '" width="' + n2(q.w) + '" height="' + n2(q.h) + '" opacity="' + (st.imgOp === undefined ? 1 : st.imgOp) + '" preserveAspectRatio="none"/>'; }
       o.push('<g clip-path="url(#form)">' + f + '</g>');
     }
-    if (st.det !== 'aus') { var R = S.raw; o.push('<g' + M(S.m) + ' stroke-linecap="round" stroke-linejoin="round">' + (R.a || []).map(function (d) { return '<path d="' + d + '" fill="' + st.detC + '" fill-rule="evenodd"/>'; }).join('') + (R.b ? '<path d="' + R.b + '" fill="' + st.detC + '" fill-rule="evenodd"' + (st.detW > 1 ? ' stroke="' + st.detC + '" stroke-width="' + n2((st.detW - 1) * 3 / S.u) + '"' : '') + '/>' : '') + (R.l || []).map(function (l) { return '<path d="' + l[0] + '" fill="none" stroke="' + st.detC + '" stroke-width="' + n2(l[1] * st.detW) + '"/>'; }).join('') + '</g>' + (D.rille ? '<path d="' + D.rille.d + '" fill="none" stroke="' + st.detC + '" stroke-opacity="0.62" stroke-linecap="round" stroke-width="' + n2(D.rille.w * Math.min(1.5, st.detW)) + '"/>' : '')); }
+    if (st.det !== 'aus') { var R = S.raw; o.push('<g' + M(S.m) + ' stroke-linecap="round" stroke-linejoin="round">' + (R.a || []).map(function (d) { return '<path d="' + d + '" fill="' + st.detC + '" fill-rule="evenodd"/>'; }).join('') + (R.b ? '<path d="' + R.b + '" fill="' + st.detC + '" fill-rule="evenodd"' + ' stroke="' + st.detC + '" stroke-width="' + n2(Math.max(NAHT, (st.detW - 1) * 3 / S.u)) + '"' + '/>' : '') + (R.l || []).map(function (l) { return '<path d="' + l[0] + '" fill="none" stroke="' + st.detC + '" stroke-width="' + n2(l[1] * st.detW) + '"/>'; }).join('') + '</g>' + (D.rille ? '<path d="' + D.rille.d + '" fill="none" stroke="' + st.detC + '" stroke-opacity="0.62" stroke-linecap="round" stroke-width="' + n2(D.rille.w * Math.min(1.5, st.detW)) + '"/>' : '')); }
     if (S.g.length && !(st.bgMode === 'bild' && imgData)) o.push('<g clip-path="url(#form)"><g' + M(S.m) + '>' + S.raw.gf.map(function (z) { return z.t === 'N' ? '' : '<path d="' + z.d + '" fill="' + ton(st, z.t) + '"/>'; }).join('') + '</g></g>');
     if (S.disc && S.disc.label) { o.push('<path d="' + discD(S, S.disc.label) + '" fill="' + (st.labC || st.contourC) + '"/><path d="' + discD(S, S.disc.hole || 12) + '" fill="' + st.bg1 + '"/>'); var lt = labelText(D, st); if (lt) o.push('<path d="' + lt.d + '" fill="' + st.bg1 + '"/>'); }
     var inText = st.bgMode2 === 'schrift' && imgData, txt; if (inText) { defs += '<clipPath id="schrift">' + D.paths.map(function (w) { return '<path d="' + w.d + '"/>'; }).join('') + '</clipPath>'; var z = imgBox(st.img, S.W, S.H, st.imgZoom, st.imgX, st.imgY, st.imgFit); txt = '<g clip-path="url(#schrift)"><image href="' + imgData + '" x="' + n2(z.x) + '" y="' + n2(z.y) + '" width="' + n2(z.w) + '" height="' + n2(z.h) + '" preserveAspectRatio="none"/></g>'; }

@@ -1,8 +1,8 @@
 /* NameYourFrame
    Zwei Farben: Gelb und Schwarz. Weiter geht es gelb auf schwarz, zurück schwarz auf gelb. Ausgewähltes steht gelb auf schwarz oder liegt auf Gelb. Kanten sind geschnitten, nicht gerundet. */
-@font-face{font-family:Figtree;src:url(../fonts/figtree-400.ttf);font-weight:400;font-display:swap}
-@font-face{font-family:Figtree;src:url(../fonts/figtree-700.ttf);font-weight:700;font-display:swap}
-@font-face{font-family:Dela;src:url(../fonts/dela-gothic-one-400.ttf);font-display:swap}
+@font-face{font-family:Figtree;src:url(../fonts/figtree-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(../fonts/figtree-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Dela;src:url(../fonts/dela-gothic-one-400.woff2) format("woff2");font-display:swap}
 :root{--gelb:#ffcf1a;--tinte:#1b1a1f;--weiss:#fff;--kreide:#f4f4f5;--grau:#55555c;--linie:#cdcdd2;--hell:#fff4c4;--kante:3px;--oben:env(safe-area-inset-top,0px);--kopf:calc(68px + var(--oben));color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}

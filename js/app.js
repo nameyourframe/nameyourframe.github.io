@@ -6,9 +6,9 @@
   var $ = function (s, r) { if (r) return r.querySelector(s); var l = document.querySelectorAll(s); for (var i = 0; i < l.length; i++) if (!fremd(l[i])) return l[i]; return null; }, $$ = function (s, r) { var l = Array.prototype.slice.call((r || document).querySelectorAll(s)); return r ? l : l.filter(function (e) { return !fremd(e); }); };
   function el(t, a, h) { var e = document.createElement(t); for (var k in a) if (a[k] !== undefined && a[k] !== false) e.setAttribute(k, a[k] === true ? '' : a[k]); if (h !== undefined) e.innerHTML = h; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  /* Sprache: Die englische Seite lädt vorher js/en.js, das alle Texte übersetzt */
-  var EN = document.documentElement.lang === 'en', T = window.T || function (t) { return t; };
-  function de(n, d) { return Number(n).toLocaleString(EN ? 'en-US' : 'de-DE', { maximumFractionDigits: d === undefined ? 1 : d }); }
+  /* Sprache: Die Seiten in anderen Sprachen laden vorher js/en.js, js/es.js oder js/fr.js, das alle Texte übersetzt */
+  var LG = document.documentElement.lang, EN = LG !== 'de', ORT = EN ? '-' + LG : '', T = window.T || function (t) { return t; };
+  function de(n, d) { return Number(n).toLocaleString({ de: 'de-DE', en: 'en-US', es: 'es-ES', fr: 'fr-FR' }[LG], { maximumFractionDigits: d === undefined ? 1 : d }); }
   if (location.protocol === 'file:') $('#dateihinweis').hidden = false;
 
   /* ---------- Produkte ---------- */
@@ -42,7 +42,9 @@
   var ALLE = ['produkt', 'namen', 'kontur', 'farben', 'anordnung', 'datei', 'alle'], SICHT = { produkt: 'szene', namen: 'motiv', kontur: 'motiv', farben: 'motiv', anordnung: 'motiv', datei: 'szene' };
   var ALT = { groesse: 'produkt', person: 'produkt', form: 'kontur', szene: 'datei' };
   function fertig() { return S.step === 'datei' || S.step === 'anordnung'; }
-  var MIN = 1, MAXW = 150, FELDER = 1, BEISPIEL = 'Romanes eunt domus';
+  var MIN = 1, MAXW = 150, FELDER = 1;
+  /* Beispiel, solange nichts Eigenes eingetragen ist: eine Familie, je Sprache mit eigenen Namen. / trennt groß, mittel und klein */
+  var BSP = { de: 'Mama Papa/Emma Paul Oma_Hilde Opa_Karl/Mia Ben Lina Theo Ida Emil Clara Jonas Frieda Anton Greta Felix Lotte Oskar Tante_Uta Onkel_Sven', en: 'Mom Dad/Emma Jack Grandma_Rose Grandpa_Joe/Olivia Noah Ava Liam Mia Henry Lucy Oscar Ella Leo Grace Sam Ruby Max Aunt_Kate Uncle_Ben', es: 'Mamá Papá/Lucía Hugo Abuela_Rosa Abuelo_Paco/Martina Mateo Sofía Leo Julia Daniel Paula Pablo Alba Marcos Carla Nico Vega Iker Tía_Ana Tío_Luis', fr: 'Maman Papa/Emma Louis Mamie_Rose Papi_Jean/Jade Gabriel Louise Jules Alice Hugo Chloé Arthur Léa Paul Manon Tom Inès Nino Tante_Anne Oncle_Marc' }[LG].split('/').reduce(function (l, z, i) { return l.concat(z.split(' ').map(function (t) { return { t: t.replace('_', ' '), p: i + 1 }; })); }, []);
 
   /* ---------- Zustand ---------- */
   function felder(n) { var l = []; for (var i = 0; i < n; i++) l.push({ t: '', p: i < 2 ? 1 : i < 5 ? 2 : 3 }); return l; }
@@ -85,10 +87,10 @@
   /* Farbe eines Namens: selbst gewählt oder nach Größe aus dem Muster */
   function farbe(w) { return w.f && w.c ? w.c : S['t' + w.p]; }
   function schrift(w) { return w.s || S.font; }
-  /* Beispiel im ersten Feld. Es füllt auch die Form, bis ein eigener Name dasteht */
-  function vorschlag() { return [BEISPIEL]; }
-  /* Solange nichts Eigenes eingetragen ist, steht das graue Beispiel im Motiv. Ein einzelner Name füllt die Form allein, groß, mittel und klein */
-  function words() { var l = own(), w = l[0] || S.words[0], n = l.length ? w.t : BEISPIEL; if (l.length > 1) return l; return [1, 2, 3].map(function (p) { return { t: n, p: Math.max(w.p, p), c: w.c, f: w.f, s: w.s }; }).filter(function (q, i, L) { return !i || q.p !== L[i - 1].p; }); }
+  /* Die Namen des Beispiels. Sie füllen die Form, bis ein eigener Name dasteht */
+  function vorschlag() { return BSP.map(function (w) { return w.t; }); }
+  /* Solange nichts Eigenes eingetragen ist, steht die Beispielfamilie im Motiv. Ein einzelner Name füllt die Form allein, groß, mittel und klein */
+  function words() { var l = own(), w = l[0] || S.words[0], n = w.t; if (!l.length) return BSP.map(function (q) { return { t: q.t, p: q.p, c: w.c, f: w.f, s: w.s }; }); if (l.length > 1) return l; return [1, 2, 3].map(function (p) { return { t: n, p: Math.max(w.p, p), c: w.c, f: w.f, s: w.s }; }).filter(function (q, i, L) { return !i || q.p !== L[i - 1].p; }); }
   function palette() { return Ideen.palette(S.bg1, Ideen.looks.concat(Ideen.muster).filter(function (q) { return q.id === S.look; })[0]); }
   function cfg() { return { shape: shape(), form: form(), det: S.det, detW: S.detW, bogen: S.bogen, words: words().map(function (w) { return { text: w.t, p: w.p, font: w.s && w.s !== S.font ? w.s : undefined }; }), font: S.font, bold: S.bold, italic: S.italic, upper: S.upper, gap: S.gap, repeat: S.repeat, richtung: S.richtung, seed: S.seed }; }
   function sigOf() { var c = cfg(), s = c.shape; return JSON.stringify([s.id, s.id === 'eigene' || s.id === 'text' ? [s.out[0].length, s.out[0].slice(0, 90), s.w, s.h, (s.b || '').length, (s.gf || []).length, s.gf && s.gf[0] ? s.gf[0].d.slice(0, 40) + s.gf[s.gf.length - 1].d.slice(0, 40) : 0] : 0, c.form, s.a.length || s.b || s.l.length ? [c.det, c.detW] : 0, s.bahn ? c.bogen : 0, c.words, c.font, c.bold, c.italic, c.upper, c.gap, c.repeat, c.richtung, c.seed]); }
@@ -131,7 +133,7 @@
     var spur = $('#bandspur'), M = window.BEISPIELE || [], ex = [], N = Ideen.examples, je = N.length / Math.max(1, M.length), z; N.forEach(function (e, i) { ex.push(e); z = Math.floor((i + 1) / je); if (z > Math.floor(i / je) && M[z - 1]) ex.push(M[z - 1]); });
     [0, 1].forEach(function (n) { ex.forEach(function (e, i) {
       var mo = !!e.s, q = e.s || e, p = prod(q.product || 'poster'), wo = p.art === 'wand' ? p.name + ', ' + de(q.wcm || 80) + ' × ' + de(q.hcm || 60) + ' cm' : p.name + ', Größe ' + (q.size || 'S');
-      var b = el('button', { type: 'button', class: 'bandbild', tabindex: n ? '-1' : undefined, 'aria-hidden': n ? 'true' : undefined }, '<img src="img/' + (mo ? 'mosaik/band' : 'band' + (EN ? '-en' : '')) + '/' + e.id + '.jpg" alt=""' + (i > 4 || n ? ' loading="lazy"' : '') + '><i class="bandart">' + (mo ? 'Mosaik' : 'Wortwolke') + '</i><span>' + esc(mo ? e.titel : e.title) + '</span><small>' + esc(wo) + '</small>');
+      var b = el('button', { type: 'button', class: 'bandbild', tabindex: n ? '-1' : undefined, 'aria-hidden': n ? 'true' : undefined }, '<img src="img/' + (mo ? 'mosaik/band' : 'band') + ORT + '/' + e.id + '.webp" alt=""' + (i > 4 || n ? ' loading="lazy"' : '') + '><i class="bandart">' + (mo ? 'Mosaik' : 'Wortwolke') + '</i><span>' + esc(mo ? e.titel : e.title) + '</span><small>' + esc(wo) + '</small>');
       b.onclick = function () { if (!mo) { useExample(e); return; } b.classList.add('laedt'); mosaikLaden().then(function (m) { b.classList.remove('laedt'); m.beispiel(e.id); }, function () { b.classList.remove('laedt'); }); }; spur.appendChild(b);
     }); });
     var stop = matchMedia('(prefers-reduced-motion:reduce)').matches, hold = 0, last = 0, pos = 0, knopf = $('#bandstopp');
@@ -146,14 +148,15 @@
   var BILDER = [['Produkt öffnen', 'Tipp auf „Produkt“. Leinwand, Poster, Acrylglas, Metall oder Shirt stehen zur Wahl.', 'Hand tippt auf die Kachel Poster', 'produkt'], ['Format und Hintergrund', 'Jede Zeile klappt auf und wieder zu. Rechts steht, was gerade gewählt ist.', 'Hand tippt auf die Zeile Hintergrund', 'produkt'], ['Namen eintippen', 'Ein Name genügt. Schriftart, Schriftgröße und Schriftfarbe stehen in jeder Zeile.', 'Hand tippt in das Namensfeld', 'namen'], ['Kontur wählen', 'Erst das Thema, dann das Motiv. Mit den Pfeilen blätterst Du weiter.', 'Hand tippt auf den Pfeil neben den Themen', 'kontur'], ['Eigenes Foto', 'Foto hochladen, die Silhouette entsteht von selbst.', 'Aus einem Foto wird eine Silhouette', 'kontur'], ['Farben', '60 fertige Farben aus Epochen, Kunst und Musik. Darunter mischst Du selbst.', 'Hand tippt auf eine Farbvorlage', 'farben'], ['Anordnung', 'Klar, Kontur oder Dicht. Die Schrift läuft horizontal, vertikal oder in beide Richtungen.', 'Hand tippt auf die Anordnung Dicht', 'anordnung'], ['Original bestellen', 'Haken setzen, bestellen, bezahlen. Dateien und Rechnung kommen per Mail.', 'Hand tippt auf Original bestellen', 'datei']];
   var BILDERM = [['Produkt wählen', 'Leinwand, Poster, Acrylglas, Metall oder Shirt. Darunter Format, Hintergrund und Raum.', 'Hand tippt auf eine Produktkachel', 'produkt'], ['Hauptbild hochladen', 'Am besten ein klares Motiv mit kräftigen Farben, zum Beispiel ein Gesicht.', 'Hand tippt auf Hauptbild auswählen', 'haupt'], ['Außenform', 'Rechteck, Herz, Stern oder eine Zahl. Das Mosaik füllt die Form.', 'Hand tippt auf das Herz', 'haupt'], ['Viele Fotos dazu', 'Mindestens 30, besser 100 und mehr. Mit dem Stern kommen Lieblingsfotos öfter vor.', 'Hand tippt auf Fotos hinzufügen', 'fotos'], ['Kacheln', 'Dreizehn Arten, von Quadrat bis Puzzle. Größe, Fugen und Ecken stellst Du ein.', 'Hand tippt auf die Wabe', 'kacheln'], ['Farben', 'Natürlich lässt die Fotos, wie sie sind. Deutlich macht das große Bild klarer.', 'Hand tippt auf Ausgewogen', 'farben'], ['Ganz nah heran', 'Mit dem Mausrad oder zwei Fingern zoomst Du. Ein Tipp auf ein Foto tauscht es aus.', 'Hand tippt auf ein einzelnes Foto', 'kacheln'], ['Original bestellen', 'Haken setzen, bestellen, bezahlen. Dateien und Rechnung kommen per Mail.', 'Hand tippt auf Original bestellen', 'datei']];
   function anleitung() {
-    [[BILDER, 'img/anleitung/', 'wortwolke'], [BILDERM, 'img/mosaik/anleitung/', 'mosaik']].forEach(function (q) { $$('[data-bilder=' + q[2] + ']').forEach(function (o) { o.innerHTML = q[0].map(function (b, i) { return '<li data-nr="' + (i + 1) + '" data-s="' + b[3] + '"><img src="' + q[1] + (EN ? 'en-' : '') + (i + 1) + '.webp" alt="' + esc(b[2]) + '" loading="lazy" width="760" height="760"><h4><b>' + (i + 1) + '</b><span>' + b[0] + '</span></h4><p>' + b[1] + '</p></li>'; }).join(''); }); });
+    [[BILDER, 'img/anleitung/', 'wortwolke'], [BILDERM, 'img/mosaik/anleitung/', 'mosaik']].forEach(function (q) { $$('[data-bilder=' + q[2] + ']').forEach(function (o) { o.innerHTML = q[0].map(function (b, i) { return '<li data-nr="' + (i + 1) + '" data-s="' + b[3] + '"><img src="' + q[1] + (EN ? LG + '-' : '') + (i + 1) + '.webp" alt="' + esc(b[2]) + '" loading="lazy" width="760" height="760"><h4><b>' + (i + 1) + '</b><span>' + b[0] + '</span></h4><p>' + b[1] + '</p></li>'; }).join(''); }); });
     $$('[data-film]').forEach(function (k) {
-      var art = matchMedia('(max-width:700px)').matches ? 'hoch' : 'quer'; k.classList.add(art); k.innerHTML = '<video playsinline preload="none" poster="video/trailer-' + art + (EN ? '-en' : '') + '.webp" aria-label="Film: NameYourFrame in 56 Sekunden"></video><button type="button" class="filmstart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Film, 56 Sekunden</span></button>'; var v = $('video', k), b = $('button', k);
-      b.onclick = function () { if (!v.src) v.src = 'video/trailer-' + art + (EN ? '-en' : '') + '.mp4'; b.hidden = true; v.controls = true; $$('video').forEach(function (o) { if (o !== v) o.pause(); }); var p = v.play(); if (p) p.catch(function () { b.hidden = false; }); }; v.addEventListener('ended', function () { v.controls = false; b.hidden = false; $('span', b).textContent = 'Noch einmal'; v.load(); });
+      var art = matchMedia('(max-width:700px)').matches ? 'hoch' : 'quer'; k.classList.add(art); k.innerHTML = '<video playsinline preload="none" poster="video/trailer-' + art + ORT + '.webp" aria-label="Film: NameYourFrame in 56 Sekunden"></video><button type="button" class="filmstart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Film, 56 Sekunden</span></button>'; var v = $('video', k), b = $('button', k);
+      b.onclick = function () { if (!v.src) v.src = 'video/trailer-' + art + ORT + '.mp4'; b.hidden = true; v.controls = true; $$('video').forEach(function (o) { if (o !== v) o.pause(); }); var p = v.play(); if (p) p.catch(function () { b.hidden = false; }); }; v.addEventListener('ended', function () { v.controls = false; b.hidden = false; $('span', b).textContent = 'Noch einmal'; v.load(); });
     });
     var d = $('#anleitung'); function art(n) { $$('[data-bilder]', d).forEach(function (o) { o.hidden = o.dataset.bilder !== n; }); $$('[data-art]', d).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.art === n)); }); } $$('[data-art]', d).forEach(function (b) { b.onclick = function () { art(b.dataset.art); }; });
     $$('[data-anleitung]').forEach(function (b) { b.onclick = function () { var mo = wo === 'mosaik', nr = wo === 'studio' ? S.step : mo && mosaik ? mosaik.schritt() : ''; art(mo ? 'mosaik' : 'wortwolke'); $$('[data-nr]', d).forEach(function (l) { l.classList.toggle('hier', l.dataset.s === nr && (l.parentNode.dataset.bilder === 'mosaik') === mo); }); d.showModal(); $('.ainhalt', d).scrollTop = 0; $('#at').focus(); }; }); $('#anleitungzu').onclick = function () { d.close(); }; d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); d.addEventListener('close', function () { $('video', d).pause(); });
-    $('#filmnochmal').onclick = function () { go('start'); window.scrollTo({ top: 0, behavior: 'instant' }); if (window.Startfilm) Startfilm.spiel(true); };
+    /* Der Startfilm wird erst geladen, wenn ihn jemand sehen will */
+    $$('[data-startfilm]').forEach(function (b) { b.onclick = function () { function los() { go('start'); window.scrollTo({ top: 0, behavior: 'instant' }); Startfilm.spiel(true); } if (window.Startfilm) return los(); var s = document.createElement('script'); s.src = 'js/startfilm.js?v=37'; s.onload = los; document.body.appendChild(s); }; });
   }
   function resetForm() { S.grow = 0; S.stretch = 1; S.tilt = 0; S.flip = false; }
   function pickShape(id) { S.shape = id; S.custom = null; S.fotoInForm = false; S.fw = true; S.liste = ''; var s = SHAPES.get(id); if (s.wort) { S.wt = s.wort.t; S.wf = s.wort.f; S.wb = s.wort.b; } return loadShape().then(function (s) { if (s.disc) S.variant = 'rille'; else if (s.wort) { S.variant = 'kontur'; S.va = 1; } else if (S.variant === 'rille' || S.va) { S.variant = 'klar'; S.va = 0; } suitProduct(); autoPrint(); return s; }); }
@@ -173,9 +176,9 @@
   var KASSE = window.Kasse || null; try { delete window.Kasse; } catch (e) {}
   var VIEWS = ['start', 'studio', 'mosaik', 'nutzungsbedingungen', 'ki', 'impressum', 'datenschutz'], wo = 'start';
   /* Das Programm für das Mosaik kommt erst, wenn es gebraucht wird */
-  var mosaik = null, mosaikP = null, FASSUNG = '?v=36';
+  var mosaik = null, mosaikP = null, FASSUNG = '?v=37';
   function mosaikLaden() {
-    if (mosaikP) return mosaikP; mosaikP = ['mosaik'].concat(EN ? ['mosaik-en'] : [], ['mosaik-app']).reduce(function (p, n) { return p.then(function () { return new Promise(function (ok, nein) { var s = document.createElement('script'); s.src = 'js/' + n + '.js' + FASSUNG; s.onload = ok; s.onerror = function () { nein(new Error('Das Mosaik lässt sich gerade nicht laden. Prüf Deine Verbindung und lade die Seite neu.')); }; document.head.appendChild(s); }); }); }, Promise.resolve()).then(function () { var an = window.MosaikStart; delete window.MosaikStart; mosaik = an({ go: go, kasse: KASSE, zaehlen: zaehlen, da: function () { return wo === 'mosaik'; } }); return mosaik; }); mosaikP.catch(function () { mosaikP = null; }); return mosaikP;
+    if (mosaikP) return mosaikP; mosaikP = ['mosaik'].concat(EN ? ['mosaik-' + LG] : [], ['mosaik-app']).reduce(function (p, n) { return p.then(function () { return new Promise(function (ok, nein) { var s = document.createElement('script'); s.src = 'js/' + n + '.js' + FASSUNG; s.onload = ok; s.onerror = function () { nein(new Error('Das Mosaik lässt sich gerade nicht laden. Prüf Deine Verbindung und lade die Seite neu.')); }; document.head.appendChild(s); }); }); }, Promise.resolve()).then(function () { var an = window.MosaikStart; delete window.MosaikStart; mosaik = an({ go: go, kasse: KASSE, zaehlen: zaehlen, da: function () { return wo === 'mosaik'; } }); return mosaik; }); mosaikP.catch(function () { mosaikP = null; }); return mosaikP;
   }
   function show(v) { wo = v; VIEWS.forEach(function (n) { document.getElementById((n === 'mosaik' ? 'm-ansicht-studio' : 'ansicht-' + n)).hidden = n !== v; }); [document.body, document.documentElement].forEach(function (d) { d.classList.toggle('im-studio', v === 'studio' || v === 'mosaik'); d.classList.toggle('im-start', v === 'start'); d.classList.remove('vollbild'); }); }
   function route() {
@@ -189,7 +192,7 @@
   /* Beim Wechsel der Sprache bleibt die Stelle erhalten, der Entwurf ohnehin */
   $$('[data-sprache]').forEach(function (a) { a.addEventListener('click', function (e) { if (a.hasAttribute('aria-current')) { e.preventDefault(); return; } sichern(); e.preventDefault(); location.href = a.getAttribute('href') + (document.documentElement.classList.contains('handy') ? '?direkt&handy' : '?direkt') + location.hash; }); });
   /* Am Desktop: dieselbe Seite im Handyrahmen, der Entwurf bleibt derselbe */
-  $('#handyansicht').addEventListener('click', function (e) { e.preventDefault(); sichern(); location.href = 'handy.html' + (document.documentElement.lang === 'en' ? '?en' : '') + location.hash; });
+  $('#handyansicht').addEventListener('click', function (e) { e.preventDefault(); sichern(); location.href = 'handy.html?' + LG + location.hash; });
   function openStudio(n) { sync(); go('studio-' + n); }
   document.addEventListener('click', function (e) { var a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); } });
   window.addEventListener('hashchange', route);
@@ -439,7 +442,7 @@
   }
   /* Anzeige einer Zeile aus ihrem Namen aufbauen */
   function zeile(w) {
-    var li = rowOf(w); if (!li) return; var i = S.words.indexOf(w), n = i + 1, inp = $('input[type=text]', li), f = farbe(w), leer = !w.t.trim(); li.classList.toggle('leer', leer); li.dataset.p = w.p; $('.nr', li).textContent = n; if (document.activeElement !== inp && inp.value !== w.t) inp.value = w.t; inp.placeholder = i ? 'Weiterer Name' : BEISPIEL; inp.setAttribute('aria-label', 'Name ' + n); inp.style.fontFamily = FAMILIE[schrift(w)]; zeigeSchrift(schrift(w));
+    var li = rowOf(w); if (!li) return; var i = S.words.indexOf(w), n = i + 1, inp = $('input[type=text]', li), f = farbe(w), leer = !w.t.trim(); li.classList.toggle('leer', leer); li.dataset.p = w.p; $('.nr', li).textContent = n; if (document.activeElement !== inp && inp.value !== w.t) inp.value = w.t; inp.placeholder = i ? T('Weiterer Name') : T('Zum Beispiel Emma'); inp.setAttribute('aria-label', 'Name ' + n); inp.style.fontFamily = FAMILIE[schrift(w)]; zeigeSchrift(schrift(w));
     li.style.setProperty('--f', f); $$('.nk', li).forEach(function (b, q) { b.setAttribute('aria-label', TEILE[q][1] + ' von Name ' + n); }); $('.nk i', li).style.fontFamily = FAMILIE[schrift(w)]; $$('.nk b', li).forEach(function (b, q) { b.classList.toggle('an', 3 - q === w.p); });
     $('.minus', li).setAttribute('aria-label', 'Feld ' + n + ' löschen'); $('.minus', li).disabled = S.words.length <= 1;
   }
@@ -517,7 +520,7 @@
   }
   function tippeAufBild(wx, wy, cx, cy) {
     if (R.view !== 'motiv') { if (isCloth()) teilKarte('gcolor', cx, cy); else karteZu(); return; } var t = treffer(wx, wy); if (!t) return;
-    if (t.art === 'name') { var l = own(), v = l.length ? null : vorschlag(), w = S.words.filter(function (q, i) { return (l.length ? q.t.trim().replace(/\s+/g, ' ') : v[i % v.length]) === t.w.raw; })[0]; if (w) { stage.marke(t.rahmen); nameKarte(w, null, cx, cy); } else karteZu(); return; } stage.marke(null); teilKarte(t.art, cx, cy);
+    if (t.art === 'name') { var l = own(), v = l.length ? null : vorschlag(), w = v ? S.words[0] : S.words.filter(function (q) { return q.t.trim().replace(/\s+/g, ' ') === t.w.raw; })[0]; if (w) { stage.marke(t.rahmen); nameKarte(w, null, cx, cy); } else karteZu(); return; } stage.marke(null); teilKarte(t.art, cx, cy);
   }
   function vollbild(an) { var d = document.documentElement; if (d.classList.contains('vollbild') === an) return; d.classList.toggle('vollbild', an); if (!an && !breit.matches) redraw(false); var b = $('#vollbild'); b.setAttribute('aria-pressed', String(an)); b.setAttribute('aria-label', an ? 'Vorschau wieder klein' : 'Vorschau groß zeigen'); leiste(); }
   $('#vollbild').onclick = function () { vollbild(!document.documentElement.classList.contains('vollbild')); };

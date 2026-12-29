@@ -1,18 +1,35 @@
-# NameYourFrame: Suchmaschinen sind willkommen. Text und Data Mining sowie KI-Training sind nach Paragraf 44b Absatz 3 UrhG vorbehalten.
-User-agent: GPTBot
-User-agent: ChatGPT-User
+# NameYourFrame
+# Suchmaschinen und KI-Assistenten, die Antworten mit Quellenangabe geben, sind willkommen.
+# KI-Training sowie Text und Data Mining bleiben nach Paragraf 44b Absatz 3 UrhG vorbehalten.
+
+# KI-Suche und Abrufe im Auftrag von Nutzern: erlaubt
 User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+Allow: /
+Disallow: /formen/
+
+# Google-Extended steuert neben dem Training auch, ob Gemini die Seite als Quelle nennen darf: erlaubt
+User-agent: Google-Extended
+Allow: /
+Disallow: /formen/
+
+# KI-Training: nicht erlaubt
+User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: anthropic-ai
 User-agent: Claude-Web
-User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: CCBot
 User-agent: Bytespider
 User-agent: Amazonbot
 User-agent: meta-externalagent
 User-agent: FacebookBot
-User-agent: PerplexityBot
 User-agent: cohere-ai
 User-agent: Diffbot
 User-agent: ImagesiftBot
@@ -23,5 +40,5 @@ Disallow: /
 User-agent: *
 Allow: /
 Disallow: /formen/
-Disallow: /img/band/
-Disallow: /img/mosaik/
+
+Sitemap: https://nameyourframe.github.io/sitemap.xml

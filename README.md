@@ -4,7 +4,15 @@ Zwei Funktionen auf einer Seite: Die **Wortwolke** setzt Namen und Begriffe dich
 
 ## Impressum, Datenschutz und Nutzungsbedingungen
 
-Alle Texte stehen in `index.html` (englisch in `en.html`, verbindlich ist die deutsche Fassung), dazu die KI-Hinweise (`#ki`). Vor dem Speichern muss der Haken zu den Nutzungsbedingungen gesetzt sein. Er wird nicht gespeichert. Vor dem ersten eigenen Bild fragt der Dialog `#rechte`, ob es verwendet werden darf. Die Bestätigung gilt bis zum Neuladen und wird nicht gespeichert. Bei einem Umzug auf einen anderen Webspace muss der Abschnitt „Aufruf der Seite“ im Datenschutz angepasst werden.
+Alle Texte stehen in `de.html` (Englisch in `index.html`, Spanisch in `es.html`, Französisch in `fr.html`, verbindlich ist die deutsche Fassung), dazu die KI-Hinweise (`#ki`). Vor dem Speichern muss der Haken zu den Nutzungsbedingungen gesetzt sein. Er wird nicht gespeichert. Vor dem ersten eigenen Bild fragt der Dialog `#rechte`, ob es verwendet werden darf. Die Bestätigung gilt bis zum Neuladen und wird nicht gespeichert. Bei einem Umzug auf einen anderen Webspace muss der Abschnitt „Aufruf der Seite“ im Datenschutz angepasst werden.
+
+## Sprachen und Themenseiten
+
+- Startsprache ist Englisch (`index.html`). Dazu `de.html`, `es.html`, `fr.html`. `en.html` leitet auf die Startseite um.
+- Die Programme schreiben deutsche Texte. `js/en.js`, `js/es.js`, `js/fr.js` und `js/mosaik-*.js` übersetzen sie auf der Seite.
+- Zehn Themenseiten je Sprache liegen in eigenen Ordnern, zum Beispiel `hochzeitsgeschenk-mit-namen/`.
+- `sitemap.xml`, `robots.txt`, `llms.txt` und die strukturierten Daten entstehen im selben Lauf wie die Seiten.
+- KI-Suchdienste dürfen die Seite lesen und zitieren. KI-Training bleibt gesperrt.
 
 ## Zählung einschalten
 
@@ -37,7 +45,7 @@ und `http://localhost:8000` öffnen.
 | Datei | Aufgabe |
 | --- | --- |
 | `index.html` | Startseite, beide Studios (`#studio` Wortwolke, `#mosaik` Mosaik), Impressum, Datenschutz |
-| `en.html`, `js/en.js` | englische Fassung: gleicher Aufbau, alle Texte übersetzt |
+| `de.html`, `es.html`, `fr.html`, `js/xx.js`, `js/mosaik-xx.js` | Fassungen in Deutsch, Spanisch und Französisch: gleicher Aufbau, alle Texte übersetzt |
 | `css/style.css` | Gestaltung der Seite |
 | `css/studio.css` | Gestaltung des Studios: Kategorien, Namensliste, Karte zum angetippten Teil |
 | `formen/*.json` | 392 Silhouetten, nach Themen getrennt |
@@ -87,7 +95,7 @@ Augen, Nase, Mund und Ohren von Menschen findet das Modell in `ki/gesicht.bin` (
 
 ## Englische Fassung
 
-`en.html` ist eine übersetzte Kopie von `index.html`, `js/en.js` übersetzt alles, was das Programm selbst anzeigt. Wer in `index.html` etwas ändert, trägt es auch in `en.html` ein. Der Umschalter DE und EN behält die Stelle und den Entwurf.
+Alle vier Startseiten entstehen aus einer deutschen Vorlage. `js/en.js`, `js/es.js` und `js/fr.js` übersetzen, was das Programm selbst anzeigt. Die Flaggen im Kopf wechseln die Sprache, Stelle und Entwurf bleiben erhalten.
 
 Die Formate stehen als `FORMATE` in `js/app.js`, getrennt nach Poster, Leinwand sowie Acrylglas und Metall. Ein Format wird hoch eingetragen, quer entsteht durch Tauschen.
 
@@ -112,4 +120,4 @@ Die Formate stehen als `FORMATE` in `js/app.js`, getrennt nach Poster, Leinwand 
 
 Eine neue Silhouette kommt als Eintrag in die passende Datei unter `formen` und in `js/formen.js`, eine neue Namensliste in `js/ideen.js`.
 
-Nach einer Änderung an `js` oder `css` die Zahl hinter `?v=` in `index.html`, `js/core.js`, `js/shapes.js` und `js/eigen.js` erhöhen, damit Browser nicht alte und neue Dateien mischen.
+Nach einer Änderung an `js` oder `css` die Zahl hinter `?v=` in allen HTML-Seiten und in `js` erhöhen, damit Browser nicht alte und neue Dateien mischen.

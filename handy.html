@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow,noai,noimageai">
 <meta name="theme-color" content="#ffcf1a">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=36">
+<link rel="stylesheet" href="css/style.css?v=37">
 <style>
 body{background:var(--gelb);min-height:100dvh;margin:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:40px;padding:20px clamp(16px,4vw,48px);box-sizing:border-box}
 .links{justify-self:end;text-align:right}.links h1{font-size:clamp(1.6rem,2.6vw,2.6rem);margin:0 0 20px}.links .marke{display:inline-flex;margin-bottom:26px}
@@ -22,11 +22,10 @@ body{background:var(--gelb);min-height:100dvh;margin:0;display:grid;grid-templat
 <div class="telefon"><div><iframe title="NameYourFrame auf dem Smartphone"></iframe></div></div>
 <script>
 (function () {
-  var d = document, EN = /[?&]en/.test(location.search), f = d.querySelector('iframe'), z = d.getElementById('zurueck'), t = d.querySelector('.telefon');
-  if (EN) { d.documentElement.lang = 'en'; d.title = 'NameYourFrame: phone view'; d.querySelector('h1').textContent = 'Phone view'; z.textContent = 'Back to desktop view'; f.title = 'NameYourFrame on a smartphone'; }
-  f.src = (EN ? 'en.html' : 'index.html') + '?handy' + (location.hash || '#start');
+  var d = document, T = { de: ['de.html', 'NameYourFrame: Handy-Ansicht', 'Handy-Ansicht', 'Zur Desktop-Ansicht', 'NameYourFrame auf dem Smartphone'], en: ['./', 'NameYourFrame: phone view', 'Phone view', 'Back to desktop view', 'NameYourFrame on a smartphone'], es: ['es.html', 'NameYourFrame: vista móvil', 'Vista móvil', 'Volver a la vista de escritorio', 'NameYourFrame en el móvil'], fr: ['fr.html', 'NameYourFrame : vue mobile', 'Vue mobile', 'Retour à la vue ordinateur', 'NameYourFrame sur un smartphone'] }, l = (location.search.match(/[?&](de|en|es|fr)\b/) || [0, 'en'])[1], q = T[l], f = d.querySelector('iframe'), z = d.getElementById('zurueck'), t = d.querySelector('.telefon');
+  d.documentElement.lang = l; d.title = q[1]; d.querySelector('h1').textContent = q[2]; z.textContent = q[3]; f.title = q[4]; z.href = d.querySelector('.marke').href = q[0] + '?direkt#start'; f.src = q[0] + '?handy' + (location.hash || '#start');
   function mass() { t.style.setProperty('--k', Math.min(1, (window.innerHeight - 40) / 876, (window.innerWidth - 32) / 422).toFixed(3)); } mass(); window.addEventListener('resize', mass);
-  z.onclick = function (e) { var l = null; try { l = f.contentWindow.location; } catch (x) {} if (!l) return; e.preventDefault(); location.href = (/en\.html$/.test(l.pathname) ? 'en.html' : './') + '?direkt' + (l.hash || '#start'); };
+  z.onclick = function (e) { var l = null; try { l = f.contentWindow.location; } catch (x) {} if (!l) return; e.preventDefault(); location.href = ((l.pathname.match(/(de|es|fr)\.html$/) || [''])[0] || './') + '?direkt' + (l.hash || '#start'); };
 })();
 </script>
 </body>

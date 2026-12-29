@@ -1,0 +1,31 @@
+/* Einstiegsseiten */
+.seite h1{display:block;font:400 clamp(1.9rem,4.6vw,3.5rem)/1.08 Dela,system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 .5em;text-wrap:balance}
+.seite h2{font:400 clamp(1.35rem,2.3vw,1.9rem)/1.15 Dela,system-ui,sans-serif;margin:0 0 .7em}.seite h2.ab{margin-top:1.4em}
+.held{background:var(--gelb);padding:clamp(22px,4vw,56px) clamp(16px,4vw,48px) clamp(34px,5vw,68px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,4vw,60px);align-items:center}
+.lead{font-size:clamp(1.08rem,1.4vw,1.3rem);line-height:1.45;margin:0 0 1.3em;max-width:34em}
+.los{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}.los .knopf{flex:none}.los.unten{margin-top:28px}.frei{font-size:.98rem}
+.seite figure{margin:0}.seite figure img{display:block;width:100%;height:auto;border:3px solid var(--tinte);background:#fff}.held figure img{border:0}
+.seite figcaption{font-size:.88rem;color:var(--grau);margin-top:8px}
+.block{padding:clamp(30px,4vw,60px) clamp(16px,4vw,48px) 0;max-width:1240px;margin:0 auto}.block:last-of-type{padding-bottom:clamp(30px,4vw,60px)}
+.schritte{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.schritte li{counter-increment:s;border:3px solid var(--tinte);padding:18px 18px 20px;background:#fff}
+.schritte li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;background:var(--tinte);color:var(--gelb);font:400 1.15rem/1 Dela,system-ui,sans-serif;margin-bottom:12px}
+.schritte b{display:block;font-size:1.12rem;margin-bottom:4px}
+.zwei{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(22px,4vw,60px);align-items:start}
+.liste{padding-left:1.15em;margin:0}.liste li{margin:.5em 0;max-width:62ch}
+.seite .fragenliste{border-top:3px solid var(--tinte);max-width:900px}
+.mehr{background:var(--tinte);color:#fff;padding:clamp(30px,4vw,56px) clamp(16px,4vw,48px);margin-top:clamp(30px,4vw,60px)}.reihe{display:flex;flex-wrap:wrap;gap:10px;margin:0}.reihe .knopf{flex:none}
+.fuss nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+.sprache{display:inline-flex}.menue .sprache a{display:block;padding:3px;line-height:0;border-radius:var(--kante);text-decoration:none!important}
+.seite details{border-bottom:1px solid var(--linie)}.seite summary{cursor:pointer;list-style:none;position:relative;padding:17px 44px 17px 0;font-weight:700;font-size:1.12rem}.seite summary::-webkit-details-marker{display:none}
+.seite summary::after{content:"";position:absolute;right:8px;top:50%;width:10px;height:10px;border:solid;border-width:0 2.5px 2.5px 0;transform:translateY(-70%) rotate(45deg);transition:transform .2s}.seite details[open]>summary::after{transform:translateY(-20%) rotate(225deg)}
+.seite details p{margin:0;padding:0 0 18px;max-width:68ch}.liste{list-style:square}
+@media (max-width:860px){.held,.zwei{grid-template-columns:1fr}.schritte{grid-template-columns:1fr}.kopf .menue>.knopf{display:none}.los .knopf.riesig{flex:1 1 100%}}
+/* Vier Flaggen in echten Farben */
+.sprache{gap:6px}.sprache img{display:block;width:33px;height:22px;outline:1.5px solid var(--tinte);outline-offset:-1px}.sprache a:not([aria-current]){opacity:1}.menue .sprache a{padding:4px}.sprache [aria-current]{box-shadow:0 0 0 3px var(--tinte)}.sprache a:hover:not([aria-current]){box-shadow:0 0 0 2px var(--tinte)}
+@media (max-width:599px){.sprache{gap:2px}.sprache img{width:27px;height:18px}.menue .sprache a{padding:5px 4px}.kopf .menue{gap:8px}}
+@media (max-width:599px){.im-start .menue [data-anleitung]{display:none}}
+@media (max-width:360px){.sprache img{width:24px;height:16px}.menue .sprache a{padding:4px 3px}}
+/* Hinweis auf die eigene Sprache */
+.sprachhinweis{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;background:var(--tinte);color:#fff;padding:10px 54px 10px 16px;position:relative;font-weight:700}.sprachhinweis a{color:var(--gelb)}@media (max-width:599px){.sprachhinweis{padding-block:12px}.sprachhinweis span{display:none}}.sprachhinweis button{position:absolute;right:6px;top:50%;width:44px;height:44px;margin-top:-22px;border:0;background:none;color:#fff;font:700 1.5rem/1 Figtree,sans-serif;cursor:pointer}
+@media (max-width:860px){.held figure img{aspect-ratio:4/3;object-fit:cover}.held{gap:16px;padding-bottom:22px}}
