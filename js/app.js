@@ -158,7 +158,7 @@
     var d = $('#anleitung'); function art(n) { $$('[data-bilder]', d).forEach(function (o) { o.hidden = o.dataset.bilder !== n; }); $$('[data-art]', d).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.art === n)); }); } $$('[data-art]', d).forEach(function (b) { b.onclick = function () { art(b.dataset.art); }; });
     $$('[data-anleitung]').forEach(function (b) { b.onclick = function () { var mo = wo === 'mosaik', nr = wo === 'studio' ? S.step : mo && mosaik ? mosaik.schritt() : ''; art(mo ? 'mosaik' : 'wortwolke'); $$('[data-nr]', d).forEach(function (l) { l.classList.toggle('hier', l.dataset.s === nr && (l.parentNode.dataset.bilder === 'mosaik') === mo); }); d.showModal(); $('.ainhalt', d).scrollTop = 0; $('#at').focus(); }; }); $('#anleitungzu').onclick = function () { d.close(); }; d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); d.addEventListener('close', function () { $('video', d).pause(); });
     /* Der Startfilm wird erst geladen, wenn ihn jemand sehen will */
-    $$('[data-startfilm]').forEach(function (b) { b.onclick = function () { function los() { go('start'); window.scrollTo({ top: 0, behavior: 'instant' }); Startfilm.spiel(true); } if (window.Startfilm) return los(); var s = document.createElement('script'); s.src = 'js/startfilm.js?v=37'; s.onload = los; document.body.appendChild(s); }; });
+    $$('[data-startfilm]').forEach(function (b) { b.onclick = function () { function los() { go('start'); window.scrollTo({ top: 0, behavior: 'instant' }); Startfilm.spiel(true); } if (window.Startfilm) return los(); var s = document.createElement('script'); s.src = 'js/startfilm.js?v=41'; s.onload = los; document.body.appendChild(s); }; });
   }
   function resetForm() { S.grow = 0; S.stretch = 1; S.tilt = 0; S.flip = false; }
   function pickShape(id) { S.shape = id; S.custom = null; S.fotoInForm = false; S.fw = true; S.liste = ''; var s = SHAPES.get(id); if (s.wort) { S.wt = s.wort.t; S.wf = s.wort.f; S.wb = s.wort.b; } return loadShape().then(function (s) { if (s.disc) S.variant = 'rille'; else if (s.wort) { S.variant = 'kontur'; S.va = 1; } else if (S.variant === 'rille' || S.va) { S.variant = 'klar'; S.va = 0; } suitProduct(); autoPrint(); return s; }); }
@@ -178,7 +178,7 @@
   var KASSE = window.Kasse || null; try { delete window.Kasse; } catch (e) {}
   var VIEWS = ['start', 'studio', 'mosaik', 'nutzungsbedingungen', 'ki', 'impressum', 'datenschutz'], wo = 'start';
   /* Das Programm für das Mosaik kommt erst, wenn es gebraucht wird */
-  var mosaik = null, mosaikP = null, FASSUNG = '?v=40';
+  var mosaik = null, mosaikP = null, FASSUNG = '?v=41';
   function mosaikLaden() {
     if (mosaikP) return mosaikP; mosaikP = ['mosaik'].concat(EN ? ['mosaik-' + LG] : [], ['mosaik-app']).reduce(function (p, n) { return p.then(function () { return new Promise(function (ok, nein) { var s = document.createElement('script'); s.src = 'js/' + n + '.js' + FASSUNG; s.onload = ok; s.onerror = function () { nein(new Error('Das Mosaik lässt sich gerade nicht laden. Prüf Deine Verbindung und lade die Seite neu.')); }; document.head.appendChild(s); }); }); }, Promise.resolve()).then(function () { var an = window.MosaikStart; delete window.MosaikStart; mosaik = an({ go: go, kasse: KASSE, zaehlen: zaehlen, da: function () { return wo === 'mosaik'; } }); return mosaik; }); mosaikP.catch(function () { mosaikP = null; }); return mosaikP;
   }
@@ -212,7 +212,7 @@
   function vorschau(an) { R.vor = !!an; $('#studio').classList.toggle('vzu', !R.vor); var b = $('#vorschauknopf'); b.setAttribute('aria-expanded', String(R.vor)); leiste(); if (shape()) { stage.stop(); redraw(false); } }
   /* „Vorschau anzeigen“ und „Vorschau ausblenden“ stehen an derselben Stelle. In der großen Ansicht führt der Knopf dort zurück */
   function leiste() { var g = document.documentElement.classList.contains('vollbild'); $('#vorschautext').textContent = g ? 'Zurück' : R.vor ? 'Vorschau ausblenden' : 'Vorschau anzeigen'; }
-  $('#vorschauknopf').onclick = function () { if (document.documentElement.classList.contains('vollbild')) vollbild(false); else vorschau(!R.vor); };
+  $('#vorschauknopf').onclick = function () { R.vorSelbst = true; if (document.documentElement.classList.contains('vollbild')) vollbild(false); else vorschau(!R.vor); };
   /* Tablet: Platz genug, die Vorschau steht von Anfang an offen */
   var tafel = matchMedia('(min-width:600px) and (max-width:1099px) and (min-height:501px)'); tafel.addEventListener('change', function () { vorschau(tafel.matches); }); if (tafel.matches) setTimeout(function () { vorschau(true); }, 0);
   var miniT; function mini(D) {
@@ -458,7 +458,9 @@
   $('#nameweniger').onclick = function () { var l = S.words.filter(function (w) { return !w.t.trim(); }), w = l[l.length - 1] || S.words[S.words.length - 1]; if (S.words.length > 1) drop(w); };
   /* Handy: beim Tippen bleiben nur Vorschau und Feld auf dem Schirm */
   var schmal = matchMedia('(max-width:860px) and (pointer:coarse)'), tippEnde;
-  function tippAnsicht(an) { document.documentElement.classList.toggle('tippt', an); }
+  function tippAnsicht(an) { var d = document.documentElement, war = d.classList.contains('tippt'); d.classList.toggle('tippt', an); if (war && !an) vorschauEinmal(); }
+  /* Der erste eigene Name steht und die Tastatur ist zu: Die Vorschau geht einmal von selbst auf. Wer sie danach schließt, behält das letzte Wort. */
+  function vorschauEinmal() { if (R.vorSelbst || R.vor || breit.matches || wo !== 'studio' || !own().length) return; R.vorSelbst = true; vorschau(true); }
   /* Tastatur offen? Dann rückt die Fußleiste darüber. Wird sie ohne Verlassen des Feldes geschlossen, kommt alles zurück. */
   var vv = window.visualViewport, hoehe0 = 0, breite0 = 0, tastenAuf = false;
   function tasten() { if (!vv) return; var b = Math.round(vv.width * vv.scale), d = document.documentElement; if (b !== breite0) { breite0 = b; hoehe0 = 0; } hoehe0 = Math.max(hoehe0, vv.height * vv.scale); var u = vv.scale > 1.05 ? 0 : Math.max(0, window.innerHeight - vv.height - vv.offsetTop); var ae = document.activeElement; d.style.setProperty('--tasten', (u > 60 && ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName) ? Math.round(u) : 0) + 'px'); var auf = hoehe0 - vv.height * vv.scale > 130; if (tastenAuf && !auf) tippAnsicht(false); tastenAuf = auf; }

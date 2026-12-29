@@ -92,6 +92,6 @@
     }).catch(function (x) { frei(); msg(t('Die Verbindung ist abgerissen. Hast Du bezahlt, kommen Dateien und Rechnung trotzdem per E-Mail.', 'The connection was lost. If you have paid, files and invoice will still arrive by e-mail.'), true); });
   }
   /* Sobald verkauft wird, steht die Widerrufsfunktion nach § 356a BGB dauerhaft im Fuß jeder Seite */
-  if (SERVER) { var nav = document.querySelector('.fuss nav'), w = document.createElement('a'); w.href = SEITE + '#widerrufen'; w.textContent = t('Vertrag widerrufen', 'Withdraw from contract'); w.className = 'knopf klein rand'; if (nav) nav.insertBefore(w, nav.firstChild); }
+  if (SERVER && !document.querySelector('.fuss a.widerruf')) { var nav = document.querySelector('.fuss nav'), w = document.createElement('a'); w.href = SEITE + '#widerrufen'; w.textContent = t('Vertrag widerrufen', 'Withdraw from contract'); w.className = 'knopf klein rand widerruf'; if (nav) nav.insertBefore(w, nav.firstChild); }
   root.Kasse = { oeffnen: oeffnen, preis: function () { return konfig().then(function (k) { return geld(k.preis); }); } };
 })(window);

@@ -112,7 +112,7 @@ window.MosaikStart = function (H) {
   function vorschau(an) { R.vor = !!an; $('#m-studio').classList.toggle('vzu', !R.vor); var b = $('#m-vorschauknopf'); b.setAttribute('aria-expanded', String(R.vor)); leiste(); if (R.plan) { stage.stop(); redraw(false); } }
   /* „Vorschau anzeigen“ und „Vorschau ausblenden“ stehen an derselben Stelle. In der großen Ansicht führt der Knopf dort zurück */
   function leiste() { var g = document.documentElement.classList.contains('vollbild'); $('#m-vorschautext').textContent = g ? 'Zurück' : R.vor ? 'Vorschau ausblenden' : 'Vorschau anzeigen'; }
-  $('#m-vorschauknopf').onclick = function () { if (document.documentElement.classList.contains('vollbild')) vollbild(false); else vorschau(!R.vor); };
+  $('#m-vorschauknopf').onclick = function () { R.vorSelbst = true; if (document.documentElement.classList.contains('vollbild')) vollbild(false); else vorschau(!R.vor); };
   /* Tablet: Platz genug, die Vorschau steht von Anfang an offen */
   var tafel = matchMedia('(min-width:600px) and (max-width:1099px) and (min-height:501px)'); tafel.addEventListener('change', function () { vorschau(tafel.matches); }); if (tafel.matches) setTimeout(function () { vorschau(true); }, 0);
   var miniT; function mini() {
@@ -400,7 +400,7 @@ window.MosaikStart = function (H) {
 
   /* ================= Mosaik berechnen ================= */
   /* Ein Helfer rechnet schnell für die Vorschau, ein zweiter danach gründlich. Alles bleibt im Browser. */
-  function helfer() { var w = null; try { w = new Worker('js/mosaik-helfer.js?v=37'); } catch (e) {} return w; }
+  function helfer() { var w = null; try { w = new Worker('js/mosaik-helfer.js?v=41'); } catch (e) {} return w; }
   var schnell = helfer(), fein = null, wartet = {}, nr = 0;
   if (schnell) schnell.onmessage = function (e) { var d = e.data, f = wartet[d.nr]; if (!f) return; delete wartet[d.nr]; f(d); };
   function frage(q) { return new Promise(function (ok) { q.nr = ++nr; if (schnell) { wartet[q.nr] = ok; schnell.postMessage(q); } else setTimeout(function () { ok(q.art === 'merkmal' ? { m: Mosaik.merkmal(q.rgba, q.w, q.h, q.ar) } : { plan: Mosaik.plane(q.auftrag) }); }, 0); }); }
@@ -421,7 +421,7 @@ window.MosaikStart = function (H) {
         feinT = setTimeout(function () { fein = helfer(); if (!fein) return; status('Wird noch feiner …'); A.zeit = 4200; fein.onmessage = function (e) { if (job === rechJob && e.data.plan) { nehmen(e.data.plan, F, true); } status(''); feinAus(); }; fein.postMessage({ art: 'plan', nr: 0, auftrag: A }); }, 900); });
     }).catch(function (e) { if (job !== rechJob) return; console.error(e); warten(false); status('Das hat nicht geklappt. Versuche es mit größeren Kacheln oder weniger Fotos.'); R.sig = ''; });
   }
-  function nehmen(P, F, gruendlich) { var erst = !R.plan || R.neu; R.plan = P; R.planFotos = F; R.fein = gruendlich; R.stand = (R.stand || 0) + 1; art = {}; kaesten.k = ''; warten(false); status(''); $('#m-bildflaeche').classList.remove('laedt'); sync(); if (erst && R.view === 'motiv' && !zu() && !Buehne.ruhig() && !gruendlich) { R.neu = false; einfliegen(); } else redraw(gruendlich); }
+  function nehmen(P, F, gruendlich) { var erst = !R.plan || R.neu; /* Handy: Sobald das erste Mosaik aus dem eigenen Hauptbild steht, geht die Vorschau einmal von selbst auf */ if (R.haupt && !R.vorSelbst && !R.vor && !breit.matches && H.da()) { R.vorSelbst = true; vorschau(true); } R.plan = P; R.planFotos = F; R.fein = gruendlich; R.stand = (R.stand || 0) + 1; art = {}; kaesten.k = ''; warten(false); status(''); $('#m-bildflaeche').classList.remove('laedt'); sync(); if (erst && R.view === 'motiv' && !zu() && !Buehne.ruhig() && !gruendlich) { R.neu = false; einfliegen(); } else redraw(gruendlich); }
   function warten(an) { $('#m-warten').hidden = !an; }
   function kreis(w, h) { return { x: S.kx * w, y: S.ky * h, r: S.kr / 100 * Math.min(w, h) }; }
 
