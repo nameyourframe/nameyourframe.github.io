@@ -1,0 +1,39 @@
+# SeatAndCards
+
+> Paste your guest list, pick a style, done: a seating chart poster up to 24 × 36 in, with table numbers and place cards, in two languages if you like. Free preview.
+
+- Paste your guest list: One guest per line, copied from a spreadsheet or your notes. The site seats guests without a table.
+- Choose style and size: Four styles, six colours, A3 to A1 and inch sizes. In two languages if you like.
+- Have it printed: The poster comes from the print shop you choose, the cards from your printer at home.
+
+## Prices
+- Seating chart: €9.90 (Poster as a PDF, up to A1 or 24 × 36 in)
+- Seating chart with cards: €14.90 (Plus table numbers and place cards with cutting marks)
+
+Orders are not open yet. Designing and the preview are free.
+
+## Questions
+
+### What should the guest list look like?
+One guest per line: name; table; meal. Table and meal are optional. The site recognises the separator, so you can copy straight from a spreadsheet.
+
+### How many guests fit?
+With 200 guests on A1 the chart is still easy to read. The site tells you how large the names will be printed.
+
+### By table or alphabetical?
+Both work. With more than about 100 guests, people find themselves faster in alphabetical order.
+
+### Can it be bilingual?
+Yes. Choose a second language and the chart and cards will say “Table 1 · Tisch 1”, for example.
+
+### What if something changes after I buy?
+The plan is that you can regenerate the chart with an updated list for 14 days after buying. The exact rule will be part of the order information once sales start.
+
+### Who can see my guest list?
+Nobody but you. The names are processed only in your browser.
+
+## Languages
+- English: https://nameyourframe.github.io/seatandcards/
+- Deutsch: https://nameyourframe.github.io/seatandcards/de.html
+- Español: https://nameyourframe.github.io/seatandcards/es.html
+- Français: https://nameyourframe.github.io/seatandcards/fr.html

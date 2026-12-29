@@ -6,7 +6,7 @@ Operator: Lars Kober Digitale Medien, Weitefeld, Germany. Languages: English, Ge
 
 ## Facts
 
-- Word cloud in 392 shapes across 14 themes
+- Word cloud in 423 shapes across 14 themes
 - Custom shape from a word or from your own photo
 - Up to 150 names, important names larger
 - Three layouts: Clear, Contour, Dense
@@ -18,11 +18,11 @@ Operator: Lars Kober Digitale Medien, Weitefeld, Germany. Languages: English, Ge
 - No account needed to design
 - Interface in English, German, Spanish and French
 - NameYourFrame delivers print files and does not print or ship products
-- The free draft carries a dart as copy protection; the original file without it costs €5.99 as a word cloud and €9.90 as a photo mosaic, final price (orders open soon)
+- The free draft carries a dart as copy protection; the original file without it costs €5.99 as a word cloud and €9.90 as a photo mosaic, three designs together €12.90 or €21.90, the package for clubs, classes and companies with the right to sell prints €24.90, final prices (orders open soon)
 
 ## Pages (English)
 
-- [NameYourFrame](https://nameyourframe.github.io/): Names as a heart, a guitar or your dog: word cloud in 392 shapes or a photo mosaic from your own photos. Free to design, print-ready as PNG and SVG.
+- [NameYourFrame](https://nameyourframe.github.io/): Names as a heart, a guitar or your dog: word cloud in 423 shapes or a photo mosaic from your own photos. Free to design, print-ready as PNG and SVG.
 - [Wedding word art with everyone’s names](https://nameyourframe.github.io/wedding-word-art/): Wedding word art gift: the couple large, every guest around them, shaped like two hearts, rings or a bridal couple. Free to design, print-ready.
 - [Personalized birthday word art](https://nameyourframe.github.io/birthday-word-art/): Personalized birthday gift: friends and family as a word cloud shaped like the number, a gift or a hobby. For 18, 30, 50 or 80. Free to design.
 - [Family word art with everyone’s names](https://nameyourframe.github.io/family-word-art-with-names/): Family word art: parents, kids, grandparents and pets in one shape, such as a family, a house or a tree of life. Free to design, print-ready.
@@ -42,7 +42,7 @@ Operator: Lars Kober Digitale Medien, Weitefeld, Germany. Languages: English, Ge
 
 ## Seiten (Deutsch)
 
-- [NameYourFrame](https://nameyourframe.github.io/de.html): Namen als Herz, Gitarre oder Dein Hund: Wortwolke in 392 Formen oder Fotomosaik aus eigenen Fotos. Kostenlos gestalten, druckfertig als PNG und SVG.
+- [NameYourFrame](https://nameyourframe.github.io/de.html): Namen als Herz, Gitarre oder Dein Hund: Wortwolke in 423 Formen oder Fotomosaik aus eigenen Fotos. Kostenlos gestalten, druckfertig als PNG und SVG.
 - [Hochzeitsgeschenk mit allen Namen](https://nameyourframe.github.io/hochzeitsgeschenk-mit-namen/): Hochzeitsgeschenk mit Namen: das Brautpaar groß, alle Gäste ringsum, in Form von zwei Herzen, Ringen oder Brautpaar. Kostenlos gestalten, druckfertig.
 - [Persönliches Geburtstagsgeschenk mit Namen](https://nameyourframe.github.io/geburtstagsgeschenk-mit-namen/): Persönliches Geburtstagsgeschenk: Freunde und Familie als Wortwolke in Form der Zahl, als Geschenk oder als Hobby. Für 18, 30, 50 oder 80. Kostenlos gestalten.
 - [Familienbild mit allen Namen](https://nameyourframe.github.io/familienbild-mit-namen/): Familienbild mit Namen: Eltern, Kinder, Großeltern und Haustier in einer Form, als Familie, Haus oder Lebensbaum. Kostenlos gestalten, druckfertig.
@@ -62,7 +62,7 @@ Operator: Lars Kober Digitale Medien, Weitefeld, Germany. Languages: English, Ge
 
 ## Páginas (Español)
 
-- [NameYourFrame](https://nameyourframe.github.io/es.html): Nombres en forma de corazón, guitarra o de tu perro: nube de palabras en 392 formas o mosaico con tus fotos. Diseña gratis, listo para imprimir en PNG y SVG.
+- [NameYourFrame](https://nameyourframe.github.io/es.html): Nombres en forma de corazón, guitarra o de tu perro: nube de palabras en 423 formas o mosaico con tus fotos. Diseña gratis, listo para imprimir en PNG y SVG.
 - [Regalo de boda con todos los nombres](https://nameyourframe.github.io/regalo-de-boda-con-nombres/): Regalo de boda con nombres: los novios en grande y los invitados alrededor, en forma de dos corazones, anillos o pareja de novios. Diseña gratis.
 - [Regalo de cumpleaños personalizado con nombres](https://nameyourframe.github.io/regalo-cumpleanos-con-nombres/): Regalo de cumpleaños personalizado: amigos y familia como nube de palabras con la forma del número o de una afición. Para 18, 30, 50 u 80. Diseña gratis.
 - [Cuadro familiar con todos los nombres](https://nameyourframe.github.io/cuadro-familiar-con-nombres/): Cuadro familiar con nombres: padres, hijos, abuelos y mascota en una forma, como una familia, una casa o un árbol de la vida. Diseña gratis.
@@ -82,7 +82,7 @@ Operator: Lars Kober Digitale Medien, Weitefeld, Germany. Languages: English, Ge
 
 ## Pages (Français)
 
-- [NameYourFrame](https://nameyourframe.github.io/fr.html): Des prénoms en cœur, en guitare ou en forme de votre chien : nuage de mots en 392 formes ou mosaïque de vos photos. Création gratuite, fichiers PNG et SVG.
+- [NameYourFrame](https://nameyourframe.github.io/fr.html): Des prénoms en cœur, en guitare ou en forme de votre chien : nuage de mots en 423 formes ou mosaïque de vos photos. Création gratuite, fichiers PNG et SVG.
 - [Cadeau de mariage avec tous les prénoms](https://nameyourframe.github.io/cadeau-mariage-prenoms/): Cadeau de mariage avec prénoms : les mariés en grand, les invités autour, en forme de deux cœurs, d’alliances ou de couple. Création gratuite, prêt à imprimer.
 - [Cadeau d’anniversaire personnalisé avec prénoms](https://nameyourframe.github.io/cadeau-anniversaire-prenoms/): Cadeau d’anniversaire personnalisé : amis et famille en nuage de mots, en forme du nombre ou d’un loisir. Pour 18, 30, 50 ou 80 ans. Création gratuite.
 - [Tableau de famille avec tous les prénoms](https://nameyourframe.github.io/tableau-famille-prenoms/): Tableau de famille avec prénoms : parents, enfants, grands-parents et animal dans une forme, famille, maison ou arbre de vie. Création gratuite.
@@ -116,7 +116,11 @@ It protects your draft from being copied. Your design is not drawn at all beneat
 
 ### How do I get the original?
 
-You design for free and order only when you like everything. The word cloud costs €5.99, the mosaic €9.90. That is the final price. You pay by PayPal or credit card, for example, and the files are then sent to your e-mail address automatically.
+You design for free and order only when you like everything. The word cloud costs €5.99, the mosaic €9.90. Three designs together cost €12.90 or €21.90. These are final prices. You pay by PayPal or credit card, for example, and the files are then sent to your e-mail address automatically.
+
+### May I sell prints of my design?
+
+Yes, with the “Club, class, company” package for €24.90. It lets you have any number of shirts, posters and other items printed and sell them, for example to members, students or guests. Without this package the design is for you and for giving away. In any case you need the necessary rights to names, crests and photos.
 
 ### What was made with AI?
 

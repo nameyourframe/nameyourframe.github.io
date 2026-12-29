@@ -54,7 +54,7 @@ window.MosaikStart = function (H) {
   var S = defaults(), R = { view: 'motiv', haupt: null, fotos: [], demo: [], plan: null, sig: '', fein: false, img2: null };
   try {
     var tab = null, fest0 = null; try { tab = sessionStorage.getItem(NAME); } catch (e) {} try { fest0 = localStorage.getItem(NAME); } catch (e) {} var old = JSON.parse(tab || fest0 || 'null'); if (old && fest0) old.merken = true; if (old && old.kachel && old.kFix === undefined) old.kFix = old.kachel !== 25;
-    if (old && old.v === 1) for (var k0 in S) if (old[k0] !== undefined && typeof old[k0] === typeof S[k0]) S[k0] = old[k0]; if (S.out === 'bild') S.out = 'farbe';
+    if (old && old.v === 1) for (var k0 in S) if (old[k0] !== undefined && typeof old[k0] === typeof S[k0]) S[k0] = old[k0]; if (S.out === 'bild') S.out = 'farbe'; S.margin = 0;
   } catch (e) { S = defaults(); }
   if (ALLE.indexOf(S.step) < 0) S.step = 'produkt';
   var saveT; function save() { clearTimeout(saveT); saveT = setTimeout(sichern, 400); }
@@ -188,11 +188,11 @@ window.MosaikStart = function (H) {
   function setProduct(p) {
     var alt = S.product, warStoff = isCloth(); S.product = p; if (alt === p) return; if (isCloth()) { S.side = 'vorn'; if (!warStoff) { S.wandOut = S.out; S.out = 'ohne'; if (!S.sizeFix) S.size = Scene.natural[S.who][S.build]; S.kachel = Math.min(S.kachel, 14); } } else if (warStoff) { if (S.wandOut) S.out = S.wandOut; if (S.kachel < 18) S.kachel = 20; } autoPrint();
   }
-  /* Formate als Auswahlliste, dazu hoch oder quer. Eigene Maße nur auf Wunsch */
+  /* Formate als Auswahlliste, dazu hoch oder quer. Eigene Maße stehen immer daneben, dann zeigt die Liste „Benutzerdefiniert“ */
   function formats() {
     if (isCloth()) return; var w = $('#m-formatwahl'), quer = S.wcm > S.hcm, lo = Math.min(S.wcm, S.hcm), hi = Math.max(S.wcm, S.hcm), k = S.product + quer; function mass(q) { return quer ? de(q.h) + ' × ' + de(q.b) : de(q.b) + ' × ' + de(q.h); }
-    if (w._k !== k) { w._k = k; w.innerHTML = ''; formatliste(S.product).forEach(function (g) { var o = el('optgroup'); o.label = g[0]; g[1].forEach(function (q) { var p = el('option'); p.value = q.b + 'x' + q.h; p.textContent = mass(q) + ' cm' + (q.n ? ', ' + q.n : ''); o.appendChild(p); }); w.appendChild(o); }); var e = el('option'); e.value = 'eigen'; e.textContent = 'Eigenes Format'; w.insertBefore(e, w.firstChild); }
-    var v = lo + 'x' + hi, da = $$('option', w).some(function (o) { return o.value === v; }), eigen = !da || R.eigenmass; w.value = eigen ? 'eigen' : v; $('#m-eigenmass').hidden = !eigen; $('#m-lage').hidden = lo === hi; $$('#m-lage input').forEach(function (i) { i.checked = (i.value === 'quer') === quer; });
+    if (w._k !== k) { w._k = k; w.innerHTML = ''; formatliste(S.product).forEach(function (g) { var o = el('optgroup'); o.label = g[0]; g[1].forEach(function (q) { var p = el('option'); p.value = q.b + 'x' + q.h; p.textContent = mass(q) + ' cm' + (q.n ? ', ' + q.n : ''); o.appendChild(p); }); w.appendChild(o); }); var e = el('option'); e.value = 'eigen'; e.textContent = 'Benutzerdefiniert'; w.insertBefore(e, w.firstChild); }
+    var v = lo + 'x' + hi, da = $$('option', w).some(function (o) { return o.value === v; }), eigen = !da || R.eigenmass; w.value = eigen ? 'eigen' : v; $('#m-lage').hidden = lo === hi; $$('#m-lage input').forEach(function (i) { i.checked = (i.value === 'quer') === quer; });
   }
   $('#m-formatwahl').onchange = function () { if (this.value === 'eigen') { R.eigenmass = true; sync(); $('#m-eigenmass input').focus({ preventScroll: true }); return; } R.eigenmass = false; var q = this.value.split('x').map(Number), quer = S.wcm > S.hcm; S.wcm = quer ? q[1] : q[0]; S.hcm = quer ? q[0] : q[1]; R.view = 'szene'; changed(); };
   $('#m-lage').onchange = function (e) { var quer = e.target.value === 'quer'; S.lagefest = true; if (quer !== S.wcm > S.hcm) { var t = S.wcm; S.wcm = S.hcm; S.hcm = t; } R.view = 'szene'; changed(); };
@@ -400,7 +400,7 @@ window.MosaikStart = function (H) {
 
   /* ================= Mosaik berechnen ================= */
   /* Ein Helfer rechnet schnell für die Vorschau, ein zweiter danach gründlich. Alles bleibt im Browser. */
-  function helfer() { var w = null; try { w = new Worker('js/mosaik-helfer.js?v=41'); } catch (e) {} return w; }
+  function helfer() { var w = null; try { w = new Worker('js/mosaik-helfer.js?v=42'); } catch (e) {} return w; }
   var schnell = helfer(), fein = null, wartet = {}, nr = 0;
   if (schnell) schnell.onmessage = function (e) { var d = e.data, f = wartet[d.nr]; if (!f) return; delete wartet[d.nr]; f(d); };
   function frage(q) { return new Promise(function (ok) { q.nr = ++nr; if (schnell) { wartet[q.nr] = ok; schnell.postMessage(q); } else setTimeout(function () { ok(q.art === 'merkmal' ? { m: Mosaik.merkmal(q.rgba, q.w, q.h, q.ar) } : { plan: Mosaik.plane(q.auftrag) }); }, 0); }); }
@@ -524,9 +524,9 @@ window.MosaikStart = function (H) {
   })();
   /* Mosaik als Vektorgrafik: Jedes Foto liegt einmal darin, die Kacheln verweisen darauf. Daraus rechnet der Bestellserver die PNG-Dateien. */
   /* liefert { svg, hintergrund: { kopf, bild } }: das freigestellte Mosaik und dazu Rahmen und Fläche der Fassung mit Hintergrund */
-  function svgText() {
+  function svgText(platz) {
     var P = R.plan, F = R.planFotos, L = layout(), W = P.breite, H = P.hoehe, cl = isCloth(), da = {}, max = 0, i, f2 = function (v) { return +v.toFixed(2); }; for (i = 0; i < P.n; i++) { da[P.foto[i]] = Math.max(da[P.foto[i]] || 0, Math.max(P.w[i] / P.sw[i], P.h[i] / P.sh[i]) * (P.rf || 1)); max = Math.max(max, da[P.foto[i]]); }
-    var ids = Object.keys(da), B = {}, j = 0, bytes = 0, budget = 26e6 / ids.length;
+    var ids = Object.keys(da), B = {}, j = 0, bytes = 0, budget = (platz || 26e6) / ids.length;
     function holen() { if (j >= ids.length) return Promise.resolve(); var id = ids[j++], o = F[id], px = Math.min(1600, Math.ceil(da[id] / 25.4 * Math.min(S.dpi, 300))); return (o.file ? lesen(o.file, px) : Promise.resolve(o.bild)).then(function (c) { if (S.fl !== 'farbe') { var t = Pfeil.mk(c.width, c.height); t.getContext('2d').drawImage(c, 0, 0); c = stellen(t, 0, 0, 0, S.fl); } var q = .88, u; do { u = c.toDataURL('image/jpeg', q); q -= .12; } while (u.length > budget && q > .5); B[id] = [u, c.width / c.height]; bytes += u.length; return new Promise(function (r) { setTimeout(r, 0); }); }).then(holen); }
     return Promise.all([holen(), holen()]).then(function () {
       var defs = [], wolke = {}; function kopf(r) { return '<svg xmlns="http://www.w3.org/2000/svg" width="' + f2(W + 2 * r) + 'mm" height="' + f2(H + 2 * r) + 'mm" viewBox="' + [-r, -r, W + 2 * r, H + 2 * r].map(f2).join(' ') + '">'; } ids.forEach(function (id) { defs.push('<image id="f' + id + '" width="1" height="1" preserveAspectRatio="none" href="' + B[id][0] + '"/>'); });
@@ -550,9 +550,9 @@ window.MosaikStart = function (H) {
     /* weiße Fläche dort, wo Kacheln liegen: begrenzt den Ton */
     function flaeche() { var k = 1800 / Math.max(W, H), c = Pfeil.mk(W * k, H * k), x = c.getContext('2d'), w1 = Pfeil.mk(4, 4), y = w1.getContext('2d'); y.fillStyle = '#fff'; y.fillRect(0, 0, 4, 4); x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height); var t = Pfeil.mk(c.width, c.height); Mosaik.male(t.getContext('2d'), P, function () { return w1; }, { k: k, x: 0, y: 0, fuge: S.fuge, eck: S.eck / 100, rahmen: S.rahmen, rahmenfarbe: '#000000', schatten: 0, ton: 0 }); x.drawImage(t, 0, 0); return c; }
   }
-  function bestelldaten(nurSchau) {
+  function bestelldaten(nurSchau, dazu) {
     var L = layout(), d = { shop: 'mosaik', titel: T('Fotomosaik'), masse: isCloth() ? de(L.w) + ' × ' + de(L.h) + ' cm' : de(S.wcm) + ' × ' + de(S.hcm) + ' cm', dpi: S.dpi, datei: T('mosaik') + '-' + S.form }; if (nurSchau) { d.vorschau = schau(480); return d; }
-    return svgText().then(function (a) { d.svg = a.svg; d.hintergrund = a.hintergrund; return d; });
+    return svgText(dazu && dazu.platz).then(function (a) { d.svg = a.svg; d.hintergrund = a.hintergrund; return d; });
   }
   $('#m-speichern').onclick = function () { if (!R.plan || !R.haupt || R.fotos.length < MIND || !$('#m-agbja').checked || !KASSE) return; KASSE.oeffnen(bestelldaten, 'mosaik'); H.zaehlen('Bestellfenster'); };
   function leeren() { clearTimeout(saveT); weg(R.fotos.slice()); R.haupt = null; R.nicht = []; S = defaults(); R.sig = ''; produktZeigen(); plaetze(); changed(true); clearTimeout(saveT); }

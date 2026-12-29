@@ -1,0 +1,41 @@
+# HideAndQuest
+
+> Make your own treasure hunt for children aged 5 to 11: choose theme, age, length and your own hiding places, then print the puzzles as a PDF. Free preview.
+
+- Choose an adventure: Pirates, detectives, space or jungle, for children aged 5 to 11.
+- Tap your hiding places: Sofa, shoe rack, sandbox: every puzzle leads to a place you really have at home.
+- Print and hide: The guide shows which card goes where. All you need is scissors and pens.
+
+## Prices
+- One complete set: €9.90 (Invitations, guide, 5 to 9 puzzle cards, treasure note and certificates)
+
+Orders are not open yet. Designing and the preview are free.
+
+## Questions
+
+### What age is the treasure hunt for?
+There are three levels. Children aged 5 to 6 solve picture puzzles without reading. At 7 to 8 there are letters and simple sums, at 9 to 11 secret codes, coordinates and logic.
+
+### How long does it take?
+You choose about 30, 45 or 60 minutes. That means 5, 7 or 9 cards. How long it really takes depends on the children.
+
+### Does it work indoors?
+Yes. Choose indoors, outdoors or both, and tap only hiding places you actually have.
+
+### Can I play the same set again?
+“Shuffle again” creates different puzzles in a different order. The story stays the same.
+
+### What do I need?
+A printer, paper, scissors and pens. Some cards need a small mirror. You choose the treasure yourself.
+
+### What should I watch out for?
+The treasure hunt is meant for children aged 5 and up. An adult stays with them. Do not hide anything near a stove, power sockets, water, a road or places that tempt children to climb.
+
+### Why can’t I see every card?
+The first two cards, the cover, the invitation and the certificate are free to view. The other stories and the answers come with the original.
+
+## Languages
+- English: https://nameyourframe.github.io/hideandquest/
+- Deutsch: https://nameyourframe.github.io/hideandquest/de.html
+- Español: https://nameyourframe.github.io/hideandquest/es.html
+- Français: https://nameyourframe.github.io/hideandquest/fr.html
