@@ -173,3 +173,7 @@ html.handy{scrollbar-width:none}html.handy::-webkit-scrollbar{display:none}
 @media (min-width:1001px){.auftakt .los{grid-template-columns:1fr}}
 @media (max-width:1000px){.zeigwahl{border-width:0}.zeigwahl button{min-height:48px}}
 @media (max-width:599px){.zweiknoepfe{width:100%;display:grid;grid-template-columns:1fr 1fr}.zweiknoepfe .riesig{min-width:0;padding-inline:10px}.auftakt .los .riesig,.zweiknoepfe .riesig{font-size:clamp(.8rem,3.95vw,1.05rem);min-height:58px;padding-inline:4px}}
+/* Schriftzug und Flaggen dürfen sich auf dem Handy nie überdecken */
+@media (max-width:640px){.marke{font-size:clamp(12.2px,3.9vw,20px)!important}.im-studio .marke{font-size:clamp(10.4px,3.25vw,18px)!important}}
+.im-studio{overflow-x:clip}
+@media (max-width:345px){.im-studio .marke .schnitt{display:none}}
