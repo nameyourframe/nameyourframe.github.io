@@ -149,7 +149,7 @@ window.MosaikStart = function (H) {
   function step(n) {
     if (ALLE.indexOf(n) < 0) n = 'alle'; if (n === 'fotos' && breit.matches) n = 'alle'; var was = S.step, moved = was !== n; S.step = n; R.gesehen[was] = R.gesehen[n] = 1; karteZu();
     kategorien(moved && step.init); produktZeigen(); plaetze(); $('#m-buehne').dataset.s = n; if ((moved || !step.init) && SICHT[n]) R.view = SICHT[n];
-    sync(); save(); blattZu(); if (moved || !step.init) { if (n !== 'alle') hinrollen(n, step.init); else if (moved && !breit.matches) hinrollen(was, false); } step.init = 1; rechnen();
+    sync(); save(); blattZu(); if (moved || !step.init) { if (n !== 'alle') hinrollen(n, step.init); else if (moved && step.init && !breit.matches) hinrollen(was, false); } step.init = 1; rechnen();   /* beim ersten Öffnen bleibt die Seite oben, sonst verschwindet auf dem Tablet der Umschalter hinter der Vorschau */
   }
   /* Kopfzeilen der Kategorien: offen, erledigt, als Nächstes dran */
   var UNTER = { produkt: '', haupt: 'ausschnitt', kacheln: 'kachelart', farben: 'angleichung' };

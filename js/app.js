@@ -130,7 +130,7 @@
 
   /* ================= Startseite ================= */
   function buildStart() {
-    var spur = $('#bandspur'), M = window.BEISPIELE || [], ex = [], N = Ideen.examples, je = N.length / Math.max(1, M.length), z; N.forEach(function (e, i) { ex.push(e); z = Math.floor((i + 1) / je); if (z > Math.floor(i / je) && M[z - 1]) ex.push(M[z - 1]); });
+    var spur = $('#bandspur'), M = window.BEISPIELE || [], ex = [], N = Ideen.examples; spur.textContent = ''; var je = N.length / Math.max(1, M.length), z; N.forEach(function (e, i) { ex.push(e); z = Math.floor((i + 1) / je); if (z > Math.floor(i / je) && M[z - 1]) ex.push(M[z - 1]); });
     [0, 1].forEach(function (n) { ex.forEach(function (e, i) {
       var mo = !!e.s, q = e.s || e, p = prod(q.product || 'poster'), wo = p.art === 'wand' ? p.name + ', ' + de(q.wcm || 80) + ' × ' + de(q.hcm || 60) + ' cm' : p.name + ', Größe ' + (q.size || 'S');
       var b = el('button', { type: 'button', class: 'bandbild', tabindex: n ? '-1' : undefined, 'aria-hidden': n ? 'true' : undefined }, '<img src="img/' + (mo ? 'mosaik/band' : 'band') + ORT + '/' + e.id + '.webp" alt=""' + (i > 4 || n ? ' loading="lazy"' : '') + '><i class="bandart">' + (mo ? 'Mosaik' : 'Wortwolke') + '</i><span>' + esc(mo ? e.titel : e.title) + '</span><small>' + esc(wo) + '</small>');
@@ -141,7 +141,9 @@
     knopf.onclick = function () { stop = !stop; hold = 0; label(); };
     spur.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold = Infinity; }); spur.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hold = 0; });
     ['touchstart', 'wheel', 'touchmove'].forEach(function (n) { spur.addEventListener(n, function () { hold = performance.now() + 2500; }, { passive: true }); }); spur.addEventListener('focusin', function () { if (spur.matches(':focus-visible') || $(':focus-visible', spur)) hold = Infinity; }); spur.addEventListener('focusout', function () { hold = 0; });
-    (function run(now) { var half = spur.scrollWidth / 2, dt = Math.min(60, now - last || 0); last = now; if (!stop && now > hold && !$('#ansicht-start').hidden) { if (Math.abs(pos - spur.scrollLeft) > 3) pos = spur.scrollLeft; pos += dt * 0.045; if (pos >= half) pos -= half; spur.scrollLeft = pos; } else pos = spur.scrollLeft; requestAnimationFrame(run); })(performance.now());
+    /* Die halbe Breite wird nur einmal gemessen und nach jeder Größenänderung neu. Ist die Startseite nicht zu sehen, misst die Schleife nichts: Jede Messung in jedem Bild kostet sonst eine Layoutberechnung. */
+    var half = 0, heim = $('#ansicht-start'), ls; window.addEventListener('resize', function () { half = 0; });
+    (function run(now) { var dt = Math.min(60, now - last || 0); last = now; if (heim.hidden) { half = 0; pos = -1; } else if (!stop && now > hold) { if (!half) half = spur.scrollWidth / 2; ls = spur.scrollLeft; if (pos < 0 || Math.abs(pos - ls) > 3) pos = ls; pos += dt * 0.045; if (pos >= half) pos -= half; spur.scrollLeft = pos; } else pos = spur.scrollLeft; requestAnimationFrame(run); })(performance.now());
     anleitung();
   }
   /* ---------- Anleitung: Film und Bilder ---------- */
@@ -176,7 +178,7 @@
   var KASSE = window.Kasse || null; try { delete window.Kasse; } catch (e) {}
   var VIEWS = ['start', 'studio', 'mosaik', 'nutzungsbedingungen', 'ki', 'impressum', 'datenschutz'], wo = 'start';
   /* Das Programm für das Mosaik kommt erst, wenn es gebraucht wird */
-  var mosaik = null, mosaikP = null, FASSUNG = '?v=37';
+  var mosaik = null, mosaikP = null, FASSUNG = '?v=40';
   function mosaikLaden() {
     if (mosaikP) return mosaikP; mosaikP = ['mosaik'].concat(EN ? ['mosaik-' + LG] : [], ['mosaik-app']).reduce(function (p, n) { return p.then(function () { return new Promise(function (ok, nein) { var s = document.createElement('script'); s.src = 'js/' + n + '.js' + FASSUNG; s.onload = ok; s.onerror = function () { nein(new Error('Das Mosaik lässt sich gerade nicht laden. Prüf Deine Verbindung und lade die Seite neu.')); }; document.head.appendChild(s); }); }); }, Promise.resolve()).then(function () { var an = window.MosaikStart; delete window.MosaikStart; mosaik = an({ go: go, kasse: KASSE, zaehlen: zaehlen, da: function () { return wo === 'mosaik'; } }); return mosaik; }); mosaikP.catch(function () { mosaikP = null; }); return mosaikP;
   }
@@ -247,7 +249,7 @@
   function step(n) {
     if (ALLE.indexOf(n) < 0) n = 'alle'; var zuNamen = n === 'namen' && breit.matches; if (zuNamen) n = 'alle'; var was = S.step, moved = was !== n; S.step = n; R.gesehen[was] = R.gesehen[n] = 1; karteZu(); if (n === 'farben') R.gr = '';
     kategorien(moved && step.init); produktZeigen(); plaetze(); $('#buehne').dataset.s = n; if ((moved || !step.init) && SICHT[n]) R.view = SICHT[n]; if (n === 'kontur') { ebeneZeigen(); wordFonts(); } if (n === 'farben' || n === 'namen' || breit.matches) loadPreviewFonts();
-    sync(); save(); blattZu(); if (moved || !step.init) { if (n !== 'alle') hinrollen(n, step.init); else if (moved && !breit.matches) hinrollen(was, false); } step.init = 1; if (zuNamen) { var i = S.words.map(function (w) { return !w.t.trim(); }).indexOf(true); hin(Math.max(0, i)); } anordnen();
+    sync(); save(); blattZu(); if (moved || !step.init) { if (n !== 'alle') hinrollen(n, step.init); else if (moved && step.init && !breit.matches) hinrollen(was, false); } step.init = 1;   /* beim ersten Öffnen bleibt die Seite oben: Auf dem Tablet verschwand sonst der Umschalter Wortwolke/Mosaik hinter der Vorschau */ if (zuNamen) { var i = S.words.map(function (w) { return !w.t.trim(); }).indexOf(true); hin(Math.max(0, i)); } anordnen();
   }
   /* Kopfzeilen der Kategorien: offen, erledigt, als Nächstes dran */
   var UNTER = { produkt: '', farben: 'vorlage', anordnung: 'art' };
@@ -767,8 +769,10 @@
   function vergleich(v, K, SCHNAUZE, DEHN, ende) {
     var i = $('input', v), LI = -72, RE = 1070, ziel, ist, lauf = 0, selbst = true, t0 = 0;
     var q0 = window.matchMedia && matchMedia('(pointer:coarse),(any-pointer:coarse) and (max-width:1000px)'), finger = !!(q0 && q0.matches) || document.documentElement.classList.contains('handy');
-    function hoch() { return $('.vkante', v).offsetParent === null; }
-    function setze(c) { ist = c; var k = 1, a, b; while (k < 3 && c > K[k][0]) k++; a = k === 1 && hoch() ? [LI, 846] : K[k - 1]; b = K[k]; var r = a[1] + (b[1] - a[1]) * (c - a[0]) / (b[0] - a[0]), l = hoch() ? c < SCHNAUZE ? c : SCHNAUZE + (c - SCHNAUZE) * DEHN : Math.min(c, 1004); v.style.setProperty('--c', (l / 1080).toFixed(4)); v.style.setProperty('--r', ((r - 929) / 1231).toFixed(4)); $('.links', v).style.opacity = c < (hoch() ? 600 : 230) ? 0 : ''; $('.rechts', v).style.opacity = c > 800 ? 0 : ''; }
+    var kante = $('.vkante', v), tl = $('.links', v), tr = $('.rechts', v);
+    function hoch() { return kante.offsetParent === null; }
+    /* Erst lesen, dann schreiben: Die Lage wird je Bild nur einmal abgefragt, sonst rechnet der Browser das Layout in jedem Bild neu */
+    function setze(c) { ist = c; var h = hoch(), k = 1, a, b; while (k < 3 && c > K[k][0]) k++; a = k === 1 && h ? [LI, 846] : K[k - 1]; b = K[k]; var r = a[1] + (b[1] - a[1]) * (c - a[0]) / (b[0] - a[0]), l = h ? c < SCHNAUZE ? c : SCHNAUZE + (c - SCHNAUZE) * DEHN : Math.min(c, 1004); v.style.setProperty('--c', (l / 1080).toFixed(4)); v.style.setProperty('--r', ((r - 929) / 1231).toFixed(4)); tl.style.opacity = c < (h ? 600 : 230) ? 0 : ''; tr.style.opacity = c > 800 ? 0 : ''; }
     function schritt() { ist += (ziel - ist) * .32; if (Math.abs(ziel - ist) < .8) { setze(ziel); lauf = 0; return; } setze(ist); lauf = requestAnimationFrame(schritt); }
     function hin(c) { selbst = false; ziel = Math.max(LI, Math.min(RE, c)); i.value = Math.round((ziel - LI) / (RE - LI) * 100); if (!lauf) lauf = requestAnimationFrame(schritt); }
     function ort(e) { var r = v.getBoundingClientRect(), x = e.clientX - r.left; return hoch() ? LI + (x / r.width - .05) / .9 * (RE - LI) : x / r.width * 2160; }
