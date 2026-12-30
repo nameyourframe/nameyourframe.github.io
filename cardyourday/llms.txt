@@ -1,4 +1,4 @@
-# SeatAndCards
+# CardYourDay
 
 > Invitations, greeting and sympathy cards, thank-you cards, seating chart and place cards in one style. For births, weddings, birthdays, farewells and any party. Free preview.
 
@@ -56,7 +56,7 @@ The plan is that you can regenerate the chart with an updated list for 14 days a
 Nobody but you. The names are processed only in your browser.
 
 ## Languages
-- English: https://nameyourframe.github.io/seatandcards/
-- Deutsch: https://nameyourframe.github.io/seatandcards/de.html
-- Español: https://nameyourframe.github.io/seatandcards/es.html
-- Français: https://nameyourframe.github.io/seatandcards/fr.html
+- English: https://nameyourframe.github.io/cardyourday/
+- Deutsch: https://nameyourframe.github.io/cardyourday/de.html
+- Español: https://nameyourframe.github.io/cardyourday/es.html
+- Français: https://nameyourframe.github.io/cardyourday/fr.html

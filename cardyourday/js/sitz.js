@@ -1,4 +1,4 @@
-/* SeatAndCards – Sitzplan, Tischnummern und Namenskarten aus einer Gästeliste */
+/* CardYourDay – Sitzplan, Tischnummern und Namenskarten aus einer Gästeliste */
 (function (W) {
   'use strict';
   const { breite, txt, pass, seite, zweig, umbruch } = W.SATZ;

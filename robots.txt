@@ -43,5 +43,5 @@ Disallow: /formen/
 
 Sitemap: https://nameyourframe.github.io/sitemap.xml
 Sitemap: https://nameyourframe.github.io/hideandquest/sitemap.xml
-Sitemap: https://nameyourframe.github.io/seatandcards/sitemap.xml
+Sitemap: https://nameyourframe.github.io/cardyourday/sitemap.xml
 Sitemap: https://nameyourframe.github.io/kinonpaper/sitemap.xml
