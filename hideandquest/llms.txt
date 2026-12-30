@@ -2,7 +2,7 @@
 
 > Make your own treasure hunt for children aged 5 to 11: choose theme, age, length and your own hiding places, then print the puzzles as a PDF. Free preview.
 
-- Choose an adventure: Pirates, detectives, space, jungle or Easter, for children aged 5 to 11.
+- Choose an adventure: Pirates, detectives, space, jungle, dinosaurs, knights, unicorns, ghosts or Easter, for children aged 5 to 11.
 - Tap your hiding places: Sofa, shoe rack, sandbox: every puzzle leads to a place you really have at home.
 - Print and hide: The guide shows which card goes where. All you need is scissors and pens.
 
@@ -31,8 +31,11 @@ Every card carries one letter. Together they spell the password the children say
 ### What if the children get stuck?
 The original includes a sheet for the grown-ups with a hint and the answer for every puzzle.
 
-### Is there one for Easter?
-Yes. The Easter adventure leads to the Easter nest instead of the treasure chest.
+### Is there one for Easter and Halloween?
+Yes. The Easter adventure leads to the Easter nest instead of the treasure chest. For Halloween, take the adventure with the shy ghost.
+
+### Can I add my own picture?
+Yes. For example a photo of the birthday child on the cover, invitation and certificate. Or a picture of the present on the treasure note, if the hunt leads to the birthday present. The picture never leaves your device. Only use pictures you have the rights to.
 
 ### What do I need?
 A printer, paper, scissors and pens. Some cards need a small mirror. You choose the treasure yourself.
