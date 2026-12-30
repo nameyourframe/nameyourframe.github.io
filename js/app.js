@@ -40,7 +40,7 @@
   var VARIANTS = { rille: ['Rille', 'Alle Namen gleich groß, vom Rand nach innen.'], klar: ['Klar', 'Jeder Name gerade und so groß wie möglich. Am besten lesbar.'], kontur: ['Kontur', 'Die Namen laufen am Umriss entlang und füllen die Mitte in Bögen.'], mosaik: ['Dicht', 'Lieblinge groß, dazwischen viele kleine Namen, dicht wie Kacheln.'] };
   /* Alles auf einer Seite: Kategorien zum Auf- und Zuklappen. „alle“ heißt: alles zugeklappt */
   var ALLE = ['produkt', 'namen', 'kontur', 'farben', 'anordnung', 'datei', 'alle'], SICHT = { produkt: 'szene', namen: 'motiv', kontur: 'motiv', farben: 'motiv', anordnung: 'motiv', datei: 'szene' };
-  var ALT = { groesse: 'produkt', person: 'produkt', form: 'kontur', szene: 'datei' };
+  var ALT = { groesse: 'produkt', person: 'produkt', form: 'kontur', szene: 'datei', chat: 'namen' };
   function fertig() { return S.step === 'datei' || S.step === 'anordnung'; }
   var MIN = 1, MAXW = 150, FELDER = 1;
   /* Beispiel, solange nichts Eigenes eingetragen ist: eine Familie, je Sprache mit eigenen Namen. / trennt groß, mittel und klein */
@@ -63,7 +63,7 @@
     var tab = null, fest = null; try { tab = sessionStorage.getItem('nameyourframe'); } catch (e) {} try { fest = localStorage.getItem('nameyourframe'); } catch (e) {} var old = JSON.parse(tab || fest || 'null'); if (old && fest) old.merken = true;
     if (old && old.v >= 6 && old.words) { for (var k in S) if (old[k] !== undefined && typeof old[k] === typeof S[k]) S[k] = old[k]; if (old.custom && old.custom.a) S.custom = old.custom; if (old.v === 6) { S.v = 7; S.step = ALT[old.step] || old.step; S.pw = S.fw = true; if (nurBeispiele(old.words)) { S = defaults(); S.merken = !!old.merken; } else S.words = S.words.filter(function (w) { return (w.t || '').trim(); }); } }
     S.v = 9; S.margin = 0; if (S.custom && !S.custom.z) S.custom.z = []; if (old && old.v < 8) { S.vt = S.bunt ? 'bunt' : 'stufe'; if (/^#2a3cff$/i.test(S.bg2)) S.bg2 = '#55555c'; if (/^#2a3cff$/i.test(S.shC)) S.shC = '#6e6e76'; } if (S.shape === 'akkordeon') S.shape = 'akustik';
-    S.words = S.words.map(function (w) { var o = { t: w.t || '', p: w.p || 3 }; if (w.c && w.f) { o.c = w.c; o.f = 1; } if (w.s && Motif.fonts.some(function (f) { return f.id === w.s; })) o.s = w.s; return o; }); if (S.bgMode === 'bild') S.bgMode = 'farbe'; if (S.out === 'bild') S.out = S.product === 'poster' || S.product === 'leinwand' ? 'farbe' : 'ohne'; S.textImg = S.fotoInForm = false;
+    S.words = S.words.map(function (w) { var o = { t: w.t || '', p: w.p || 3 }; if (w.c && w.f) { o.c = w.c; o.f = 1; } if (w.s && Motif.fonts.some(function (f) { return f.id === w.s; })) o.s = w.s; if (w.ch) o.ch = 1; return o; }); if (S.bgMode === 'bild') S.bgMode = 'farbe'; if (S.out === 'bild') S.out = S.product === 'poster' || S.product === 'leinwand' ? 'farbe' : 'ohne'; S.textImg = S.fotoInForm = false;
     if ((S.shape === 'eigene' || S.shape === 'text') && !S.custom) S.shape = 'baum'; if (S.shape !== 'eigene' && S.shape !== 'text' && !SHAPES.get(S.shape)) S.shape = 'baum';
   } catch (e) { S = defaults(); }
   if (ALLE.indexOf(S.step) < 0) S.step = 'produkt'; if (!own().length) S.words = felder(FELDER); if (S.file !== 'pngbg') S.file = 'pngbg'; S.crop = 'format';
@@ -158,7 +158,7 @@
     var d = $('#anleitung'); function art(n) { $$('[data-bilder]', d).forEach(function (o) { o.hidden = o.dataset.bilder !== n; }); $$('[data-art]', d).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.art === n)); }); } $$('[data-art]', d).forEach(function (b) { b.onclick = function () { art(b.dataset.art); }; });
     $$('[data-anleitung]').forEach(function (b) { b.onclick = function () { var mo = wo === 'mosaik', nr = wo === 'studio' ? S.step : mo && mosaik ? mosaik.schritt() : ''; art(mo ? 'mosaik' : 'wortwolke'); $$('[data-nr]', d).forEach(function (l) { l.classList.toggle('hier', l.dataset.s === nr && (l.parentNode.dataset.bilder === 'mosaik') === mo); }); d.showModal(); $('.ainhalt', d).scrollTop = 0; $('#at').focus(); }; }); $('#anleitungzu').onclick = function () { d.close(); }; d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); d.addEventListener('close', function () { $('video', d).pause(); });
     /* Der Startfilm wird erst geladen, wenn ihn jemand sehen will */
-    $$('[data-startfilm]').forEach(function (b) { b.onclick = function () { function los() { go('start'); window.scrollTo({ top: 0, behavior: 'instant' }); Startfilm.spiel(true); } if (window.Startfilm) return los(); var s = document.createElement('script'); s.src = 'js/startfilm.js?v=42'; s.onload = los; document.body.appendChild(s); }; });
+    $$('[data-startfilm]').forEach(function (b) { b.onclick = function () { function los() { go('start'); window.scrollTo({ top: 0, behavior: 'instant' }); Startfilm.spiel(true); } if (window.Startfilm) return los(); var s = document.createElement('script'); s.src = 'js/startfilm.js?v=43'; s.onload = los; document.body.appendChild(s); }; });
   }
   function resetForm() { S.grow = 0; S.stretch = 1; S.tilt = 0; S.flip = false; }
   function pickShape(id) { S.shape = id; S.custom = null; S.fotoInForm = false; S.fw = true; S.liste = ''; var s = SHAPES.get(id); if (s.wort) { S.wt = s.wort.t; S.wf = s.wort.f; S.wb = s.wort.b; } return loadShape().then(function (s) { if (s.disc) S.variant = 'rille'; else if (s.wort) { S.variant = 'kontur'; S.va = 1; } else if (S.variant === 'rille' || S.va) { S.variant = 'klar'; S.va = 0; } suitProduct(); autoPrint(); return s; }); }
@@ -178,14 +178,14 @@
   var KASSE = window.Kasse || null; try { delete window.Kasse; } catch (e) {}
   var VIEWS = ['start', 'studio', 'mosaik', 'nutzungsbedingungen', 'ki', 'impressum', 'datenschutz'], wo = 'start';
   /* Das Programm für das Mosaik kommt erst, wenn es gebraucht wird */
-  var mosaik = null, mosaikP = null, FASSUNG = '?v=42';
+  var mosaik = null, mosaikP = null, FASSUNG = '?v=43';
   function mosaikLaden() {
     if (mosaikP) return mosaikP; mosaikP = ['mosaik'].concat(EN ? ['mosaik-' + LG] : [], ['mosaik-app']).reduce(function (p, n) { return p.then(function () { return new Promise(function (ok, nein) { var s = document.createElement('script'); s.src = 'js/' + n + '.js' + FASSUNG; s.onload = ok; s.onerror = function () { nein(new Error('Das Mosaik lässt sich gerade nicht laden. Prüf Deine Verbindung und lade die Seite neu.')); }; document.head.appendChild(s); }); }); }, Promise.resolve()).then(function () { var an = window.MosaikStart; delete window.MosaikStart; mosaik = an({ go: go, kasse: KASSE, zaehlen: zaehlen, da: function () { return wo === 'mosaik'; } }); return mosaik; }); mosaikP.catch(function () { mosaikP = null; }); return mosaikP;
   }
   function show(v) { wo = v; VIEWS.forEach(function (n) { document.getElementById((n === 'mosaik' ? 'm-ansicht-studio' : 'ansicht-' + n)).hidden = n !== v; }); [document.body, document.documentElement].forEach(function (d) { d.classList.toggle('im-studio', v === 'studio' || v === 'mosaik'); d.classList.toggle('im-start', v === 'start'); d.classList.remove('vollbild'); }); }
   function route() {
     var h = decodeURIComponent(location.hash.slice(1)) || 'start', m = h.match(/^studio(?:-([a-z]+|\d))?$/);
-    if (m) { if (wo !== 'studio') { show('studio'); document.documentElement.scrollTop = 0; window.scrollTo({ top: 0, behavior: 'instant' }); } var z = ALT[m[1]] || m[1]; loadShape().then(function () { step(ALLE.indexOf(z) >= 0 ? z : 'alle'); }).catch(function (e) { $('#bildunterschrift').textContent = e.message; }); return; }
+    if (m) { if (wo !== 'studio') { show('studio'); document.documentElement.scrollTop = 0; window.scrollTo({ top: 0, behavior: 'instant' }); } var z = ALT[m[1]] || m[1]; loadShape().then(function () { step(ALLE.indexOf(z) >= 0 ? z : 'alle'); if (m[1] === 'chat') { chatAuf(); setTimeout(function () { $('#chatfach').scrollIntoView({ block: 'nearest' }); }, 200); } }).catch(function (e) { $('#bildunterschrift').textContent = e.message; }); return; }
     if ((m = h.match(/^mosaik(?:-([a-z]+))?$/))) { if (wo !== 'mosaik') { show('mosaik'); document.documentElement.scrollTop = 0; window.scrollTo({ top: 0, behavior: 'instant' }); } mosaikLaden().then(function (M) { M.zeigen(m[1]); }, function (e) { document.getElementById('m-bildunterschrift').textContent = T(e.message); }); return; }
     if (h !== 'start' && h !== 'studio' && VIEWS.indexOf(h) >= 0) { show(h); window.scrollTo(0, 0); return; }
     show('start'); var t = h !== 'start' && document.getElementById(h); if (t) t.scrollIntoView(); else if (h === 'start') window.scrollTo(0, 0);
@@ -273,8 +273,11 @@
   function unter(u) { var d = $('details.unter[data-u=' + u + ']'); if (d) d.open = true; }
   /* Alle Anordnungen berechnen oder nur die schnelle Vorschau */
   function anordnen() { if (fertig()) { if (!R.res || R.sig !== sigOf()) { thumbs(); generate(); } else { redraw(); thumbs(); } } else ensureLive(); }
-  $('#listeauf').onclick = function () { var f = $('#listenfach'); f.hidden = !f.hidden; this.setAttribute('aria-expanded', String(!f.hidden)); if (!f.hidden) $('#listenfeld').focus({ preventScroll: true }); };
+  $('#listeauf').onclick = function () { var f = $('#listenfach'); f.hidden = !f.hidden; this.setAttribute('aria-expanded', String(!f.hidden)); if (!f.hidden) { chatZu(); $('#listenfeld').focus({ preventScroll: true }); } };
   function listeZu() { $('#listenfach').hidden = true; $('#listeauf').setAttribute('aria-expanded', 'false'); }
+  function chatZu() { $('#chatfach').hidden = true; $('#chatauf').setAttribute('aria-expanded', 'false'); }
+  function chatAuf() { listeZu(); $('#chatfach').hidden = false; $('#chatauf').setAttribute('aria-expanded', 'true'); }
+  $('#chatauf').onclick = function () { if ($('#chatfach').hidden) { chatAuf(); $('#chatfach').scrollIntoView({ block: 'nearest' }); } else chatZu(); };
 
   /* ---------- 1 Produkt ---------- */
   PRODUCTS.forEach(function (p) { var b = el('button', { type: 'button', 'data-p': p.id }, bild(p) + '<span>' + p.name + '</span>'); b.onclick = function () { S.pw = true; set('product', p.id); produktZeigen(); plaetze(); kategorien(); unter(isCloth() ? 'stoff' : 'format'); hinrollen('produkt', true); var d = $('details.unter[open] summary', $('#l-produkt')); if (d) d.focus({ preventScroll: true }); }; $('#produktwahl').appendChild(b); });
@@ -482,6 +485,31 @@
   $('#listeknopf').onclick = function () { var l = parse($('#listenfeld').value, 0); if (l.length) { addWords(l); $('#listenfeld').value = ''; listeZu(); } };
   $('#listendatei').addEventListener('change', function () { var f = this.files[0]; this.value = ''; if (f) f.arrayBuffer().then(function (b) { var t = new TextDecoder('utf-8').decode(b); if (t.indexOf('\ufffd') >= 0) t = new TextDecoder('windows-1252').decode(b); addWords(parse(t, 0)); listeZu(); }); });
   $('#namenleeren').onclick = function () { S.words = felder(FELDER); namenListe(); changed(true); };
+
+  /* ---------- Wortwolke aus einem Chat: Die Datei wird nur hier im Browser gelesen und gezählt, nichts davon wird gespeichert ---------- */
+  var chat = null, chatP = null;
+  function chatProgramm() { if (window.Chat) return Promise.resolve(); if (!chatP) { chatP = new Promise(function (ok, nein) { var s = document.createElement('script'); s.src = 'js/chat.js?v=43'; s.onload = ok; s.onerror = function () { chatP = null; nein(new Error('netz')); }; document.head.appendChild(s); }); } return chatP; }
+  function chatMeld(t, fehler) { var m = $('#chatinfo'); m.textContent = t; m.classList.toggle('fehler', !!fehler); }
+  /* Frühere Chat-Wörter gehen, selbst geschriebene Namen bleiben oben stehen */
+  function chatSetzen() {
+    if (!chat) return; var l = Chat.wahl(chat, { zahl: +$('#chatzahl').value, namen: chat.art === 'chat' && $('#chatnamen').checked, sperre: Sperre.treffer }), da = {};
+    S.words = S.words.filter(function (w) { return !w.ch && w.t.trim(); }); S.words.forEach(function (w) { da[w.t.toLowerCase()] = 1; });
+    l.forEach(function (w) { var k = w.t.toLowerCase(); if (S.words.length >= MAXW || da[k]) return; da[k] = 1; var q = blank(); q.t = w.t; q.p = w.p; q.ch = 1; S.words.push(q); });
+    if (!S.words.length) S.words = felder(FELDER); namenListe(); changed(true);
+  }
+  $('#chatrecht').onchange = function () { $('#chatdatei').disabled = !this.checked; $('#chatknopf').classList.toggle('aus', !this.checked); };
+  $('#chatzahl').onchange = chatSetzen; $('#chatnamen').onchange = chatSetzen;
+  $('#chatdatei').addEventListener('change', function () {
+    var f = this.files[0]; this.value = ''; if (!f) return;
+    if (f.size > 80e6) { chatMeld('Die Datei ist zu groß. Exportiere den Chat ohne Medien.', true); return; }
+    chatMeld('Die Datei wird gelesen.');
+    chatProgramm().then(function () { return f.arrayBuffer(); }).then(function (b) {
+      var e = Chat.lies(Chat.text(b)); if (!e.woerter.length) throw new Error('leer'); chat = e;
+      $('#chatfach').classList.add('geladen'); $('#chatwahl').hidden = false; $('#chatnamenzeile').hidden = e.art !== 'chat' || !e.wer.length;
+      chatMeld(e.art === 'chat' ? T('{n} Nachrichten, {w} verschiedene Wörter. Die häufigsten stehen jetzt im Motiv.').replace('{n}', de(e.nachrichten, 0)).replace('{w}', de(e.verschieden, 0)) : T('{w} verschiedene Wörter. Die häufigsten stehen jetzt im Motiv.').replace('{w}', de(e.verschieden, 0)));
+      chatSetzen(); setTimeout(function () { $('#chatfach').scrollIntoView({ block: 'nearest' }); }, 120);
+    }).catch(function (x) { chatMeld(x && x.message === 'netz' ? 'Das lässt sich gerade nicht laden. Prüf Deine Verbindung.' : 'In dieser Datei wurden keine Wörter gefunden. Wähle den exportierten Chat als .txt oder .zip.', true); });
+  });
 
   /* ---------- Direkt im Bild ändern: kleine Karte zum angetippten Teil ---------- */
   var karteVon = null;

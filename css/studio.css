@@ -209,7 +209,7 @@ progress{width:100%;margin-top:12px}
 /* Namen: alles in einem Kasten */
 #listenfach{padding-top:10px}#listenfach textarea{border-color:var(--tinte)}.namenbox .schriftzeile{margin:0;padding-top:10px;gap:6px 14px;flex:none;border:0}.namenbox .schriftzeile .feld{flex:1 1 200px}.namenbox .schriftzeile select{width:100%;min-width:0;min-height:40px;padding:5px 10px;border:2px solid var(--tinte);border-radius:var(--kante)}.namenbox .schalter{gap:2px 14px}.namenbox .schalter label{min-height:36px;gap:6px}.namenboxkopf p{margin-left:auto;font-size:.92rem;text-align:right;line-height:1.2}#namenzahl2{display:none}
 @media (min-width:1100px){
-  #raumteil,#m-raumteil{display:none}.kompakt :is(#listenfach,.schriftzeile){margin:0 12px}.kompakt #listenfach{padding-top:8px}.kompakt #listenfach textarea{height:92px}.eingaben{padding-top:14px;gap:0}.schritt{max-width:none}
+  #raumteil,#m-raumteil{display:none}.kompakt :is(#listenfach,#chatfach,.schriftzeile){margin:0 12px}.kompakt :is(#listenfach,#chatfach){padding-top:8px}.kompakt #listenfach textarea{height:92px}.eingaben{padding-top:14px;gap:0}.schritt{max-width:none}
 }
 @media (max-width:1099px){
   .im-studio{--skala:0px}.eingaben{padding-top:12px}.namenboxkopf,.kompakt .namenboxkopf{display:flex}#namenplatz1 .namenbox,#m-fotoplatz1 .namenbox{border:0;padding:0 10px 12px;margin:-14px -16px -16px}.namenboxkopf{padding:10px 4px 8px}.namenboxkopf h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.namenboxkopf p{margin:0;text-align:left;font-weight:700}
@@ -320,3 +320,6 @@ section.eignung{padding:clamp(40px,5vw,72px) clamp(16px,4vw,48px) 0}.eignungkopf
 .filmbild.quer .filmstart{justify-content:center;align-items:flex-end;padding:0 0 2.6%}.filmbild.quer .filmstart span{align-self:auto}
 /* Lange Themennamen (Sehenswürdigkeiten) bleiben neben dem Knopf in einer Zeile */
 @media (max-width:640px){.pfad{gap:10px;max-width:100%}.pfad .knopf{flex:none}.pfad h3{min-width:0;hyphens:auto;overflow-wrap:anywhere;font-size:clamp(.92rem,4vw,1.35rem)}}
+/* Wortwolke aus einem Chat */
+#chatfach{padding-top:10px}#chatfach p{margin:0}.chatkopf{font-size:1.02rem}.chattext{font-size:.92rem;line-height:1.35;margin:4px 0 0!important}#chatfach .haken{align-items:flex-start;min-height:0;margin:8px 0;font-size:.95rem;line-height:1.3}#chatfach .haken input{margin-top:2px;flex:none}#chatfach .zeile{align-items:center;gap:10px}.chatart{font-size:.88rem}.knopf.datei.aus{opacity:.45;cursor:not-allowed}.knopf.datei.aus input{cursor:not-allowed}#chatfach .meldung{margin:8px 0 0;font-size:.95rem;line-height:1.3}#chatwahl{margin-top:8px;padding-top:8px;border-top:2px solid var(--tinte)}#chatwahl .feld.quer{display:flex;align-items:center;gap:10px}#chatwahl select{min-height:38px;width:auto;min-width:90px;padding:4px 10px;border:2px solid var(--tinte);border-radius:var(--kante)}#chatwahl[hidden]{display:none}
+#chatfach.geladen .vor{display:none}
