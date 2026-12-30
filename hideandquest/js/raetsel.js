@@ -18,6 +18,18 @@
   const zeichen = (i, x, y, g) => { const f = ['#fff', S, G, '#fff'][i % 4], p = i % 4 === 3 ? `<circle cx="${x}" cy="${y}" r="${g * .12}" fill="${S}"/>` : '', a = g * .42, st = `fill="${f}" stroke="${S}" stroke-width="${g * .07}" stroke-linejoin="round"`; const F = [`<circle cx="${x}" cy="${y}" r="${a}" ${st}/>`, `<rect x="${x - a * .88}" y="${y - a * .88}" width="${a * 1.76}" height="${a * 1.76}" ${st}/>`, `<path d="M${x} ${y - a * 1.02}L${x + a * 1.05} ${y + a * .82}H${x - a * 1.05}Z" ${st}/>`, `<path d="M${x} ${y - a * 1.12}L${x + a * 1.12} ${y}L${x} ${y + a * 1.12}L${x - a * 1.12} ${y}Z" ${st}/>`, `<path d="M${x - a * .36} ${y - a}h${a * .72}v${a * .64}h${a * .64}v${a * .72}h${-a * .64}v${a * .64}h${-a * .72}v${-a * .64}h${-a * .64}v${-a * .72}h${a * .64}z" ${st}/>`]; return F[Math.floor(i / 4) % 5] + p; };
   // Buchstabenvorrat: alle aus dem Wort, dazu falsche Fährten
   const vorrat = (wort, n, z) => { const d = [...new Set(eng(wort))], r = z.misch([...ABC].filter(c => !d.includes(c) && !'QXYZ'.includes(c))); while (d.length < n && r.length) d.push(r.pop()); return d.sort(); };
+  // Pfeil mit Mitte x y, Richtung 0 rechts, 1 unten, 2 links, 3 oben
+  const pfeil = (x, y, r, g) => `<path transform="translate(${(+x).toFixed(2)} ${(+y).toFixed(2)}) rotate(${r * 90}) scale(${g})" d="M-.5-.13H.06V-.36L.5 0 .06.36V.13H-.5Z" fill="${S}"/>`;
+  // Text in Marken zerlegen: Buchstaben, Apostroph bleibt am Buchstaben davor, Lücke wird zum Punkt
+  const marken = t => { const aus = []; for (const c of t.replace(/ß/g, 'SS').toUpperCase().replace(/Ä/g, 'AE').replace(/Ö/g, 'OE').replace(/Ü/g, 'UE').replace(/Œ/g, 'OE').normalize('NFD').replace(/[’']/g, "'").replace(/[^A-Z ']/g, '')) { if (c === "'") { if (aus.length) aus[aus.length - 1] += '’'; } else aus.push(c === ' ' ? '·' : c); } return aus; };
+  // Winkelschrift: zwei Gitter und zwei Kreuze, die zweiten jeweils mit Punkt
+  const winkel = c => { const i = ABC.indexOf(c); if (i < 18) { const k = i % 9; return { art: 0, x: k % 3, y: Math.floor(k / 3), p: i >= 9 }; } return { art: 1, k: (i - 18) % 4, p: i >= 22 }; };
+  const wz = (c, cx, cy, g) => { const q = winkel(c), a = g / 2, f = v => (+v).toFixed(2); let d = '', px = cx, py = cy; if (!q.art) { if (q.x < 2) d += `M${f(cx + a)} ${f(cy - a)}V${f(cy + a)}`; if (q.x > 0) d += `M${f(cx - a)} ${f(cy - a)}V${f(cy + a)}`; if (q.y < 2) d += `M${f(cx - a)} ${f(cy + a)}H${f(cx + a)}`; if (q.y > 0) d += `M${f(cx - a)} ${f(cy - a)}H${f(cx + a)}`; } else { d = [`M${f(cx - a)} ${f(cy - a * .55)}L${f(cx)} ${f(cy + a * .6)}L${f(cx + a)} ${f(cy - a * .55)}`, `M${f(cx - a * .55)} ${f(cy - a)}L${f(cx + a * .6)} ${f(cy)}L${f(cx - a * .55)} ${f(cy + a)}`, `M${f(cx + a * .55)} ${f(cy - a)}L${f(cx - a * .6)} ${f(cy)}L${f(cx + a * .55)} ${f(cy + a)}`, `M${f(cx - a)} ${f(cy + a * .55)}L${f(cx)} ${f(cy - a * .6)}L${f(cx + a)} ${f(cy + a * .55)}`][q.k]; px += [0, -a * .3, a * .3, 0][q.k]; py += [-a * .3, 0, 0, a * .3][q.k]; } return `<path d="${d}" fill="none" stroke="${S}" stroke-width="${f(g * .13)}" stroke-linecap="round" stroke-linejoin="round"/>` + (q.p ? `<circle cx="${f(px)}" cy="${f(py)}" r="${f(g * .11)}" fill="${S}"/>` : ''); };
+  // Winkeralphabet: zwei Arme, Richtungen 0 oben, dann im Uhrzeigersinn in Achtelschritten
+  const FLAGGE = { A: [4, 5], B: [4, 6], C: [4, 7], D: [4, 0], E: [4, 1], F: [4, 2], G: [4, 3], H: [5, 6], I: [5, 7], J: [0, 2], K: [5, 0], L: [5, 1], M: [5, 2], N: [5, 3], O: [6, 7], P: [6, 0], Q: [6, 1], R: [6, 2], S: [6, 3], T: [7, 0], U: [7, 1], V: [0, 3], W: [1, 2], X: [1, 3], Y: [7, 2], Z: [3, 2] };
+  const winker = (c, cx, cy, g) => { const f = v => (+v).toFixed(2), sy = cy - g * .1; let s = ''; for (const r of FLAGGE[c]) { const w = r * 45 - 90; s += `<g transform="translate(${f(cx)} ${f(sy)}) rotate(${w})"><path d="M0 0H${f(g * .3)}" stroke="${S}" stroke-width="${f(g * .06)}" stroke-linecap="round"/><rect x="${f(g * .26)}" y="${f(-g * .11)}" width="${f(g * .22)}" height="${f(g * .22)}" fill="${G}" stroke="${S}" stroke-width="${f(g * .035)}" stroke-linejoin="round"/><path d="M${f(g * .26)} ${f(-g * .11)}L${f(g * .48)} ${f(g * .11)}H${f(g * .26)}Z" fill="${S}"/></g>`; } return s + `<circle cx="${f(cx)}" cy="${f(cy - g * .27)}" r="${f(g * .085)}" fill="${S}"/><path d="M${f(cx - g * .1)} ${f(cy + g * .2)}L${f(cx)} ${f(cy - g * .17)}L${f(cx + g * .1)} ${f(cy + g * .2)}Z" fill="${S}"/>`; };
+  // Laufweiten der fetten Figtree je Zeichen, als Anteil der Schriftgröße
+  const LW = {" ":0.238,",":0.257,"A":0.714,"B":0.612,"C":0.725,"D":0.7,"E":0.589,"F":0.554,"G":0.743,"H":0.75,"I":0.289,"J":0.552,"K":0.666,"L":0.537,"M":0.857,"N":0.773,"O":0.787,"P":0.603,"Q":0.789,"R":0.645,"S":0.607,"T":0.584,"U":0.704,"V":0.722,"W":0.985,"X":0.679,"Y":0.647,"Z":0.632,"À":0.714,"Á":0.714,"Ç":0.725,"È":0.589,"É":0.589,"Í":0.289,"Î":0.289,"Ó":0.787,"’":0.219}, lauf = t => [...t].reduce((q, c) => q + (LW[c] || .66), 0);
   const andere = (ziel, orte, z, n) => z.misch(orte.filter(o => o.id !== ziel.id)).slice(0, n);
 
   // Irrgarten mit drei Ausgängen, von denen nur einer erreichbar ist
@@ -65,6 +77,35 @@
       P.forEach((o, i) => { const x = 48 + (i % 2) * 37, y = Math.floor(i / 2) * 33.2; s += feld(x, y, 35, 31.500, '#fff', .7) + bild(o.id, x + 4.500, y + 2.700, 26); });
       return { svg: s, pruef: () => P.filter(o => o.id === ziel.id).length === 1 };
     },
+    reihe(z, ziel, orte, stufe, motive) {
+      const M = z.misch(motive).slice(0, 3), mu = z.aus([[0, 1], [0, 0, 1], [0, 1, 2], [0, 1, 1]]), n = z.z(6, 7), lsg = mu[n % mu.length], b = 120 / (n + 1), P = andere(ziel, orte, z, 2), opt = z.misch([0, 1, 2]), zu = []; let s = '', i = 0;
+      for (let k = 0; k < n; k++) s += feld(k * b + .6, 4, b - 1.2, b - 1.2, '#fff', .6) + bild(M[mu[k % mu.length]], k * b + 1.800, 5.200, b - 3.600);
+      s += feld(n * b + .6, 4, b - 1.2, b - 1.2, G, .9) + txt(n * b + b / 2, 4 + b * .7, '?', b * .6, { dela: 1 });
+      opt.forEach((m, k) => { const o = m === lsg ? ziel : P[i++], x = 5 + k * 38.500; zu.push(o.id); s += feld(x, 30, 33, 66, '#fff', .7) + feld(x, 30, 33, 28, G, .7) + bild(M[m], x + 5, 32, 23) + pfeil(x + 16.500, 62.500, 1, 7) + bild(o.id, x + 4, 68, 25); });
+      return { svg: s, pruef: () => zu[opt.indexOf(mu[n % mu.length])] === ziel.id && zu.filter(q => q === ziel.id).length === 1 && new Set(zu).size === 3 };
+    },
+    gross(z, ziel, orte) {
+      const P = z.misch([ziel, ...andere(ziel, orte, z, 5)]), kl = z.misch([15, 18, 21, 24, 27]), gr = {}; let i = 0, s = feld(0, 0, 120, 98, '#fff', .7);
+      P.forEach((o, k) => { const g = o.id === ziel.id ? 37 : kl[i++]; gr[o.id] = g; const cx = 21 + (k % 3) * 39 + (z() - .5) * 4, cy = 26 + Math.floor(k / 3) * 46 + (z() - .5) * 4; s += bild(o.id, cx - g / 2, cy - g / 2, g, { dreh: z.z(-8, 8) }); });
+      return { svg: s, pruef: () => P.length === 6 && P.every(o => o.id === ziel.id || gr[o.id] <= gr[ziel.id] - 9) };
+    },
+    pfeile(z, ziel, orte, stufe) {
+      const nx = 6, ny = 4, c = 18, x0 = 6, y0 = 24, L = stufe ? z.z(8, 10) : z.z(5, 6), R4 = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+      for (let v = 0; v < 300; v++) {
+        let x = z.z(0, nx - 1), y = z.z(0, ny - 1); const weg = [[x, y]], zug = [];
+        while (zug.length < L) { const m = z.misch([0, 1, 2, 3]).find(r => { const a = x + R4[r][0], b = y + R4[r][1]; return a >= 0 && b >= 0 && a < nx && b < ny && !weg.some(q => q[0] === a && q[1] === b); }); if (m === undefined) break; x += R4[m][0]; y += R4[m][1]; weg.push([x, y]); zug.push(m); }
+        if (zug.length < L) continue; const frei = z.misch([...Array(nx * ny).keys()].filter(i => !weg.some(q => q[1] * nx + q[0] === i))).slice(0, 4); if (frei.length < 4) continue;
+        const P = andere(ziel, orte, z, 4); let s = '';
+        for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) s += feld(x0 + i * c, y0 + j * c, c, c, (i + j) % 2 ? '#fff' : '#fff6cf', .4);
+        s += `<rect x="${x0}" y="${y0}" width="${nx * c}" height="${ny * c}" fill="none" stroke="${S}" stroke-width=".9"/>` + bild('stern', x0 + weg[0][0] * c + 2.500, y0 + weg[0][1] * c + 2, c - 5) + bild(ziel.id, x0 + x * c + 1.500, y0 + y * c + 1.500, c - 3);
+        P.forEach((o, i) => { s += bild(o.id, x0 + (frei[i] % nx) * c + 1.500, y0 + Math.floor(frei[i] / nx) * c + 1.500, c - 3); });
+        const lauf = []; zug.forEach(m => { const l = lauf[lauf.length - 1]; if (stufe && l && l[0] === m) l[1]++; else lauf.push([m, 1]); });
+        const pb = Math.min(stufe ? 16 : 13, 120 / lauf.length), p0 = (120 - lauf.length * pb) / 2; lauf.forEach(([m, n], i) => { const px = p0 + i * pb; s += feld(px + .5, 2, pb - 1, 16, i % 2 ? '#fff' : G, .5) + (stufe ? txt(px + pb * .3, 12.600, n, 7, { dela: 1 }) + pfeil(px + pb * .68, 10, m, Math.min(7, pb * .46)) : pfeil(px + pb / 2, 10, m, Math.min(9, pb * .7))); });
+        const zx = x, zy = y;
+        return { svg: s, pruef: () => { let a = weg[0][0], b = weg[0][1]; for (const [m, n] of lauf) for (let i = 0; i < n; i++) { a += R4[m][0]; b += R4[m][1]; if (a < 0 || b < 0 || a >= nx || b >= ny) return false; } return a === zx && b === zy && !frei.includes(b * nx + a) && new Set([...frei, zy * nx + zx, weg[0][1] * nx + weg[0][0]]).size === 6; } };
+      }
+      return null;
+    },
     // ---------- ab 7: mit Buchstaben und Zahlen
     geheim(z, ziel, orte, stufe) {
       const v = vorrat(ziel.wort, stufe > 1 ? 18 : 14, z), sym = z.misch([...Array(20).keys()]).slice(0, v.length), sp = v.length > 14 ? 9 : 7, b = 120 / sp; let s = '';
@@ -99,6 +140,30 @@
       z.misch([ziel, ...P]).forEach((o, i) => { const y = 1 + i * 16.300; s += `<rect x="89" y="${y + 3.500}" width="5" height="5" fill="#fff" stroke="${S}" stroke-width=".6"/>` + bild(o.id, 97, y, 12) + txt(120, y + 15, kurz(o), Math.min(3, 30 / kurz(o).length * 1.4), { fett: 1, a: 'end' }); });
       return { svg: s, pruef: () => !finde(F, kurz(ziel)) && P.length === 5 && P.every(o => finde(F, kurz(o))) };
     },
+    abc(z, ziel) {
+      const b = 120 / 13, w = eng(ziel.wort); let s = '';
+      for (let r = 0; r < 2; r++) for (let i = 0; i < 13; i++) { const q = r * 13 + i, x = i * b, y = r * 17; s += feld(x + .3, y, b - .6, 15.500, '#fff', .4) + feld(x + .3, y, b - .6, 7, G, .4) + txt(x + b / 2, y + 5.400, q + 1, 4.600, { fett: 1 }) + txt(x + b / 2, y + 13.200, ABC[q], 5.400, { fett: 1 }); }
+      const zahl = [], k = kaesten(ziel.wort, 43, 10, (c, x, y, br) => { zahl.push(ABC.indexOf(c) + 1); return txt(x, y + 2.800, ABC.indexOf(c) + 1, Math.min(7.500, br * .52), { fett: 1 }); }, { max: 15 });
+      return { svg: s + k.svg, pruef: () => zahl.map(q => ABC[q - 1]).join('') === w && w.length > 1 };
+    },
+    schnecke(z, ziel, orte, stufe) {
+      const t = marken(ziel.wo), n = Math.max(4, Math.ceil(Math.sqrt(t.length))), c = Math.min(15, 92 / n), x0 = 62 - n * c / 2, y0 = (98 - n * c) / 2, bahn = []; let a = 0, e = n - 1, o = 0, u = n - 1;
+      while (a <= e && o <= u) { for (let x = a; x <= e; x++) bahn.push([x, o]); for (let y = o + 1; y <= u; y++) bahn.push([e, y]); if (o < u) for (let x = e - 1; x >= a; x--) bahn.push([x, u]); if (a < e) for (let y = u - 1; y > o; y--) bahn.push([a, y]); a++; e--; o++; u--; }
+      let s = feld(x0, y0, n * c, n * c, '#fff', .9), d = ''; const M = ([x, y]) => [x0 + (x + .5) * c, y0 + (y + .5) * c];
+      bahn.forEach((q, i) => { const [cx, cy] = M(q); d += (i ? 'L' : 'M') + cx.toFixed(2) + ' ' + cy.toFixed(2); });
+      if (stufe < 2) s += `<path d="${d}" fill="none" stroke="${G}" stroke-width="${(c * .56).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"/>`; else for (let i = 1; i < n; i++) s += `<path d="M${(x0 + i * c).toFixed(2)} ${y0.toFixed(2)}v${(n * c).toFixed(2)}M${x0.toFixed(2)} ${(y0 + i * c).toFixed(2)}h${(n * c).toFixed(2)}" stroke="${S}" stroke-width=".25" fill="none"/>`;
+      bahn.forEach((q, i) => { const [cx, cy] = M(q), m = t[i]; if (m === undefined) s += i === t.length ? bild('stern', cx - c * .32, cy - c * .34, c * .64) : ''; else if (m === '·') s += `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${(c * .07).toFixed(2)}" fill="${S}"/>`; else s += txt(cx, cy + c * .23, m, c * (m.length > 1 ? .5 : .62), { fett: 1 }); });
+      s += pfeil(x0 - 6.500, y0 + c / 2, 0, 9);
+      return { svg: s, pruef: () => bahn.length === n * n && new Set(bahn.map(q => q.join())).size === n * n && t.length <= n * n && t.join('').replace(/[·’]/g, '') === eng(ziel.wo) };
+    },
+    streifen(z, ziel, orte, stufe) {
+      const w = ziel.wo.toUpperCase().split(' '), Z = []; let q = ''; for (const a of w) { if ((q + ' ' + a).trim().length > 12 && q) { Z.push(q); q = a; } else q = (q + ' ' + a).trim(); } Z.push(q);
+      const gr = Math.min(16, 95 / Math.max(...Z.map(lauf))), h = gr * 1.28, n = stufe > 1 ? 7 : 5, bb = 100 / n, lu = stufe > 1 ? 2.800 : 4, hh = Math.max(34, Z.length * h + 12), x0 = (120 - n * bb - (n - 1) * lu) / 2, y0 = (98 - hh) / 2, id = 'sf' + z.z(1, 999999999); let perm, v = 0;
+      do { perm = z.misch([...Array(n).keys()]); } while (perm.some((p2, i) => p2 === i || (i && p2 === perm[i - 1] + 1)) && v++ < 200);
+      const inhalt = Z.map((a, i) => txt(50, (hh - Z.length * h) / 2 + gr * .9 + i * h, a, gr, { fett: 1 })).join(''); let s = '';
+      perm.forEach((von, k) => { const x = x0 + k * (bb + lu); s += `<clipPath id="${id}${k}"><rect x="${x.toFixed(2)}" y="${y0.toFixed(2)}" width="${bb.toFixed(2)}" height="${hh.toFixed(2)}"/></clipPath><rect x="${x.toFixed(2)}" y="${y0.toFixed(2)}" width="${bb.toFixed(2)}" height="${hh.toFixed(2)}" fill="#fff"/><g clip-path="url(#${id}${k})"><g transform="translate(${(x - von * bb).toFixed(2)} ${y0.toFixed(2)})">${inhalt}</g></g><rect x="${x.toFixed(2)}" y="${y0.toFixed(2)}" width="${bb.toFixed(2)}" height="${hh.toFixed(2)}" fill="none" stroke="${S}" stroke-width=".4" stroke-dasharray="2 1.500"/>`; });
+      return { svg: s, pruef: () => perm.slice().sort((a, b) => a - b).every((p2, i) => p2 === i) && perm.some((p2, i) => p2 !== i) && Z.join(' ') === ziel.wo.toUpperCase() };
+    },
     // ---------- ab 9
     caesar(z, ziel, orte, stufe, motive) {
       const k = z.z(3, 8), m = z.aus(motive), b = 120 / 13; let s = feld(0, 0, 120, 17, '#fff', .7); for (let i = 0; i < k; i++) s += bild(m, 60 - k * 7 + i * 14 + .5, 2, 13);
@@ -119,6 +184,19 @@
       const k = kaesten(ziel.wort, 40, 8, (c, x, y, br) => mo(MORSE[ABC.indexOf(c)], x, y + .6, Math.min(1.250, br / 12)), { n: 7, max: 17 });
       return { svg: s + k.svg, pruef: () => [...eng(ziel.wort)].every(c => v.includes(c)) };
     },
+    winkel(z, ziel) {
+      let s = ''; const g = 8, f = v => (+v).toFixed(2);
+      [0, 1].forEach(k => { const x = 4 + k * 30, y = 3; s += `<path d="M${x + g} ${y}v${3 * g}M${x + 2 * g} ${y}v${3 * g}M${x} ${y + g}h${3 * g}M${x} ${y + 2 * g}h${3 * g}" fill="none" stroke="${S}" stroke-width=".8" stroke-linecap="round"/>`; for (let i = 0; i < 9; i++) { const cx = x + (i % 3 + .5) * g, cy = y + (Math.floor(i / 3) + .5) * g; s += txt(cx - (k ? .9 : 0), cy + 1.900, ABC[k * 9 + i], 5, { fett: 1 }) + (k ? `<circle cx="${f(cx + 2.500)}" cy="${f(cy + 1.200)}" r=".8" fill="${S}"/>` : ''); } });
+      [0, 1].forEach(k => { const x = 66 + k * 28, y = 3, m = 12; s += `<path d="M${x} ${y}l${2 * m} ${2 * m}M${x + 2 * m} ${y}l${-2 * m} ${2 * m}" fill="none" stroke="${S}" stroke-width=".8" stroke-linecap="round"/>`; [[m, 6], [5, m + 1.900], [2 * m - 5, m + 1.900], [m, 2 * m - 2.500]].forEach(([dx, dy], i) => { s += txt(x + dx, y + dy, ABC[18 + k * 4 + i], 5, { fett: 1 }) + (k ? `<circle cx="${f(x + dx + [0, 3.300, -3.300, 0][i])}" cy="${f(y + dy + [3, -1.800, -1.800, -6.500][i])}" r=".8" fill="${S}"/>` : ''); }); });
+      const k = kaesten(ziel.wort, 38, 12, (c, x, y, br) => wz(c, x, y - .5, Math.min(8.500, br * .62)));
+      return { svg: s + k.svg, pruef: () => new Set([...ABC].map(c => JSON.stringify(winkel(c)))).size === 26 };
+    },
+    flaggen(z, ziel) {
+      const v = vorrat(ziel.wort, 14, z), b = 120 / 7; let s = '';
+      v.forEach((c, i) => { const x = (i % 7) * b, y = Math.floor(i / 7) * 18.500; s += feld(x + .5, y, b - 1, 17.300, '#fff', .45) + winker(c, x + b / 2 - 2.500, y + 8.500, 12.500) + txt(x + b - 3.600, y + 15.300, c, 5, { fett: 1 }); });
+      const k = kaesten(ziel.wort, 39, 13, (c, x, y, br) => winker(c, x, y + .3, Math.min(11.500, br * .95)));
+      return { svg: s + k.svg, pruef: () => [...eng(ziel.wort)].every(c => v.includes(c)) && new Set(Object.values(FLAGGE).map(q => q.slice().sort().join())).size === 26 };
+    },
     logik(z, ziel, orte, stufe, motive, T) {
       const w = o => eng(o.wort);
       for (let v = 0; v < 300; v++) {
@@ -134,6 +212,6 @@
     }
   };
   // Welche Rätsel zu welchem Alter gehören. Stufe 0 = 5 bis 6, 1 = 7 bis 8, 2 = 9 bis 11 Jahre
-  HQ.PLAN = [['wege', 'zaehlen', 'labyrinth', 'einzel', 'schatten'], ['geheim', 'gitter', 'labyrinth', 'salat', 'rechnen', 'spiegel'], ['caesar', 'gitter', 'koordinaten', 'logik', 'morse', 'labyrinth', 'rechnen', 'geheim']];
+  HQ.PLAN = [['wege', 'zaehlen', 'labyrinth', 'einzel', 'schatten', 'reihe', 'gross', 'pfeile'], ['geheim', 'gitter', 'labyrinth', 'salat', 'rechnen', 'spiegel', 'abc', 'pfeile', 'schnecke', 'streifen'], ['caesar', 'gitter', 'koordinaten', 'logik', 'morse', 'labyrinth', 'rechnen', 'geheim', 'winkel', 'flaggen', 'schnecke', 'streifen']];
   HQ.R = R; HQ.zufall = zufall; HQ.eng = eng; HQ.esc = esc; HQ.txt = txt; HQ.feld = feld; HQ.RB = BR; HQ.RH = HO;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,18 +1,32 @@
 # SeatAndCards
 
-> Paste your guest list, pick a style, done: a seating chart poster up to 24 × 36 in, with table numbers and place cards, in two languages if you like. Free preview.
+> Seating chart poster, place cards, invitation, menu card, welcome sign and thank-you card in one style. For weddings, birthdays and company events. Free preview.
 
-- Paste your guest list: One guest per line, copied from a spreadsheet or your notes. The site seats guests without a table.
-- Choose style and size: Four styles, six colours, A3 to A1 and inch sizes. In two languages if you like.
-- Have it printed: The poster comes from the print shop you choose, the cards from your printer at home.
+- Choose occasion and items: Wedding, birthday, anniversary, company event and more. You only take what you need.
+- Add your texts and guest list: Paste the guest list or upload it as a spreadsheet. Add your own picture or logo if you like.
+- Print or send: The poster comes from the print shop you choose, the cards from your printer at home. The invitation also comes in a phone format.
 
 ## Prices
+- Cards: €4.90 (Invitation, menu card, welcome sign and thank-you card, one or all of them)
 - Seating chart: €9.90 (Poster as a PDF, up to A1 or 24 × 36 in)
-- Seating chart with cards: €14.90 (Plus table numbers and place cards with cutting marks)
+- Seating chart with place cards: €14.90 (Plus table numbers and place cards with cutting marks)
+- Everything: €19.90 (Seating chart, table numbers, place cards and all cards)
 
 Orders are not open yet. Designing and the preview are free.
 
 ## Questions
+
+### Which celebrations is it for?
+Weddings, birthdays, anniversaries, family celebrations, graduations, company events, club events and Christmas parties. You choose the occasion and the site suggests fitting texts. You can change every text.
+
+### Can I use my own picture or logo?
+Yes. You load a picture from your device. It appears on the invitation, thank-you card and welcome sign, and on the seating chart if you like. The picture never leaves your device. Only use pictures you have the rights to.
+
+### Can I upload my guest list?
+Yes, as .csv, .txt or .xlsx. You can also copy it from a spreadsheet and paste it. The list is read only in your browser.
+
+### Can I send the invitation by phone?
+Yes. Choose the “For phones” size. The invitation then fits the screen and is easy to send in a chat.
 
 ### What should the guest list look like?
 One guest per line: name; table; meal. Table and meal are optional. The site recognises the separator, so you can copy straight from a spreadsheet.
