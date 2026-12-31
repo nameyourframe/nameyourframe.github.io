@@ -103,10 +103,10 @@ window.MosaikStart = function (H) {
   /* Breite Fenster: Arbeitsbereich, Fotos und Vorschau nebeneinander. Sonst Vorschau oben, Fotos als eigener Punkt */
   var breit = matchMedia('(min-width:1100px)');
   function plaetze() {
-    var box = $('#m-fotobox'), ziel = breit.matches ? $('#m-fotoplatz2') : $('#m-fotoplatz1'); if (box.parentNode !== ziel) ziel.appendChild(box); box.classList.toggle('kompakt', breit.matches);
+    var box = $('#m-fotobox'), ziel = $('#m-fotoplatz1'); if (box.parentNode !== ziel) ziel.appendChild(box); box.classList.remove('kompakt');
     $('#m-studio').dataset.s = S.step; $('#m-studio').classList.toggle('wahl', S.step === 'produkt' && !S.pw); requestAnimationFrame(blattStand); var sz = $('#m-szenenwahl'), z = breit.matches ? $('#m-buehne') : $(isCloth() ? '#m-groessenplatz' : '#m-raumplatz'); if (sz.parentNode !== z) z.appendChild(sz);
   }
-  breit.addEventListener('change', function () { if (breit.matches && S.step === 'fotos' && H.da()) go('studio'); plaetze(); kategorien(); vorschau(R.vor); });
+  breit.addEventListener('change', function () { plaetze(); kategorien(); vorschau(R.vor); });
   /* Schmale Fenster: Die Vorschau ist eingeklappt, die gelbe Leiste zeigt ein kleines Bild davon */
   function zu() { return !breit.matches && !R.vor && !document.documentElement.classList.contains('vollbild'); }
   function vorschau(an) { R.vor = !!an; $('#m-studio').classList.toggle('vzu', !R.vor); var b = $('#m-vorschauknopf'); b.setAttribute('aria-expanded', String(R.vor)); leiste(); if (R.plan) { stage.stop(); redraw(false); } }
@@ -141,20 +141,20 @@ window.MosaikStart = function (H) {
   $('#m-studio').classList.add('vzu');
   /* Kopf der Kategorie an den oberen Rand holen */
   function hinrollen(n, sanft) {
-    var k = breit.matches ? $('.schritt[data-s=' + n + ']') : $('.stufen'), b = sanft && !Buehne.ruhig() ? 'smooth' : 'instant'; if (!k) return; if (!breit.matches && n === FOLGE[0]) { window.scrollTo({ top: 0, behavior: 'instant' }); return; } if (breit.matches) { var e = $('#m-eingaben'), y = k.offsetTop - e.offsetTop - 12, u = y + k.offsetHeight + 24; if (y < e.scrollTop || u > e.scrollTop + e.clientHeight) e.scrollTo({ top: Math.max(0, y), behavior: b }); return; }
+    if (breit.matches) { $('#m-eingaben').scrollTop = 0; return; } var k = $('.stufen'); if (!k) return; if (n === FOLGE[0]) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
     var v = $('#m-buehne'), K = document.querySelector('.kopf'), o = v.offsetParent ? v.getBoundingClientRect().height : 0, kopf = K.offsetParent && getComputedStyle(K).position === 'sticky' ? K.offsetHeight : 0; window.scrollTo({ top: Math.max(0, k.getBoundingClientRect().top + window.scrollY - kopf - o - 10), behavior: 'instant' });
   }
   function auf(n) { go(n && n !== 'alle' ? 'studio-' + n : 'studio'); }
   R.gesehen = {};
   function step(n) {
-    if (ALLE.indexOf(n) < 0) n = 'alle'; if (n === 'alle' && !breit.matches) n = step.init ? FOLGE[0] : ALLE.indexOf(S.step) >= 0 && S.step !== 'alle' && S.pw ? S.step : FOLGE[0]; if (n === 'fotos' && breit.matches) n = 'alle'; var was = S.step, moved = was !== n; S.step = n; R.gesehen[was] = R.gesehen[n] = 1; karteZu();
+    if (ALLE.indexOf(n) < 0) n = 'alle'; if (n === 'alle') n = step.init ? FOLGE[0] : ALLE.indexOf(S.step) >= 0 && S.step !== 'alle' && S.pw ? S.step : FOLGE[0]; var was = S.step, moved = was !== n; S.step = n; R.gesehen[was] = R.gesehen[n] = 1; karteZu();
     kategorien(moved && step.init); produktZeigen(); plaetze(); $('#m-buehne').dataset.s = n; if ((moved || !step.init) && SICHT[n]) R.view = SICHT[n];
-    sync(); save(); blattZu(); if (moved || !step.init) { if (n !== 'alle') hinrollen(n, step.init); else if (moved && step.init && !breit.matches) hinrollen(was, false); } step.init = 1; rechnen();   /* beim ersten Öffnen bleibt die Seite oben, sonst verschwindet auf dem Tablet der Umschalter hinter der Vorschau */
+    sync(); save(); blattZu(); if (moved || !step.init) { hinrollen(n, step.init); } step.init = 1; rechnen();   /* beim ersten Öffnen bleibt die Seite oben, sonst verschwindet auf dem Tablet der Umschalter hinter der Vorschau */
   }
   /* Kopfzeilen der Kategorien: offen, erledigt, als Nächstes dran */
   var UNTER = { produkt: '', haupt: 'ausschnitt', kacheln: 'kachelart', farben: 'angleichung' };
   function kategorien(wechsel) {
-    var n = S.step, dran = !S.pw ? 'produkt' : !R.haupt ? 'haupt' : !breit.matches && !R.fotos.length ? 'fotos' : ['kacheln', 'farben', 'datei'].filter(function (k) { return !R.gesehen[k]; })[0];
+    var n = S.step, dran = !S.pw ? 'produkt' : !R.haupt ? 'haupt' : !R.fotos.length ? 'fotos' : ['kacheln', 'farben', 'datei'].filter(function (k) { return !R.gesehen[k]; })[0];
     $$('.schritt').forEach(function (s) {
       var k = s.dataset.s, on = k === n, b = $('.hauptkopf button', s), l = $('.hauptleib', s), war = !l.hidden; b.setAttribute('aria-expanded', String(on)); s.classList.toggle('offen', on); s.classList.toggle('dran', !on && k === dran); l.hidden = !on;
       if (on && !war) { l.classList.toggle('rein', !!wechsel); var u = k === 'produkt' ? (!S.pw ? 'produktart' : '') : k === 'haupt' && !R.haupt ? '' : UNTER[k]; $$('details.unter', l).forEach(function (d) { d.open = d.dataset.u === u; }); }
@@ -162,12 +162,11 @@ window.MosaikStart = function (H) {
   }
   /* Fußleiste auf schmalen Fenstern: links immer zurück, rechts der nächste Punkt */
   var FOLGE = ALLE.slice(0, 6), PUNKT = { produkt: 'Produkt', haupt: 'Hauptbild', fotos: 'Fotos', kacheln: 'Kacheln', farben: 'Farben', datei: 'Druckdatei' };
-  var stufen; function fuss(n) { if (n === 'alle') return; stufen = stufen || Stufen($('.schritt'), FOLGE, function (k) { return T(PUNKT[k]); }, auf); stufen(n); var nx = FOLGE[FOLGE.indexOf(n) + 1], f = $('#m-fertigknopf'); $('#m-menueknopf').textContent = n === FOLGE[0] ? 'Startseite' : 'Zurück'; f.hidden = false; f.textContent = nx ? 'Weiter: ' + T(PUNKT[nx]) : 'Original bestellen'; f.dataset.n = nx || ''; }
-  $$('.hauptkopf button').forEach(function (b) { var n = b.id.slice(4); b.onclick = function () { if (breit.matches) auf(S.step === n ? '' : n); }; });
+  var stufen; function fuss(n) { if (n === 'alle') return; stufen = stufen || Stufen($('.schritt'), FOLGE, function (k) { return T(PUNKT[k]); }, auf); stufen(n); var nx = FOLGE[FOLGE.indexOf(n) + 1], f = $('#m-fertigknopf'); $('#m-menueknopf').textContent = 'Zurück'; f.hidden = false; f.textContent = nx ? 'Weiter' : 'Original bestellen'; f.dataset.n = nx || ''; }
+  $$('.hauptleib').forEach(function (l) { Reiter(l); });
   $('#m-fertigknopf').onclick = function () { if (S.step === 'produkt' && !S.pw) { var w = $('.produktwahl'); w.classList.remove('stups'); void w.offsetWidth; w.classList.add('stups'); w.scrollIntoView({ block: 'center' }); return; } if (this.dataset.n) { auf(this.dataset.n); return; } var sp = $('#m-speichern'), z = $('#m-agbzeile'), a = $('#m-agbja'); if (sp && !sp.disabled && a.checked) { sp.click(); return; } z.classList.remove('stups'); void z.offsetWidth; z.classList.add('stups'); (a.checked ? sp : z).scrollIntoView({ block: 'center', behavior: Buehne.ruhig() ? 'auto' : 'smooth' }); if (!a.checked) a.focus({ preventScroll: true }); }; $('#m-menueknopf').onclick = function () { var i = FOLGE.indexOf(S.step); if (i < 1) go('start'); else auf(FOLGE[i - 1]); };
   $$('details.unter').forEach(function (d) { d.addEventListener('toggle', function () {
     if (!d.open) return; $$('details.unter[open]', d.parentNode).forEach(function (o) { if (o !== d) o.open = false; }); var u = d.dataset.u; if (u === 'raum' || u === 'groesse') { blattZu(); blattStand(); if (isCloth()) sizes(); } if (u === 'raum' || u === 'groesse' || u === 'person') { if (R.view !== 'szene') { R.view = 'szene'; sync(); redraw(true); } }
-    var L = d.closest('.hauptleib'); if (L && breit.matches) { var e = $('#m-eingaben'), y = d.getBoundingClientRect(), r = e.getBoundingClientRect(); if (y.bottom > r.bottom - 8) e.scrollBy({ top: Math.min(y.bottom - r.bottom + 16, y.top - r.top - 8), behavior: Buehne.ruhig() ? 'auto' : 'smooth' }); }
   }); });
   function unter(u) { var d = $('details.unter[data-u=' + u + ']'); if (d) d.open = true; }
 
@@ -400,7 +399,7 @@ window.MosaikStart = function (H) {
 
   /* ================= Mosaik berechnen ================= */
   /* Ein Helfer rechnet schnell für die Vorschau, ein zweiter danach gründlich. Alles bleibt im Browser. */
-  function helfer() { var w = null; try { w = new Worker('js/mosaik-helfer.js?v=47'); } catch (e) {} return w; }
+  function helfer() { var w = null; try { w = new Worker('js/mosaik-helfer.js?v=48'); } catch (e) {} return w; }
   var schnell = helfer(), fein = null, wartet = {}, nr = 0;
   if (schnell) schnell.onmessage = function (e) { var d = e.data, f = wartet[d.nr]; if (!f) return; delete wartet[d.nr]; f(d); };
   function frage(q) { return new Promise(function (ok) { q.nr = ++nr; if (schnell) { wartet[q.nr] = ok; schnell.postMessage(q); } else setTimeout(function () { ok(q.art === 'merkmal' ? { m: Mosaik.merkmal(q.rgba, q.w, q.h, q.ar) } : { plan: Mosaik.plane(q.auftrag) }); }, 0); }); }

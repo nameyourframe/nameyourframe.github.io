@@ -99,11 +99,18 @@
     })(t0);
     return function () { on = false; };
   }
-  /* Schmale Fenster: Schritt für Schritt. Oben stehen die Nummern, unten Zurück und Weiter */
+  /* Schritt für Schritt, auf jedem Fenster gleich: oben die Nummern von links nach rechts, unten Zurück und Weiter */
   root.Stufen = function (platz, folge, name, geh) {
     var W = { de: ['Schritt {a} von {b}: ', 'Schritte'], en: ['Step {a} of {b}: ', 'Steps'], es: ['Paso {a} de {b}: ', 'Pasos'], fr: ['Étape {a} sur {b} : ', 'Étapes'] }[document.documentElement.lang] || ['{a}/{b} ', ''], o = document.createElement('ol'), weit = 0;
     o.className = 'stufen'; o.setAttribute('aria-label', W[1]); o.setAttribute('translate', 'no'); folge.forEach(function (n, i) { var l = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.onclick = function () { geh(n); }; l.appendChild(b); o.appendChild(l); }); platz.parentNode.insertBefore(o, platz);
     return function (n) { var j = folge.indexOf(n); weit = Math.max(weit, j); [].forEach.call(o.children, function (l, i) { var b = l.firstChild; b.className = i < j || (i !== j && i <= weit) ? 'fertig' : ''; if (i === j) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.setAttribute('aria-label', W[0].replace('{a}', i + 1).replace('{b}', folge.length) + name(folge[i])); }); };
+  };
+  /* Punkte innerhalb eines Schritts: nebeneinander als Reiter, immer genau einer offen */
+  root.Reiter = function (leib) {
+    var D = [].filter.call(leib.children, function (d) { return d.matches('details.unter'); }); if (D.length < 2) return; var r = document.createElement('div'), K, los = 0; r.className = 'reiter';
+    K = D.map(function (d) { var b = document.createElement('button'), t = d.querySelector('summary>b'), w = d.querySelector('summary>.wert'); b.type = 'button'; b.dataset.zu = d.dataset.u; b.appendChild(t.cloneNode(true)); b.querySelectorAll('[id]').forEach(function (e) { e.removeAttribute('id'); }); if (w) { var v = document.createElement('span'); v.className = 'wert'; v.dataset.wert = w.dataset.wert; b.appendChild(v); } b.onclick = function () { if (!d.open) d.open = true; }; r.appendChild(b); return b; });
+    function neu() { los = 0; var da = D.filter(function (d) { return !d.hidden; }); r.dataset.n = da.length; if (da.length && !da.some(function (d) { return d.open; })) da[0].open = true; D.forEach(function (d, i) { K[i].hidden = d.hidden; K[i].setAttribute('aria-pressed', String(!!d.open && !d.hidden)); var a = K[i].querySelector('b'), t = d.querySelector('summary>b').textContent; if (a.textContent !== t) a.textContent = t; }); }
+    var M = new MutationObserver(function () { if (!los) { los = 1; Promise.resolve().then(neu); } }); D.forEach(function (d) { d.classList.add('gereiht'); M.observe(d, { attributes: true, attributeFilter: ['hidden', 'open'] }); }); leib.insertBefore(r, D[0]); neu();
   };
   root.Buehne = { create: create, schneiden: schneiden, ruhig: ruhig };
 })(window);
