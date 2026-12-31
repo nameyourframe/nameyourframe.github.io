@@ -7,8 +7,11 @@
 - Download video or book: The video in portrait format for any messenger, the book as a PDF for the copy shop.
 
 ## Prices
-- Year in review: €2.99 (An HD video with music, up to 40 cards, a mosaic and fireworks with your names)
-- Chat book: €2.99 (All messages as a PDF for printing)
+- 1 original: €2.99 (One video or one book for one chat)
+- 2 originals: €4.99 (about €2.50 per original)
+- 3 originals: €6.50 (about €2.17 per original)
+- 5 originals: €10.00 (about €2.00 per original)
+- 10 originals: €15.00 (about €1.50 per original)
 
 Orders are not open yet. Designing and the preview are free.
 
@@ -16,6 +19,9 @@ Orders are not open yet. Designing and the preview are free.
 
 ### Is my chat uploaded?
 No. The file is only read in your browser. It is not transmitted and not stored. When you close the page, it is gone.
+
+### How do the packages work?
+You buy 1, 2, 3, 5 or 10 originals. Each original is one video or one book for one chat, in any order. After the purchase the page shows how many you have left. The link in the e-mail opens your package on any device, and you may pass it on. An original only counts when you download it, and the same original counts only once. Packages are valid for three years.
 
 ### What does the video show?
 Up to 40 cards: the number of messages, your five topics, the most frequent words and emojis, the busiest day, who writes first, who has the last word, a sweet message, your pictures as a mosaic and, at the end, fireworks with your names. You can switch off every card.
