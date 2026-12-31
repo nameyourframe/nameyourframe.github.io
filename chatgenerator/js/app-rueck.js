@@ -1,5 +1,5 @@
 /* Chatgenerator – Bedienung des Jahresrückblicks: Abspielen, Karten wählen, eigene Bilder. Alles bleibt im Browser, nichts wird gespeichert. */
-(function () { 'use strict'; const { $, f, wert, T } = FAM, K = window.RUECK, K2 = window.RUECK2, MO = window.MOSAIK, C = window.BUCH, loc = { en: 'en-US', de: 'de-DE', es: 'es-ES', fr: 'fr-FR' }[T.l], ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function () { 'use strict'; const { $, f, wert, T } = FAM, K = window.RUECK, K2 = window.RUECK2, MO = window.MOSAIK, C = window.BUCH, loc = { en: 'en-US', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL', pt: 'pt-PT' }[T.l], ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cv = $('#film-bild'), c = cv.getContext('2d'), striche = $('#film-striche'), bst = $('#film-pause'), bton = $('#film-ton'), stand = $('#film-stand');
   let zielDatei = null, P = { S: [], dauer: 0 }, t = 0, an = false, letzt = 0, karte = -1, eigen = [], chatbilder = {}, bspN = null, demo = null, rechnung = {}, altCh = null, letzteD = null, ziel = null, mosaikAlt = null, titelEigen = false, unterEigen = false, vorEigen = false, widEigen = false, ton = null, lauf = 0, erst = true;
   // ---------- Abspielen

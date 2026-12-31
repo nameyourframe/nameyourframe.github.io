@@ -73,3 +73,5 @@ You get a PDF file. Have it printed and bound wherever you like.
 - Deutsch: https://nameyourframe.github.io/chatgenerator/de.html
 - Español: https://nameyourframe.github.io/chatgenerator/es.html
 - Français: https://nameyourframe.github.io/chatgenerator/fr.html
+- Nederlands: https://nameyourframe.github.io/chatgenerator/nl.html
+- Português: https://nameyourframe.github.io/chatgenerator/pt.html

@@ -2,7 +2,7 @@
 
 > NameYourFrame is an online generator for two kinds of designs: a word cloud in which names fill a silhouette, and a photo mosaic built from your own photos. The result is a print file for posters, canvas, acrylic glass, metal, T-shirts, sweatshirts and hoodies. Designing is free and needs no account. Everything is computed in the browser; names and photos stay on the device.
 
-Operator: Lars Kober Digitale Medien, Weitefeld, Germany. Languages: English, German, Spanish, French. Last updated: 2026-12-30.
+Operator: Lars Kober Digitale Medien, Weitefeld, Germany. Languages: English, German, Spanish, French, Dutch, Portuguese. Last updated: 2026-12-30.
 
 ## Facts
 
@@ -17,7 +17,7 @@ Operator: Lars Kober Digitale Medien, Weitefeld, Germany. Languages: English, Ge
 - Computed in the browser, names and photos stay on the device
 - No account needed to design
 - Word cloud from an exported chat or your own text
-- Interface in English, German, Spanish and French
+- Six languages: English, German, Spanish, French, Dutch and Portuguese
 - NameYourFrame delivers print files and does not print or ship products
 - The free draft carries a dart as copy protection; the original file without it costs €5.99 as a word cloud and €9.90 as a photo mosaic, three designs together €12.90 or €21.90, the package for clubs, classes and companies with the right to sell prints €24.90, final prices (orders open soon)
 
@@ -104,6 +104,48 @@ Operator: Lars Kober Digitale Medien, Weitefeld, Germany. Languages: English, Ge
 - [Créer un t-shirt avec des prénoms](https://nameyourframe.github.io/t-shirt-prenoms/): Motif pour t-shirt ou sweat avec les prénoms de l’équipe, de la classe ou du groupe : choisissez la forme, collez les prénoms, enregistrez un PNG transparent.
 - [Créer un nuage de mots en forme](https://nameyourframe.github.io/nuage-de-mots-en-forme/): Nuage de mots en cœur, en animal ou en guitare : saisissez des prénoms, choisissez la forme, enregistrez un PNG ou SVG prêt à imprimer. Gratuit et sans compte.
 - [Votre conversation en nuage de mots](https://nameyourframe.github.io/nuage-de-mots-de-votre-conversation/): Nuage de mots d’une conversation : chargez la discussion exportée, les mots les plus fréquents remplissent une bulle, un cœur ou une autre forme. Gratuit.
+
+## Pagina’s (Nederlands)
+
+- [NameYourFrame](https://nameyourframe.github.io/nl.html): Namen als hart, gitaar of als je eigen hond: woordwolk in 424 vormen of mozaïek van je eigen foto’s. Gratis ontwerpen, drukklaar als PNG en SVG.
+- [Woordkunst voor de bruiloft met alle namen](https://nameyourframe.github.io/bruiloft-woordkunst/): Cadeau voor de bruiloft: het bruidspaar groot, alle gasten eromheen, in de vorm van twee harten, ringen of een bruidspaar. Gratis ontwerpen, drukklaar.
+- [Persoonlijk beeld voor de verjaardag](https://nameyourframe.github.io/verjaardag-woordkunst/): Persoonlijk verjaardagscadeau: vrienden en familie als woordwolk in de vorm van het getal, een cadeau of een hobby. Voor 18, 30, 50 of 80. Gratis ontwerpen.
+- [Familiebeeld met alle namen](https://nameyourframe.github.io/familie-woordkunst-met-namen/): Familie als woordkunst: ouders, kinderen, grootouders en huisdieren in één vorm, zoals een gezin, een huis of een levensboom. Gratis ontwerpen, drukklaar.
+- [Cadeau voor opa en oma met de namen van de kleinkinderen](https://nameyourframe.github.io/cadeau-opa-oma-met-namen/): Cadeau voor opa en oma: de namen van alle kinderen, kleinkinderen en achterkleinkinderen als levensboom, hart of paar. Canvas of poster. Gratis ontwerpen.
+- [Moederdagcadeau met de namen van de kinderen](https://nameyourframe.github.io/moederdag-cadeau-met-namen/): Woordkunst voor Moederdag: de namen van kinderen en kleinkinderen in een roos, een hart of een moeder met kind. In een paar minuten ontworpen, drukklaar.
+- [Vaderdagcadeau met de namen van de kinderen](https://nameyourframe.github.io/vaderdag-cadeau-met-namen/): Woordkunst voor Vaderdag: de namen van de kinderen in een vader met kind, in gereedschap of in papa’s hobby. Gratis ontwerpen, drukklaar.
+- [Kerstcadeau met de namen van de familie](https://nameyourframe.github.io/kerstcadeau-met-familienamen/): Woordkunst voor Kerstmis: de hele familie in een kerstboom, een ster of een cadeau. In een paar minuten ontworpen, drukklaar als bestand.
+- [Je huisdier als woordwolk](https://nameyourframe.github.io/huisdier-woordkunst-van-foto/): De foto van je hond, kat of paard wordt een silhouet vol koosnaampjes. De foto blijft op je apparaat.
+- [Afscheidscadeau met alle namen](https://nameyourframe.github.io/afscheidscadeau-met-namen/): Afscheidscadeau voor een juf, een trainer of een collega: alle namen van de groep in één vorm, als poster of canvas. Gratis ontwerpen.
+- [Ontwerp voor het schoolafscheid met alle namen](https://nameyourframe.github.io/klassenshirt-met-alle-namen/): Klassenshirt en poster met alle namen: de hele klas in het jaartal, een stapel boeken of jullie motto. Gratis ontwerpen, drukklaar.
+- [Teamcadeau met alle namen](https://nameyourframe.github.io/teamcadeau-met-namen/): Cadeau voor een trainer, een team of een club: alle namen in een beker, een shirt of een speler. Voor kampioenschap, jubileum en afscheid. Gratis ontwerpen.
+- [Hart van namen ontwerpen](https://nameyourframe.github.io/hart-van-namen/): Een hart van de namen van je familie, vrienden of bruiloftsgasten: typ de namen, kies kleuren en print het als poster, canvas of shirt.
+- [Wereldkaart van je reisbestemmingen](https://nameyourframe.github.io/wereldkaart-woordkunst-reizen/): Woordkunst voor reizigers: alle plekken waar je bent geweest in een wereldkaart, een continent, een land of een koffer. Gratis ontwerpen, drukklaar.
+- [Mozaïek van je eigen foto’s maken](https://nameyourframe.github.io/fotomozaiek-maken/): Fotomozaïek online: één hoofdfoto, 30 tot 1.000 eigen foto’s, 13 tegelvormen. Berekend in je browser, drukklaar voor canvas en poster.
+- [Shirtontwerp van namen maken](https://nameyourframe.github.io/shirt-ontwerp-met-namen/): Ontwerp voor T-shirt en hoodie van alle namen van een team, een klas of een groep: kies een vorm, plak de namen, sla een transparante PNG op.
+- [Woordwolk in een vorm maken](https://nameyourframe.github.io/woordwolk-in-vorm/): Woordwolk als hart, dier of gitaar: typ namen, kies een vorm en sla een drukklare PNG of SVG op. Gratis ontwerpen, zonder account.
+- [Jullie chat als woordwolk](https://nameyourframe.github.io/chat-woordwolk/): Woordwolk van een chat: laad je geëxporteerde chat en de meest gebruikte woorden en namen vullen een tekstballon, een hart of een andere vorm. Drukklaar.
+
+## Páginas (Português)
+
+- [NameYourFrame](https://nameyourframe.github.io/pt.html): Nomes em forma de coração, guitarra ou do seu cão: nuvem de palavras em 424 formas ou mosaico com as suas fotos. Crie grátis, pronto a imprimir em PNG e SVG.
+- [Quadro de casamento com todos os nomes](https://nameyourframe.github.io/quadro-de-casamento-com-nomes/): Presente de casamento: os noivos em grande, todos os convidados à volta, em forma de dois corações, alianças ou par de noivos. Crie grátis, pronto a imprimir.
+- [Quadro de aniversário personalizado](https://nameyourframe.github.io/quadro-de-aniversario-com-nomes/): Presente de aniversário personalizado: amigos e família em nuvem de palavras com a forma do número, de um presente ou de um passatempo. Crie grátis.
+- [Quadro de família com todos os nomes](https://nameyourframe.github.io/quadro-de-familia-com-nomes/): Quadro de família: pais, filhos, avós e animais numa só forma, como uma família, uma casa ou uma árvore da vida. Crie grátis, pronto a imprimir.
+- [Presente para os avós com os nomes dos netos](https://nameyourframe.github.io/presente-para-avos-com-nomes/): Presente para os avós: os nomes de todos os filhos, netos e bisnetos em árvore da vida, coração ou casal. Tela ou póster. Crie grátis.
+- [Presente do Dia da Mãe com os nomes dos filhos](https://nameyourframe.github.io/presente-dia-da-mae-com-nomes/): Presente do Dia da Mãe: os nomes dos filhos e netos numa rosa, num coração ou numa mãe com filho. Cria-se em minutos, pronto a imprimir.
+- [Presente do Dia do Pai com os nomes dos filhos](https://nameyourframe.github.io/presente-dia-do-pai-com-nomes/): Presente do Dia do Pai: os nomes dos filhos num pai com filho, em ferramentas ou no passatempo do pai. Crie grátis, pronto a imprimir.
+- [Presente de Natal com os nomes da família](https://nameyourframe.github.io/presente-de-natal-com-nomes/): Presente de Natal: a família inteira num pinheiro, numa estrela ou num presente. Cria-se em minutos, ficheiro pronto a imprimir.
+- [O seu animal em nuvem de palavras](https://nameyourframe.github.io/retrato-de-animal-com-nomes/): A foto do seu cão, gato ou cavalo torna-se uma silhueta cheia de alcunhas. A foto fica no seu dispositivo.
+- [Presente de despedida com todos os nomes](https://nameyourframe.github.io/presente-de-despedida-com-nomes/): Presente de despedida para uma educadora, um treinador ou um colega: todos os nomes do grupo numa só forma, em póster ou tela. Crie grátis.
+- [Design de fim de curso com todos os nomes](https://nameyourframe.github.io/t-shirt-de-turma-com-nomes/): T-shirt e póster de turma com todos os nomes: a turma inteira no ano, numa pilha de livros ou no vosso lema. Crie grátis, pronto a imprimir.
+- [Presente de equipa com todos os nomes](https://nameyourframe.github.io/presente-de-equipa-com-nomes/): Presente para um treinador, uma equipa ou um clube: todos os nomes numa taça, numa camisola ou num jogador. Para campeonatos e despedidas. Crie grátis.
+- [Criar um coração de nomes](https://nameyourframe.github.io/coracao-de-nomes/): Um coração com os nomes da família, dos amigos ou dos convidados do casamento: escreva os nomes, escolha cores e imprima em póster, tela ou T-shirt.
+- [Mapa-múndi com os seus destinos de viagem](https://nameyourframe.github.io/mapa-mundi-com-viagens/): Quadro de viagens: todos os lugares onde esteve num mapa-múndi, num continente, num país ou numa mala. Crie grátis, pronto a imprimir em PNG e SVG.
+- [Criar um mosaico com as suas próprias fotos](https://nameyourframe.github.io/mosaico-com-as-suas-fotos/): Mosaico de fotos online: uma imagem principal, 30 a 1000 fotos suas, 13 formas de peças. Calculado no navegador, pronto a imprimir em tela e póster.
+- [Criar um design de T-shirt com nomes](https://nameyourframe.github.io/design-de-t-shirt-com-nomes/): Design para T-shirt e hoodie com todos os nomes de uma equipa, turma ou grupo: escolha a forma, cole os nomes, guarde um PNG transparente.
+- [Criar uma nuvem de palavras com forma](https://nameyourframe.github.io/nuvem-de-palavras-com-forma/): Nuvem de palavras em forma de coração, animal ou guitarra: escreva nomes, escolha a forma e guarde um PNG ou SVG pronto a imprimir. Grátis, sem conta.
+- [A vossa conversa em nuvem de palavras](https://nameyourframe.github.io/nuvem-de-palavras-de-conversa/): Nuvem de palavras de uma conversa: carregue a conversa exportada e as palavras e os nomes mais usados preenchem um balão, um coração ou outra forma.
 
 ## Questions and answers
 

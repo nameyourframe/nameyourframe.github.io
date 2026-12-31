@@ -7,7 +7,7 @@ window.MosaikStart = function (H) {
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   /* Sprache: Die englische Seite lädt vorher js/en.js, das alle Texte übersetzt */
   var LG = document.documentElement.lang, EN = LG !== 'de', T = window.TM || function (t) { return t; };
-  function de(n, d) { return Number(n).toLocaleString({ de: 'de-DE', en: 'en-US', es: 'es-ES', fr: 'fr-FR' }[LG], { maximumFractionDigits: d === undefined ? 1 : d }); }
+  function de(n, d) { return Number(n).toLocaleString({ de: 'de-DE', en: 'en-US', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL', pt: 'pt-PT' }[LG], { maximumFractionDigits: d === undefined ? 1 : d }); }
   /* ---------- Produkte ---------- */
   var PRODUCTS = [
     { id: 'leinwand', name: 'Leinwand', art: 'wand', icon: '<path d="M6 9h31v29H6zM37 9l5 4v29H11l-5-4M37 38l5 4"/>' },
@@ -399,7 +399,7 @@ window.MosaikStart = function (H) {
 
   /* ================= Mosaik berechnen ================= */
   /* Ein Helfer rechnet schnell für die Vorschau, ein zweiter danach gründlich. Alles bleibt im Browser. */
-  function helfer() { var w = null; try { w = new Worker('js/mosaik-helfer.js?v=50'); } catch (e) {} return w; }
+  function helfer() { var w = null; try { w = new Worker('js/mosaik-helfer.js?v=51'); } catch (e) {} return w; }
   var schnell = helfer(), fein = null, wartet = {}, nr = 0;
   if (schnell) schnell.onmessage = function (e) { var d = e.data, f = wartet[d.nr]; if (!f) return; delete wartet[d.nr]; f(d); };
   function frage(q) { return new Promise(function (ok) { q.nr = ++nr; if (schnell) { wartet[q.nr] = ok; schnell.postMessage(q); } else setTimeout(function () { ok(q.art === 'merkmal' ? { m: Mosaik.merkmal(q.rgba, q.w, q.h, q.ar) } : { plan: Mosaik.plane(q.auftrag) }); }, 0); }); }

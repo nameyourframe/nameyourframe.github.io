@@ -101,7 +101,7 @@
   }
   /* Schritt für Schritt, auf jedem Fenster gleich: oben die Nummern von links nach rechts, unten Zurück und Weiter */
   root.Stufen = function (platz, folge, name, geh) {
-    var W = { de: ['Schritt {a} von {b}: ', 'Schritte'], en: ['Step {a} of {b}: ', 'Steps'], es: ['Paso {a} de {b}: ', 'Pasos'], fr: ['Étape {a} sur {b} : ', 'Étapes'] }[document.documentElement.lang] || ['{a}/{b} ', ''], o = document.createElement('ol'), weit = 0;
+    var W = { de: ['Schritt {a} von {b}: ', 'Schritte'], en: ['Step {a} of {b}: ', 'Steps'], es: ['Paso {a} de {b}: ', 'Pasos'], fr: ['Étape {a} sur {b} : ', 'Étapes'], nl: ['Stap {a} van {b}: ', 'Stappen'], pt: ['Passo {a} de {b}: ', 'Passos'] }[document.documentElement.lang] || ['{a}/{b} ', ''], o = document.createElement('ol'), weit = 0;
     o.className = 'stufen'; o.setAttribute('aria-label', W[1]); o.setAttribute('translate', 'no'); folge.forEach(function (n, i) { var l = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.onclick = function () { geh(n); }; l.appendChild(b); o.appendChild(l); }); platz.parentNode.insertBefore(o, platz);
     return function (n) { var j = folge.indexOf(n); weit = Math.max(weit, j); [].forEach.call(o.children, function (l, i) { var b = l.firstChild; b.className = i < j || (i !== j && i <= weit) ? 'fertig' : ''; if (i === j) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.setAttribute('aria-label', W[0].replace('{a}', i + 1).replace('{b}', folge.length) + name(folge[i])); }); };
   };
