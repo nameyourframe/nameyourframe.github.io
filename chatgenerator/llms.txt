@@ -48,7 +48,7 @@ Filler words like “and” or “I” do not count, and neither do greetings li
 It is a little tune of our own that your device generates itself. You can switch it off.
 
 ### How large is the video?
-One MP4 file in HD with 720 × 1280 pixels, about 6 MB per minute. Three minutes are about 18 MB. The very end shows a short note about NameYourFrame. You can switch it off in the list of cards.
+One MP4 file in HD with 720 × 1280 pixels, about 9 MB per minute. Three minutes are about 27 MB. The very end shows a short note about NameYourFrame. You can switch it off in the list of cards.
 
 ### How long may the chat be?
 Up to 500,000 messages and 2 GB per file. Everything is calculated on your device, so very long chats take a little longer on older phones.
