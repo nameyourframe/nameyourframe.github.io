@@ -110,5 +110,7 @@
   // ---------- Erfundener Beispielchat: ergänzt Alltag, eine Meinungsverschiedenheit und eine liebe Nachricht
   const beispiel = (N, x, A, Bn) => { const aus = [...N], r = i => zz(i, 9); for (let d = 0; d < 365; d++) if ((d < 218 || d > 224) && zz(d, 4) < .7) { const e = zz(d, 6) < .62; aus.push({ d: new Date(N[0].d.getFullYear(), 0, 1 + d, 6, (e ? 25 : 40) + Math.floor(zz(d, 8) * 80)), n: e ? A : Bn, t: x.mehr[zz(d, 3) < .16 ? 29 : 33] === undefined ? N[0].t : zz(d, 3) < .16 ? x.mehr[29] : N[0].t }); } x.mehr.forEach((t, i) => { for (let k = 0; k < 3 + Math.floor(r(i) * 9); k++) { const q = N[Math.floor(zz(i * 31 + k, 5) * N.length)]; aus.push({ d: new Date(+q.d + 6e4), n: zz(i, k) < .5 ? A : Bn, t }); } }); const tag = (mo, d, h, mi) => new Date(N[0].d.getFullYear(), mo, d, h, mi); x.nachher.forEach((t, i) => aus.push({ d: tag(9, 14, 21, 40 + i * 4), n: i % 2 ? A : Bn, t })); aus.push({ d: tag(4, 9, 22, 14), n: Bn, t: x.lieb }); return aus.sort((a, b) => a.d - b.d); };
 
-  W.RUECK2 = { ORDNUNG, mehr, szenen, nach, finale, beispiel, spracheVon, THEMEN: W.THEMEN.IDS };
+  // Kleines Poster aus Namen und Wörtern, auch außerhalb des Videos
+  const poster = (c, b, h, worte) => { c.fillStyle = '#fff'; c.fillRect(0, 0, b, h); c.save(); c.translate(b / 2, h / 2); wolkeZeichnen(c, wortbild(worte), b * .86, h * .86); c.restore(); };
+  W.RUECK2 = { poster, ORDNUNG, mehr, szenen, nach, finale, beispiel, spracheVon, THEMEN: W.THEMEN.IDS };
 })(typeof window !== 'undefined' ? window : globalThis);

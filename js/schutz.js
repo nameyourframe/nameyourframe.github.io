@@ -24,6 +24,7 @@
   window.addEventListener('blur', function () { verdeckt(true); }); window.addEventListener('focus', function () { verdeckt(false); }); document.addEventListener('visibilitychange', function () { verdeckt(document.hidden || !document.hasFocus()); });
   document.addEventListener('pointerdown', function () { if (document.documentElement.classList.contains('verdeckt')) verdeckt(false); }, true);
   document.addEventListener('keydown', function (e) { var k = (e.key || '').toLowerCase(); if (k === 'printscreen' || (e.metaKey && e.shiftKey) || ((e.ctrlKey || e.metaKey) && (k === 'p' || k === 's')) || (e.ctrlKey && e.shiftKey && k === 's')) { verdeckt(true, 2500); if (k === 's' && !e.shiftKey && (e.ctrlKey || e.metaKey)) e.preventDefault(); } }, true);
-  document.addEventListener('keyup', function (e) { if (e.key === 'PrintScreen') verdeckt(true, 2500); }, true); window.addEventListener('beforeprint', function () { verdeckt(true, 2500); });
+  /* Druck-Taste: Das Bild ist dann schon in der Zwischenablage, dort ersetzt es ein kurzer Text */
+  document.addEventListener('keyup', function (e) { if (e.key !== 'PrintScreen') return; verdeckt(true, 2500); var b = document.querySelector('.buehne'); if (b && b.offsetParent) try { navigator.clipboard.writeText('© ' + WORT).catch(function () {}); } catch (x) {} }, true); window.addEventListener('beforeprint', function () { verdeckt(true, 2500); });
   root.Schutz = { ki: ki, jpg: jpg, mk: mk };
 })(window);
