@@ -29,3 +29,9 @@
 /* Hinweis auf die eigene Sprache */
 .sprachhinweis{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;background:var(--tinte);color:#fff;padding:10px 54px 10px 16px;position:relative;font-weight:700}.sprachhinweis a{color:var(--gelb)}@media (max-width:599px){.sprachhinweis{padding-block:12px}.sprachhinweis span{display:none}}.sprachhinweis button{position:absolute;right:6px;top:50%;width:44px;height:44px;margin-top:-22px;border:0;background:none;color:#fff;font:700 1.5rem/1 Figtree,sans-serif;cursor:pointer}
 @media (max-width:860px){.held figure img{aspect-ratio:4/3;object-fit:cover}.held{gap:16px;padding-bottom:22px}}
+/* Sechs Sprachen: Am Handy schmalere Flaggen, damit Wortmarke und Flaggen nebeneinander passen */
+@media (max-width:599px){.sprache{gap:0}.sprache img{width:21px;height:14px}.menue .sprache a{padding:6px 4px}.kopf,.menue{gap:6px}.kopf .marke{gap:4px;font-size:clamp(11.4px,3.3vw,19px)!important}.kopf .marke img{height:22px;width:auto}.sprache [aria-current]{box-shadow:0 0 0 2px var(--tinte)}}
+@media (max-width:350px){.kopf .marke img{display:none}.sprache img{width:18px;height:12px}.menue .sprache a{padding:7px 3px}}
+@media (min-width:1001px) and (max-width:1150px){.menue{gap:12px}.sprache{gap:2px}.kopf .marke{font-size:1.2rem;gap:8px}}
+@media (min-width:600px) and (max-width:700px){.sprache{gap:1px}.sprache img{width:27px;height:18px}.kopf .marke{gap:8px;font-size:1.05rem!important}.kopf,.menue{gap:10px}}
+@media (max-width:460px){.seite h1{font-size:min(1.9rem,7vw);overflow-wrap:anywhere;hyphens:auto}.seite .held>*{min-width:0}}
