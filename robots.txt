@@ -46,7 +46,7 @@ Sitemap: https://nameyourframe.github.io/hideandquest/sitemap.xml
 Sitemap: https://nameyourframe.github.io/cardyourday/sitemap.xml
 Sitemap: https://nameyourframe.github.io/kinonpaper/sitemap.xml
 Sitemap: https://nameyourframe.github.io/stayonpaper/sitemap.xml
-Sitemap: https://nameyourframe.github.io/bindyourchat/sitemap.xml
+Sitemap: https://nameyourframe.github.io/chatgenerator/sitemap.xml
 Sitemap: https://nameyourframe.github.io/blamethedessert/sitemap.xml
 Sitemap: https://nameyourframe.github.io/saltyourmap/sitemap.xml
 Sitemap: https://nameyourframe.github.io/koberdigitalemedien/sitemap.xml

@@ -141,13 +141,13 @@ window.MosaikStart = function (H) {
   $('#m-studio').classList.add('vzu');
   /* Kopf der Kategorie an den oberen Rand holen */
   function hinrollen(n, sanft) {
-    var k = $('.schritt[data-s=' + n + ']'), b = sanft && !Buehne.ruhig() ? 'smooth' : 'instant'; if (!k) return; if (breit.matches) { var e = $('#m-eingaben'), y = k.offsetTop - e.offsetTop - 12, u = y + k.offsetHeight + 24; if (y < e.scrollTop || u > e.scrollTop + e.clientHeight) e.scrollTo({ top: Math.max(0, y), behavior: b }); return; }
+    var k = breit.matches ? $('.schritt[data-s=' + n + ']') : $('.stufen'), b = sanft && !Buehne.ruhig() ? 'smooth' : 'instant'; if (!k) return; if (!breit.matches && n === FOLGE[0]) { window.scrollTo({ top: 0, behavior: 'instant' }); return; } if (breit.matches) { var e = $('#m-eingaben'), y = k.offsetTop - e.offsetTop - 12, u = y + k.offsetHeight + 24; if (y < e.scrollTop || u > e.scrollTop + e.clientHeight) e.scrollTo({ top: Math.max(0, y), behavior: b }); return; }
     var v = $('#m-buehne'), K = document.querySelector('.kopf'), o = v.offsetParent ? v.getBoundingClientRect().height : 0, kopf = K.offsetParent && getComputedStyle(K).position === 'sticky' ? K.offsetHeight : 0; window.scrollTo({ top: Math.max(0, k.getBoundingClientRect().top + window.scrollY - kopf - o - 10), behavior: 'instant' });
   }
   function auf(n) { go(n && n !== 'alle' ? 'studio-' + n : 'studio'); }
   R.gesehen = {};
   function step(n) {
-    if (ALLE.indexOf(n) < 0) n = 'alle'; if (n === 'fotos' && breit.matches) n = 'alle'; var was = S.step, moved = was !== n; S.step = n; R.gesehen[was] = R.gesehen[n] = 1; karteZu();
+    if (ALLE.indexOf(n) < 0) n = 'alle'; if (n === 'alle' && !breit.matches) n = step.init ? FOLGE[0] : ALLE.indexOf(S.step) >= 0 && S.step !== 'alle' && S.pw ? S.step : FOLGE[0]; if (n === 'fotos' && breit.matches) n = 'alle'; var was = S.step, moved = was !== n; S.step = n; R.gesehen[was] = R.gesehen[n] = 1; karteZu();
     kategorien(moved && step.init); produktZeigen(); plaetze(); $('#m-buehne').dataset.s = n; if ((moved || !step.init) && SICHT[n]) R.view = SICHT[n];
     sync(); save(); blattZu(); if (moved || !step.init) { if (n !== 'alle') hinrollen(n, step.init); else if (moved && step.init && !breit.matches) hinrollen(was, false); } step.init = 1; rechnen();   /* beim ersten Öffnen bleibt die Seite oben, sonst verschwindet auf dem Tablet der Umschalter hinter der Vorschau */
   }
@@ -162,9 +162,9 @@ window.MosaikStart = function (H) {
   }
   /* Fußleiste auf schmalen Fenstern: links immer zurück, rechts der nächste Punkt */
   var FOLGE = ALLE.slice(0, 6), PUNKT = { produkt: 'Produkt', haupt: 'Hauptbild', fotos: 'Fotos', kacheln: 'Kacheln', farben: 'Farben', datei: 'Druckdatei' };
-  function fuss(n) { var nx = FOLGE[FOLGE.indexOf(n) + 1], f = $('#m-fertigknopf'); $('#m-menueknopf').textContent = n === 'alle' ? 'Startseite' : 'Menü'; f.hidden = n === 'alle' || !nx || (n === 'produkt' && !S.pw); if (nx) { f.textContent = 'Weiter: ' + T(PUNKT[nx]); f.dataset.n = nx; } }
-  $$('.hauptkopf button').forEach(function (b) { var n = b.id.slice(4); b.onclick = function () { auf(S.step === n ? '' : n); }; });
-  $('#m-fertigknopf').onclick = function () { auf(this.dataset.n); }; $('#m-menueknopf').onclick = function () { if (S.step === 'alle') go('start'); else auf(''); };
+  var stufen; function fuss(n) { if (n === 'alle') return; stufen = stufen || Stufen($('.schritt'), FOLGE, function (k) { return T(PUNKT[k]); }, auf); stufen(n); var nx = FOLGE[FOLGE.indexOf(n) + 1], f = $('#m-fertigknopf'); $('#m-menueknopf').textContent = n === FOLGE[0] ? 'Startseite' : 'Zurück'; f.hidden = false; f.textContent = nx ? 'Weiter: ' + T(PUNKT[nx]) : 'Original bestellen'; f.dataset.n = nx || ''; }
+  $$('.hauptkopf button').forEach(function (b) { var n = b.id.slice(4); b.onclick = function () { if (breit.matches) auf(S.step === n ? '' : n); }; });
+  $('#m-fertigknopf').onclick = function () { if (S.step === 'produkt' && !S.pw) { var w = $('.produktwahl'); w.classList.remove('stups'); void w.offsetWidth; w.classList.add('stups'); w.scrollIntoView({ block: 'center' }); return; } if (this.dataset.n) { auf(this.dataset.n); return; } var sp = $('#m-speichern'), z = $('#m-agbzeile'), a = $('#m-agbja'); if (sp && !sp.disabled && a.checked) { sp.click(); return; } z.classList.remove('stups'); void z.offsetWidth; z.classList.add('stups'); (a.checked ? sp : z).scrollIntoView({ block: 'center', behavior: Buehne.ruhig() ? 'auto' : 'smooth' }); if (!a.checked) a.focus({ preventScroll: true }); }; $('#m-menueknopf').onclick = function () { var i = FOLGE.indexOf(S.step); if (i < 1) go('start'); else auf(FOLGE[i - 1]); };
   $$('details.unter').forEach(function (d) { d.addEventListener('toggle', function () {
     if (!d.open) return; $$('details.unter[open]', d.parentNode).forEach(function (o) { if (o !== d) o.open = false; }); var u = d.dataset.u; if (u === 'raum' || u === 'groesse') { blattZu(); blattStand(); if (isCloth()) sizes(); } if (u === 'raum' || u === 'groesse' || u === 'person') { if (R.view !== 'szene') { R.view = 'szene'; sync(); redraw(true); } }
     var L = d.closest('.hauptleib'); if (L && breit.matches) { var e = $('#m-eingaben'), y = d.getBoundingClientRect(), r = e.getBoundingClientRect(); if (y.bottom > r.bottom - 8) e.scrollBy({ top: Math.min(y.bottom - r.bottom + 16, y.top - r.top - 8), behavior: Buehne.ruhig() ? 'auto' : 'smooth' }); }
@@ -400,7 +400,7 @@ window.MosaikStart = function (H) {
 
   /* ================= Mosaik berechnen ================= */
   /* Ein Helfer rechnet schnell für die Vorschau, ein zweiter danach gründlich. Alles bleibt im Browser. */
-  function helfer() { var w = null; try { w = new Worker('js/mosaik-helfer.js?v=46'); } catch (e) {} return w; }
+  function helfer() { var w = null; try { w = new Worker('js/mosaik-helfer.js?v=47'); } catch (e) {} return w; }
   var schnell = helfer(), fein = null, wartet = {}, nr = 0;
   if (schnell) schnell.onmessage = function (e) { var d = e.data, f = wartet[d.nr]; if (!f) return; delete wartet[d.nr]; f(d); };
   function frage(q) { return new Promise(function (ok) { q.nr = ++nr; if (schnell) { wartet[q.nr] = ok; schnell.postMessage(q); } else setTimeout(function () { ok(q.art === 'merkmal' ? { m: Mosaik.merkmal(q.rgba, q.w, q.h, q.ar) } : { plan: Mosaik.plane(q.auftrag) }); }, 0); }); }

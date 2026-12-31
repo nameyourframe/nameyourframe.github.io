@@ -1,0 +1,31 @@
+/* Chatgenerator – Mosaik aus Chat-Bildern: ordnet kleine Bilder nach Farbe zu einem großen und lässt sie nacheinander an ihren Platz fliegen. Eigene Entwicklung. */
+(function (W) {
+  'use strict';
+  const K = 72, neu = (b, h) => { const c = document.createElement('canvas'); c.width = b; c.height = h; return c; }, zufall = a => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const klemm = x => Math.max(0, Math.min(1, x)), sanft = x => 1 - Math.pow(1 - klemm(x), 3), weich = x => { x = klemm(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  // ziel: Bild oder Leinwand, bilder: Liste kleiner quadratischer Leinwände
+  function baue(ziel, bilder, maxB = 900, maxH = 1130) {
+    if (!ziel || !bilder.length) return null; const v = ziel.width / ziel.height, z = zufall(7), voll = Math.min(maxB, maxH * v), soll = 640, zb = Math.sqrt(voll * (voll / v) / soll), sp = Math.max(10, Math.round(voll / zb)), kb = voll / sp, ze = Math.max(10, Math.round(voll / v / kb)), n = sp * ze, br = sp * kb, ho = ze * kb;
+    // Farben: jedes Feld und jedes Bild in 3 x 3 Teilen
+    const m = neu(sp * 3, ze * 3), mx = m.getContext('2d', { willReadFrequently: true }), zv = ziel.width / ziel.height, sv = sp / ze; let sx = 0, sy = 0, sb = ziel.width, sh = ziel.height; if (zv > sv) { sb = sh * sv; sx = (ziel.width - sb) / 2; } else { sh = sb / sv; sy = (ziel.height - sh) / 2; }
+    const gl = neu(sp * 12, ze * 12), gx = gl.getContext('2d'); gx.drawImage(ziel, sx, sy, sb, sh, 0, 0, gl.width, gl.height); mx.drawImage(gl, 0, 0, m.width, m.height); const md = mx.getImageData(0, 0, m.width, m.height).data;
+    const kl = neu(3, 3), kx = kl.getContext('2d', { willReadFrequently: true }), B = bilder.map(b => { kx.drawImage(b, 0, 0, 3, 3); const d = kx.getImageData(0, 0, 3, 3).data, f = []; for (let i = 0; i < 9; i++) f.push(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]); return f; });
+    const feld = i => { const x = i % sp, y = Math.floor(i / sp), f = []; for (let b = 0; b < 3; b++) for (let a = 0; a < 3; a++) { const q = ((y * 3 + b) * sp * 3 + x * 3 + a) * 4; f.push(md[q], md[q + 1], md[q + 2]); } return f; };
+    const wahl = new Int32Array(n).fill(-1), oft = new Array(B.length).fill(0), folge = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(z() * (i + 1)); [folge[i], folge[j]] = [folge[j], folge[i]]; } const mittel = n / B.length;
+    for (const i of folge) { const f = feld(i), x = i % sp, y = Math.floor(i / sp); let best = 0, bw = Infinity; for (let k = 0; k < B.length; k++) { let w = 0; const g = B[k]; for (let q = 0; q < 27; q += 3) { const r = f[q] - g[q], gr = f[q + 1] - g[q + 1], bl = f[q + 2] - g[q + 2]; w += 2 * r * r + 4 * gr * gr + 3 * bl * bl; } w = Math.sqrt(w / 9); w += 26 * oft[k] / mittel; if (B.length > 8) for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) { const xx = x + a, yy = y + b; if (xx >= 0 && yy >= 0 && xx < sp && yy < ze && wahl[yy * sp + xx] === k) w += 90; } if (w < bw) { bw = w; best = k; } } wahl[i] = best; oft[best]++; }
+    // Fertiges Mosaik: kleines Bild, darüber der Farbton der Stelle
+    const kp = Math.min(K, Math.ceil(1080 / sp)), fertig = neu(sp * kp, ze * kp), fx = fertig.getContext('2d'); for (let i = 0; i < n; i++) fx.drawImage(bilder[wahl[i]], (i % sp) * kp, Math.floor(i / sp) * kp, kp, kp);
+    fx.imageSmoothingQuality = 'high'; fx.globalAlpha = .46; fx.drawImage(gl, 0, 0, fertig.width, fertig.height); fx.globalAlpha = 1; fx.globalCompositeOperation = 'soft-light'; fx.globalAlpha = .7; fx.drawImage(gl, 0, 0, fertig.width, fertig.height); fx.globalCompositeOperation = 'source-over'; fx.globalAlpha = 1;
+    // Flugplan: zuerst einzeln und groß, dann immer schneller
+    const z2 = zufall(23), flug = folge.map((i, j) => { const t0 = j < 6 ? .45 + j * .3 : 2.1 + 3.1 * Math.sqrt((j - 5) / (n - 5)), w = z2() * Math.PI * 2, gr = j < 6 ? 560 - j * 26 : 90 + z2() * 190, ax = j < 6 ? 540 + (z2() - .5) * 240 : 540 + Math.cos(w) * (560 + z2() * 160), ay = j < 6 ? 1490 + (z2() - .5) * 120 : 960 + Math.sin(w) * (900 + z2() * 160); return { i, t0, ax, ay, gr, dreh: (z2() - .5) * (j < 6 ? .4 : 1.1), d: j < 6 ? .95 : .8 }; });
+    return { sp, ze, kb, br, ho, n, bilder, wahl, fertig, flug, kp }; }
+  // Zeichnet den Stand zur Zeit t. x0, y0 = linke obere Ecke des Mosaiks. Gibt die Zahl der gestarteten Bilder zurück
+  function zeichne(c, M, t, x0, y0, F) {
+    const { sp, kb, br, ho, fertig, flug, kp } = M, a = sanft(t / .4); c.save(); c.globalAlpha = a; c.fillStyle = F.papier; c.fillRect(x0, y0, br, ho); c.strokeStyle = F.rand; c.lineWidth = 6; c.strokeRect(x0 - 3, y0 - 3, br + 6, ho + 6); c.restore();
+    const ende = flug[flug.length - 1].t0 + .8; let da = 0; if (t >= ende) { c.drawImage(fertig, x0, y0, br, ho); da = M.n; } else { const luft = []; for (const f of flug) { if (t < f.t0) break; da++; const u = (t - f.t0) / f.d; if (u >= 1) { const x = f.i % sp, y = Math.floor(f.i / sp); c.drawImage(fertig, x * kp, y * kp, kp, kp, x0 + x * kb, y0 + y * kb, kb + .6, kb + .6); } else luft.push([f, u]); }
+      for (const [f, u] of luft) { const x = x0 + (f.i % sp + .5) * kb, y = y0 + (Math.floor(f.i / sp) + .5) * kb, auf = sanft(u / .25), q = weich((u - .3) / .7), g = f.gr + (kb - f.gr) * q, r = g * .06 * (1 - q); c.save(); c.globalAlpha = auf; c.translate(f.ax + (x - f.ax) * q, f.ay + (y - f.ay) * q); c.rotate(f.dreh * (1 - q)); if (r > .5) { c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(-g / 2 - r + g * .02, -g / 2 - r + g * .04, g + 2 * r, g + 2 * r); c.fillStyle = '#fff'; c.fillRect(-g / 2 - r, -g / 2 - r, g + 2 * r, g + 2 * r); } c.drawImage(M.bilder[M.wahl[f.i]], -g / 2, -g / 2, g, g); c.restore(); } }
+    // Glanz, sobald alles liegt
+    const s = (t - ende - .15) / .9; if (s > 0 && s < 1) { c.save(); c.beginPath(); c.rect(x0, y0, br, ho); c.clip(); const x = x0 - 300 + (br + 600) * s; c.globalAlpha = .4; c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x, y0); c.lineTo(x + 150, y0); c.lineTo(x - 30, y0 + ho); c.lineTo(x - 180, y0 + ho); c.closePath(); c.fill(); c.restore(); }
+    return { da, ende }; }
+  W.MOSAIK = { baue, zeichne, K };
+})(typeof window !== 'undefined' ? window : globalThis);

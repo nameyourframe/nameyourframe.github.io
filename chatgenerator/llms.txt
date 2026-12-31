@@ -1,0 +1,69 @@
+# Chatgenerator
+
+> Chatgenerator turns an exported chat into a personal video: counted messages, topics with evidence, photos, a mosaic and fireworks with your names. Plus the chat book as a PDF. Everything runs on your device.
+
+- Choose your chat: A short guide shows you how to get the file from your app. It stays on your device.
+- Names, photos, design: Step by step you choose names, photos, colors and cards. Every design is shown as a picture right away.
+- Download video or book: The video in portrait format for any messenger, the book as a PDF for the copy shop.
+
+## Prices
+- Year in review: €2.99 (An HD video with music, up to 40 cards, a mosaic and fireworks with your names)
+- Chat book: €4.99 (All messages as a PDF for printing)
+
+Orders are not open yet. Designing and the preview are free.
+
+## Questions
+
+### Is my chat uploaded?
+No. The file is only read in your browser. It is not transmitted and not stored. When you close the page, it is gone.
+
+### What does the video show?
+Up to 40 cards: the number of messages, your five topics, the most frequent words and emojis, the busiest day, who writes first, who has the last word, a sweet message, your pictures as a mosaic and, at the end, fireworks with your names. You can switch off every card.
+
+### Can I add my own pictures?
+Yes. Every person in the chat can have a photo, plus up to 12 pictures of your own. Photos from the chat are added automatically if you export with media. At the end all pictures form a mosaic, and you choose what it shows.
+
+### Why are the pictures from the chat missing?
+When exporting, the messenger asks whether to include media. Choose “Attach media” or “Include media”. Some phones then save many single files instead of a ZIP. In that case select all files together and we match them.
+
+### Are the numbers right?
+Yes. Every number is counted, not estimated. A topic only counts if unambiguous words for it appear in the conversation, and the video shows these words. Ambiguous words such as “party” or “match” do not count on their own. If your app only hands out the latest messages, the video states the day from which it was counted.
+
+### Which files work?
+The text export of common messengers as TXT or ZIP, and exports in JSON format. If you export with media, the photos go into the book too.
+
+### May I simply print or share the chat?
+Only privately and if everyone involved agrees. A chat also contains the words and pictures of other people. Ask them first.
+
+### Can I leave out embarrassing parts?
+Yes. You choose the period and enter words. Every message with one of these words is then missing from the book. Please still read the whole preview.
+
+### Can I change names?
+Yes. For each person you enter the name that should appear in the book, such as a nickname.
+
+### How are the top words counted?
+Filler words like “and” or “I” do not count, and neither do greetings like “good morning”. Otherwise every review would look the same.
+
+### Where does the music come from?
+It is a little tune of our own that your device generates itself. You can switch it off.
+
+### How large is the video?
+One MP4 file in HD with 720 × 1280 pixels, about 6 MB per minute. Three minutes are about 18 MB. The very end shows a short note about NameYourFrame. You can switch it off in the list of cards.
+
+### How long may the chat be?
+Up to 500,000 messages and 2 GB per file. Everything is calculated on your device, so very long chats take a little longer on older phones.
+
+### What happens to videos and voice messages?
+The video counts them but does not play them. The book leaves them out.
+
+### How many pages will it be?
+The preview shows it right away. For very long chats, make one volume per year.
+
+### Do I get a bound book?
+You get a PDF file. Have it printed and bound wherever you like.
+
+## Languages
+- English: https://nameyourframe.github.io/chatgenerator/
+- Deutsch: https://nameyourframe.github.io/chatgenerator/de.html
+- Español: https://nameyourframe.github.io/chatgenerator/es.html
+- Français: https://nameyourframe.github.io/chatgenerator/fr.html
