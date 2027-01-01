@@ -121,5 +121,10 @@
 
   // Kleines Poster aus Namen und Wörtern, auch außerhalb des Videos
   const poster = (c, b, h, worte) => { c.fillStyle = '#fff'; c.fillRect(0, 0, b, h); c.save(); c.translate(b / 2, h / 2); wolkeZeichnen(c, wortbild(worte), b * .86, h * .86); c.restore(); };
-  W.RUECK2 = { poster, ORDNUNG, mehr, szenen, nach, finale, beispiel, spracheVon, THEMEN: W.THEMEN.IDS };
+  // Vorspann vor der ersten Karte: „ChatToClip.com präsentiert Dir“ bzw. „Euch“, immer in den Farben der Marke
+  const vorspann = zeile => ({ id: 'vorspann', name: 'ChatToClip.com', s: 3.2, fest: 1, ohneGrund: 1, ohneNamen: 1, F: [GELB, SCHWARZ, SCHWARZ], zeichne: (c, t) => { c.fillStyle = GELB; c.fillRect(0, 0, B, H); c.fillStyle = 'rgba(255,255,255,.22)'; c.beginPath(); c.arc(B / 2, 880, 560 + Math.sin(t * 1.5) * 14, 0, TAU); c.fill();
+    const k = hupf(t, .1, .9); if (k > 0) mitte(c, B / 2, 640, k, 0, () => { c.translate(-240, -204); c.scale(4, 4); biene(c); });
+    const n = 'ChatToClip.com'; c.font = '400 130px Dela'; const g = Math.min(130, 130 * (B - 2 * R) / c.measureText(n).width); T(c, n, B / 2, 1060, g, { sch: 'Dela', a: 'center', f: SCHWARZ, op: auf(t, .45) });
+    T(c, zeile, B / 2, 1210, 84, { fett: 1, a: 'center', f: SCHWARZ, op: auf(t, .95), max: B - 2 * R }); } });
+  W.RUECK2 = { vorspann, poster, ORDNUNG, mehr, szenen, nach, finale, beispiel, spracheVon, THEMEN: W.THEMEN.IDS };
 })(typeof window !== 'undefined' ? window : globalThis);
