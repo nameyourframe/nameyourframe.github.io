@@ -2,7 +2,7 @@
 
 > NamesToArt is an online generator for two kinds of designs: a word cloud in which names fill a silhouette, and a photo mosaic built from your own photos. The result is a print file for posters, canvas, acrylic glass, metal, T-shirts, sweatshirts and hoodies. Designing is free and needs no account. Everything is computed in the browser; names and photos stay on the device.
 
-Operator: Lars Kober Digitale Medien, Weitefeld, Germany. Languages: English, German, Spanish, French, Dutch, Portuguese. Last updated: 2026-12-30.
+Operator: Lars Kober Digitale Medien, Weitefeld, Germany. Languages: English, German, Spanish, French, Dutch, Portuguese. Last updated: 2027-01-01.
 
 ## Facts
 
