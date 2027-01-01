@@ -158,7 +158,7 @@
     var d = $('#anleitung'); function art(n) { $$('[data-bilder]', d).forEach(function (o) { o.hidden = o.dataset.bilder !== n; }); $$('[data-art]', d).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.art === n)); }); } $$('[data-art]', d).forEach(function (b) { b.onclick = function () { art(b.dataset.art); }; });
     $$('[data-anleitung]').forEach(function (b) { b.onclick = function () { var mo = wo === 'mosaik', nr = wo === 'studio' ? S.step : mo && mosaik ? mosaik.schritt() : ''; art(mo ? 'mosaik' : 'wortwolke'); $$('[data-nr]', d).forEach(function (l) { l.classList.toggle('hier', l.dataset.s === nr && (l.parentNode.dataset.bilder === 'mosaik') === mo); }); d.showModal(); $('.ainhalt', d).scrollTop = 0; $('#at').focus(); }; }); $('#anleitungzu').onclick = function () { d.close(); }; d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); d.addEventListener('close', function () { $('video', d).pause(); });
     /* Der Startfilm wird erst geladen, wenn ihn jemand sehen will */
-    $$('[data-startfilm]').forEach(function (b) { b.onclick = function () { function los() { go('start'); window.scrollTo({ top: 0, behavior: 'instant' }); Startfilm.spiel(true); } if (window.Startfilm) return los(); var s = document.createElement('script'); s.src = 'js/startfilm.js?v=52'; s.onload = los; document.body.appendChild(s); }; });
+    $$('[data-startfilm]').forEach(function (b) { b.onclick = function () { function los() { go('start'); window.scrollTo({ top: 0, behavior: 'instant' }); Startfilm.spiel(true); } if (window.Startfilm) return los(); var s = document.createElement('script'); s.src = 'js/startfilm.js?v=53'; s.onload = los; document.body.appendChild(s); }; });
   }
   function resetForm() { S.grow = 0; S.stretch = 1; S.tilt = 0; S.flip = false; }
   function pickShape(id) { S.shape = id; S.custom = null; S.fotoInForm = false; S.fw = true; S.liste = ''; var s = SHAPES.get(id); if (s.wort) { S.wt = s.wort.t; S.wf = s.wort.f; S.wb = s.wort.b; } return loadShape().then(function (s) { if (s.disc) S.variant = 'rille'; else if (s.wort) { S.variant = 'kontur'; S.va = 1; } else if (S.variant === 'rille' || S.va) { S.variant = 'klar'; S.va = 0; } suitProduct(); autoPrint(); return s; }); }
@@ -174,13 +174,13 @@
     loadShape().then(function () { S.variant = e.variant; S.va = 0; autoPrint(); ebeneAusForm(); R.gr = ''; namenListe(); openStudio('namen'); });
   }
 
-  /* Wörter und Namen aus dem Chatgenerator: fertig in der Sprechblase, der Rest lässt sich wie immer ändern */
+  /* Wörter und Namen aus dem ChatToClip: fertig in der Sprechblase, der Rest lässt sich wie immer ändern */
   function worteNehmen(l) {
     var m = S.merken; resetForm(); S = Object.assign(defaults(), { merken: m, shape: 'sprechblase', pw: true, fw: true, wcm: 50, hcm: 50, product: 'poster', words: l.slice(0, 60).map(function (w) { return { t: String(w.t || '').slice(0, 40), p: Math.min(3, Math.max(1, w.p | 0 || 3)) }; }).filter(function (w) { return w.t.trim(); }) });
     applyLook(Ideen.looks.filter(function (q) { return q.id === 'nacht'; })[0] || Ideen.looks[0]); S.exLook = S.pw = S.fw = true; loadShape().then(function () { S.variant = 'klar'; S.va = 0; autoPrint(); ebeneAusForm(); R.gr = ''; namenListe(); show('studio'); go('studio-namen'); changed(true); });
   }
-  /* Übergabe vom Chatgenerator. Alles bleibt im Browser: auf derselben Adresse über den Zwischenspeicher des Browsers, sonst von Fenster zu Fenster. Angenommen wird nur von den eigenen Seiten. */
-  var EIGENE = [location.origin, 'https://nameyourframe.github.io', 'https://chatgenerator.de', 'https://www.chatgenerator.de'];
+  /* Übergabe vom ChatToClip. Alles bleibt im Browser: auf derselben Adresse über den Zwischenspeicher des Browsers, sonst von Fenster zu Fenster. Angenommen wird nur von den eigenen Seiten. */
+  var EIGENE = [location.origin, 'https://nameyourframe.github.io', 'https://chattoclip.com', 'https://www.chattoclip.com', 'https://madetopia.com', 'https://www.madetopia.com'];
   function annehmen(d) {
     if (!d || d.nyf !== 'uebergabe' || annehmen.da) return; annehmen.da = 1; try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
     if (d.art === 'worte' && Array.isArray(d.worte)) { worteNehmen(d.worte); return; }
@@ -196,7 +196,7 @@
   var KASSE = window.Kasse || null; try { delete window.Kasse; } catch (e) {}
   var VIEWS = ['start', 'studio', 'mosaik', 'nutzungsbedingungen', 'quellen', 'ki', 'impressum', 'datenschutz', 'barrierefrei'], wo = 'start';
   /* Das Programm für das Mosaik kommt erst, wenn es gebraucht wird */
-  var mosaik = null, mosaikP = null, FASSUNG = '?v=52';
+  var mosaik = null, mosaikP = null, FASSUNG = '?v=53';
   function mosaikLaden() {
     if (mosaikP) return mosaikP; mosaikP = ['mosaik'].concat(EN ? ['mosaik-' + LG] : [], ['mosaik-app']).reduce(function (p, n) { return p.then(function () { return new Promise(function (ok, nein) { var s = document.createElement('script'); s.src = 'js/' + n + '.js' + FASSUNG; s.onload = ok; s.onerror = function () { nein(new Error('Das Mosaik lässt sich gerade nicht laden. Prüf Deine Verbindung und lade die Seite neu.')); }; document.head.appendChild(s); }); }); }, Promise.resolve()).then(function () { var an = window.MosaikStart; delete window.MosaikStart; mosaik = an({ go: go, kasse: KASSE, zaehlen: zaehlen, da: function () { return wo === 'mosaik'; } }); return mosaik; }); mosaikP.catch(function () { mosaikP = null; }); return mosaikP;
   }
@@ -506,7 +506,7 @@
 
   /* ---------- Wortwolke aus einem Chat: Die Datei wird nur hier im Browser gelesen und gezählt, nichts davon wird gespeichert ---------- */
   var chat = null, chatP = null;
-  function chatProgramm() { if (window.Chat) return Promise.resolve(); if (!chatP) { chatP = new Promise(function (ok, nein) { var s = document.createElement('script'); s.src = 'js/chat.js?v=52'; s.onload = ok; s.onerror = function () { chatP = null; nein(new Error('netz')); }; document.head.appendChild(s); }); } return chatP; }
+  function chatProgramm() { if (window.Chat) return Promise.resolve(); if (!chatP) { chatP = new Promise(function (ok, nein) { var s = document.createElement('script'); s.src = 'js/chat.js?v=53'; s.onload = ok; s.onerror = function () { chatP = null; nein(new Error('netz')); }; document.head.appendChild(s); }); } return chatP; }
   function chatMeld(t, fehler) { var m = $('#chatinfo'); m.textContent = t; m.classList.toggle('fehler', !!fehler); }
   /* Frühere Chat-Wörter gehen, selbst geschriebene Namen bleiben oben stehen */
   function chatSetzen() {

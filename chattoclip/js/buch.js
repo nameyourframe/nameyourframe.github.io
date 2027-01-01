@@ -1,4 +1,4 @@
-/* Chatgenerator – exportierten Chat lesen und als Buch setzen. Eigene Entwicklung, keine fremden Bibliotheken. Nichts wird übertragen. */
+/* ChatToClip – exportierten Chat lesen und als Buch setzen. Eigene Entwicklung, keine fremden Bibliotheken. Nichts wird übertragen. */
 (function (W) {
   'use strict';
   const { breite, txt, pass, umbruch, seite } = W.SATZ;

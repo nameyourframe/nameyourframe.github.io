@@ -1,4 +1,4 @@
-/* Chatgenerator – Bedienung: Chat einlesen, Namen ändern, Zeitraum wählen. Alles bleibt im Browser, nichts wird gespeichert. */
+/* ChatToClip – Bedienung: Chat einlesen, Namen ändern, Zeitraum wählen. Alles bleibt im Browser, nichts wird gespeichert. */
 (function () { 'use strict'; const { $, f, wert, warte, vorschau, T } = FAM, C = window.BUCH; let chat = { n: [], wer: [] }, bild = null, fotos = {}, bsp = true;
   // Zeilen mit Namen und Foto: zwei am Anfang, bis zu zehn. chat: Name im Chat, leer bei frei eingetragenen Personen
   let zeilen = [], nrz = 0; const HOECHST = 10, istNummer = n => /^\+?[\d\s\u00a0()-]{6,}$/.test(n), namen = () => Object.fromEntries(zeilen.filter(z => z.chat).map(z => [z.chat, z.name.trim()]));

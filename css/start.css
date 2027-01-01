@@ -50,3 +50,6 @@ section.nah,section.anlaesse,section.dreischritt{padding:clamp(40px,5vw,72px) cl
 @media (min-width:600px) and (max-width:700px){.sprache{gap:1px}.sprache img{width:27px;height:18px}.kopf .marke{gap:8px;font-size:1.05rem!important}.kopf,.menue{gap:10px}}
 @media (max-width:350px){#daten table{font-size:.84rem;table-layout:fixed;width:100%}#daten :is(td,th){padding-left:5px;padding-right:5px;overflow-wrap:anywhere;hyphens:auto}}
 @media (max-width:350px){.preise th,.preise td{padding:9px 6px}.preise thead th{font-size:.72rem}.preise tbody td{font-size:.86rem}.preise tbody :is(b,span){overflow-wrap:anywhere;hyphens:auto}.werda{gap:10px}}
+
+/* Preise stehen direkt unter dem Kopfbild */
+section.preisvorn{padding:clamp(22px,3vw,44px) clamp(16px,4vw,48px) clamp(20px,3vw,40px)}.preisvorn .preise{margin-top:0}

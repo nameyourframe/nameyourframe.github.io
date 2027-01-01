@@ -1,6 +1,6 @@
-# Chatgenerator
+# ChatToClip
 
-> Chatgenerator turns an exported chat into a personal video: counted messages, topics with evidence, photos, a mosaic and fireworks with your names. Plus the chat book as a PDF. Everything runs on your device.
+> ChatToClip turns an exported chat into a personal video: counted messages, topics with evidence, photos, a mosaic and fireworks with your names. Plus the chat book as a PDF. Everything runs on your device.
 
 - Choose your chat: A short guide shows you how to get the file from your app. It stays on your device.
 - Names, photos, design: Step by step you choose names, photos, colors and cards. Every design is shown as a picture right away.
@@ -21,10 +21,10 @@ Orders are not open yet. Designing and the preview are free.
 No. The file is only read in your browser. It is not transmitted and not stored. When you close the page, it is gone.
 
 ### How do the packages work?
-You buy 1, 2, 3, 5 or 10 originals. Each original is one video or one book for one chat, in any order. After the purchase the page shows how many you have left. The link in the e-mail opens your package on any device, and you may pass it on. An original only counts when you download it, and the same original counts only once. Packages are valid for three years.
+You buy 1, 2, 3, 5 or 10 originals. Each original is one video or one book for one chat, in any order. After the purchase the page shows how many you have left. The link in the e-mail opens your package on any device, and you may pass it on. An original only counts when you download it, and the same original counts only once. Packages are valid for four years.
 
 ### What does the video show?
-Up to 40 cards: the number of messages, your five topics, the most frequent words and emojis, the busiest day, who writes first, who has the last word, a sweet message, your pictures as a mosaic and, at the end, fireworks with your names. You can switch off every card.
+Up to 40 cards: the number of messages, your five topics, the keywords of each month, the most frequent words and emojis, the busiest day, who writes first, who has the last word, your pictures as a mosaic and, at the end, fireworks with your names. You can switch off every card.
 
 ### Can I add my own pictures?
 Yes. Every person in the chat can have a photo, plus up to 12 pictures of your own. Photos from the chat are added automatically if you export with media. At the end all pictures form a mosaic, and you choose what it shows.
@@ -69,9 +69,9 @@ The preview shows it right away. For very long chats, make one volume per year.
 You get a PDF file. Have it printed and bound wherever you like.
 
 ## Languages
-- English: https://nameyourframe.github.io/chatgenerator/
-- Deutsch: https://nameyourframe.github.io/chatgenerator/de.html
-- Español: https://nameyourframe.github.io/chatgenerator/es.html
-- Français: https://nameyourframe.github.io/chatgenerator/fr.html
-- Nederlands: https://nameyourframe.github.io/chatgenerator/nl.html
-- Português: https://nameyourframe.github.io/chatgenerator/pt.html
+- English: https://nameyourframe.github.io/chattoclip/
+- Deutsch: https://nameyourframe.github.io/chattoclip/de.html
+- Español: https://nameyourframe.github.io/chattoclip/es.html
+- Français: https://nameyourframe.github.io/chattoclip/fr.html
+- Nederlands: https://nameyourframe.github.io/chattoclip/nl.html
+- Português: https://nameyourframe.github.io/chattoclip/pt.html

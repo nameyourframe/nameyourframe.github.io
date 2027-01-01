@@ -1,4 +1,4 @@
-/* Chatgenerator – Jahresrückblick: rechnet die Zahlen eines Chats aus und zeichnet daraus eine bewegte Bildfolge im Hochformat.
+/* ChatToClip – Jahresrückblick: rechnet die Zahlen eines Chats aus und zeichnet daraus eine bewegte Bildfolge im Hochformat.
    Eigene Entwicklung, eigene Gestaltung, keine fremden Bibliotheken. Alles läuft auf dem Gerät, nichts wird übertragen. */
 (function (W) {
   'use strict';
@@ -108,7 +108,7 @@
     const O = W.RUECK2 ? W.RUECK2.ORDNUNG : [], rang = id => { const i = O.indexOf(id.replace(/^bilder\d$/, 'bilder')); return i < 0 ? 99 : i; }; return S.map((q, i) => [q, i]).sort((a, b) => rang(a[0].id) - rang(b[0].id) || a[1] - b[1]).map(q => q[0]); }
 
   // ---------- Lesezeit: Jede Karte bleibt stehen, bis alles da ist und in Ruhe gelesen werden kann. Gezählt wird, was wirklich auf der Karte steht: Wörter, Zahlen, Bilder und Diagramme.
-  const DIAGRAMM = { monate: 2, kalender: 3, uhr: 1.8, woche: 1.6, wer: 1, anfang: 1.6, themen: 1.2, rekord: .6 }, TEXTE = { nett: 1, vorwort: 1, widmung: 1 }, LZ = new Map(); let mess = null;
+  const DIAGRAMM = { monate: 2, kalender: 3, uhr: 1.8, woche: 1.6, wer: 1, anfang: 1.6, themen: 1.2, rekord: .6 }, TEXTE = { vorwort: 1, widmung: 1 }, LZ = new Map(); let mess = null;
   const inhalt = (s, t) => { if (!mess) { const k = document.createElement('canvas'); k.width = 108; k.height = 192; mess = k.getContext('2d'); } const c = mess, L = new Set(), I = new Set(), bild = c.drawImage; c.setTransform(.1, 0, 0, .1, 0, 0); c.save(); c.globalAlpha = 1; c.textBaseline = 'alphabetic'; c.fillText = x => { if (c.globalAlpha > .6) L.add(String(x)); }; c.drawImage = function (q, ...a) { I.add(q); bild.call(c, q, ...a); }; try { s.zeichne(c, t, s.F, t); } finally { delete c.fillText; delete c.drawImage; c.restore(); } return { L, I }; };
   const wortzeit = x => (/\d/.test(x) ? .45 : x.length < 2 ? .12 : .25 + Math.max(0, x.length - 9) * .02);
   const lesezeit = s => { const { L, I } = inhalt(s, 30), k = s.id + '|' + I.size + '|' + [...L].join('|'); if (LZ.has(k)) return LZ.get(k); let voll = 0; for (let t = .4; t <= 9; t += .3) { const j = inhalt(s, t).L; if (j.size >= L.size && [...L].every(x => j.has(x))) { voll = t; break; } } const lesen = [...L].join(' ').split(/\s+/).filter(Boolean).reduce((a, x) => a + wortzeit(x), 0), n = Math.max(3.2, Math.min(TEXTE[s.id] ? 24 : 14, Math.max(voll + 1.5, 1.1 + lesen + (DIAGRAMM[s.id] || 0) + Math.min(5, I.size * .8)))); LZ.set(k, n); return n; };

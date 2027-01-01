@@ -1,4 +1,4 @@
-/* Chatgenerator – Mosaik aus Chat-Bildern: ordnet kleine Bilder nach Farbe zu einem großen und lässt sie nacheinander an ihren Platz fliegen. Eigene Entwicklung. */
+/* ChatToClip – Mosaik aus Chat-Bildern: ordnet kleine Bilder nach Farbe zu einem großen und lässt sie nacheinander an ihren Platz fliegen. Eigene Entwicklung. */
 (function (W) {
   'use strict';
   const K = 72, STAERKE = .42, neu = (b, h) => { const c = document.createElement('canvas'); c.width = b; c.height = h; return c; }, zufall = a => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };

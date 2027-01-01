@@ -399,7 +399,7 @@ window.MosaikStart = function (H) {
 
   /* ================= Mosaik berechnen ================= */
   /* Ein Helfer rechnet schnell für die Vorschau, ein zweiter danach gründlich. Alles bleibt im Browser. */
-  function helfer() { var w = null; try { w = new Worker('js/mosaik-helfer.js?v=52'); } catch (e) {} return w; }
+  function helfer() { var w = null; try { w = new Worker('js/mosaik-helfer.js?v=53'); } catch (e) {} return w; }
   var schnell = helfer(), fein = null, wartet = {}, nr = 0;
   if (schnell) schnell.onmessage = function (e) { var d = e.data, f = wartet[d.nr]; if (!f) return; delete wartet[d.nr]; f(d); };
   function frage(q) { return new Promise(function (ok) { q.nr = ++nr; if (schnell) { wartet[q.nr] = ok; schnell.postMessage(q); } else setTimeout(function () { ok(q.art === 'merkmal' ? { m: Mosaik.merkmal(q.rgba, q.w, q.h, q.ar) } : { plan: Mosaik.plane(q.auftrag) }); }, 0); }); }
@@ -574,7 +574,7 @@ window.MosaikStart = function (H) {
 
   histButtons(); fotoStand();
   setTimeout(function () { Scene.load('img/' + sceneFile() + '.jpg').catch(function () {}); }, 1800);
-  /* Übergabe vom Chatgenerator: Hauptbild und Fotos auf einmal. Die Rechte hat der Nutzer dort bestätigt. */
+  /* Übergabe vom ChatToClip: Hauptbild und Fotos auf einmal. Die Rechte hat der Nutzer dort bestätigt. */
   function uebernehmen(d) { var m = S.merken; S = Object.assign(defaults(), { merken: m, pw: true, product: 'poster' }); R.nicht = []; demoLaden().then(function () { return lesen(d.haupt, 3200); }).then(function (c) { rechteOk = true; produktZeigen(); hauptNehmen(c); sync(); go('studio-fotos'); if (d.fotos && d.fotos.length) ladeFotos(d.fotos); }).catch(function () { meldung('#m-hauptmeldung', UNLESBAR, true); }); }
   return { uebernehmen: uebernehmen, zeigen: function (n) { demoLaden().then(function () { step(ALLE.indexOf(n) >= 0 ? n : 'alle'); }).catch(function (e) { $('#m-bildunterschrift').textContent = e.message; }); }, beispiel: beispiel, schritt: function () { return S.step; }, leeren: leeren, merken: function (an) { S.merken = an; $$('[data-merken]').forEach(function (o) { o.checked = an; }); sichern(); } };
 };
