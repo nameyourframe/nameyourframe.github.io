@@ -1,5 +1,5 @@
 /* MapToMenu: legt die eigenen Dateien ab, damit die Rezepte auch ohne Netz aufgehen. Keine persönlichen Daten. */
-const NAME = 'maptomenu-32';
+const NAME = 'maptomenu-33';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('maptomenu-') && n !== NAME).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
