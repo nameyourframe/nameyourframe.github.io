@@ -1,4 +1,4 @@
-/* NameYourFrame – Mosaik: Oberfläche. Gleicher Aufbau wie bei der Wortwolke, auf derselben Seite. Kennungen beginnen hier mit m-.
+/* NamesToArt – Mosaik: Oberfläche. Gleicher Aufbau wie bei der Wortwolke, auf derselben Seite. Kennungen beginnen hier mit m-.
    H = Verbindung zur Seite: go(Adresse), kasse, da() sagt, ob das Mosaik gerade zu sehen ist */
 window.MosaikStart = function (H) {
   'use strict';
@@ -505,7 +505,7 @@ window.MosaikStart = function (H) {
     a.className = 'ampel ' + c; a.innerHTML = '<b>' + t + '</b>' + ex + '<br>Datei: ' + de(isCloth() ? L.w : S.wcm) + ' × ' + de(isCloth() ? L.h : S.hcm) + ' cm, ' + de(W, 0) + ' × ' + de(H, 0) + ' Pixel.';
   }
   $('#m-dpiwahl').addEventListener('change', function () { this._own = this.value === 'eigen'; if (!this._own) S.dpi = +this.value; sync(); save(); });
-  function fname(x) { return 'nameyourframe-' + T('mosaik') + '-' + S.form + x; }
+  function fname(x) { return 'namestoart-' + T('mosaik') + '-' + S.form + x; }
   function msg(t, bad) { var m = $('#m-ladenmeldung'); m.className = 'meldung' + (bad ? ' fehler' : ''); m.textContent = t; }
   $('#m-agbja').onchange = function () { sync(); };
   function schau(px) { var L = layout(), k = px / Math.max(L.w, L.h), c = Pfeil.mk(L.w * k, L.h * k); motifView(true).paint(c, { k: k, x: 0, y: 0 }); return c; }

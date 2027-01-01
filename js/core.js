@@ -1,4 +1,4 @@
-/* NameYourFrame – verbindet Eingaben, Generator und Zeichnung (ohne Oberfläche) */
+/* NamesToArt – verbindet Eingaben, Generator und Zeichnung (ohne Oberfläche) */
 (function (root) {
   'use strict';
   var jobs = 0;

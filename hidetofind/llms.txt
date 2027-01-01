@@ -1,0 +1,58 @@
+# HideToFind
+
+> Design your own treasure hunt for children aged 5 to 12: enter their age, your hiding places and your own objects, and print matching riddles as a PDF. Free preview.
+
+- Choose age and adventure: Nine adventures at four age levels. Title, story and riddles suit the age.
+- Enter hiding places and objects: A coin in the watering can, the flashlight in the backpack: your details turn into matching riddles.
+- Print and play together: One team, one goal: everyone solves each card together, and at least one task waits outdoors.
+
+## Prices
+- One complete set: €9.90 (Pictures of the hiding places, guide, hints with answers, invitations, team sheet, passes, 5 to 9 riddle cards, outdoor tasks, treasure note and certificates)
+
+Orders are not open yet. Designing and the preview are free.
+
+## Questions
+
+### What is the goal of the game?
+Everyone plays together as one team. You solve card after card, collect the finds and discover the treasure at the end. There are no losers, and nobody is out.
+
+### What age is the treasure hunt for?
+For children aged 5 to 12, and it works best at primary school age. There are four levels: 5 to 6, 7 to 8, 9 to 10 and 11 to 12. The youngest solve picture riddles without reading. From 7 there are letters and simple sums, from 9 secret codes, coordinates and logic, from 11 binary numbers and keypad codes. From 9 each adventure tells its own, more gripping story. Teens aged 13 and over usually find a treasure hunt too childish.
+
+### How long does it take?
+We count the time per card: reading, solving and searching take about two and a half to four minutes, depending on age. Add three minutes for each outdoor task and two for the start and the treasure. Five cards take about 15 to 25 minutes, seven about 20 to 30, nine about 30 to 45.
+
+### Can I include my own objects?
+Yes. You choose beforehand what is in the game, such as a coin, flashlight, magnifying glass or wooden spoon, and add things of your own. You can set the hiding place for each object. A magnifying glass brings a riddle with tiny pictures or letters, a mirror brings mirror writing, a ball brings an outdoor task.
+
+### Does it work in an apartment?
+All hiding places can be indoors. For the outdoor task you step outside for a moment. If it does not suit your place, a spare task is included.
+
+### How many children can join in?
+Up to twelve in one team. The team sheet has room for all names, and every child gets a pass of their own.
+
+### What is the password?
+Every card has one letter. Together they make the password the children say at the treasure. That way every card counts.
+
+### What if the children get stuck?
+The set includes a sheet for the game leader with a hint and the answer for every riddle.
+
+### Can I play the same set again?
+“Shuffle again” creates different riddles in a different order. The story stays the same.
+
+### Can I add my own picture?
+Yes. For example a photo of the birthday child on the cover, invitation and certificate. Or a picture of the present on the treasure note. The picture never leaves your device. Only use pictures you have the rights to.
+
+### What should I watch out for?
+An adult stays with the children. Do not hide anything near a stove, power sockets, water, a road or in places that tempt children to climb. Coins and other small parts are not suitable for children under three.
+
+### Why do some sheets have a lock?
+These sheets contain the hiding places, the answers and the remaining cards. They belong to the purchased set. You can see everything else for free beforehand.
+
+## Languages
+- English: https://nameyourframe.github.io/hidetofind/
+- Deutsch: https://nameyourframe.github.io/hidetofind/de.html
+- Español: https://nameyourframe.github.io/hidetofind/es.html
+- Français: https://nameyourframe.github.io/hidetofind/fr.html
+- Nederlands: https://nameyourframe.github.io/hidetofind/nl.html
+- Português: https://nameyourframe.github.io/hidetofind/pt.html

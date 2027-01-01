@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>NameYourFrame: Handy-Ansicht</title>
+<title>NamesToArt: Handy-Ansicht</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noai,noimageai">
 <meta name="theme-color" content="#ffcf1a">
@@ -18,11 +18,11 @@ body{background:var(--gelb);min-height:100dvh;margin:0;display:grid;grid-templat
 </style>
 </head>
 <body>
-<main class="links"><a class="marke" href="./?direkt#start" aria-label="NameYourFrame"><img src="img/biene.svg" alt="" width="60" height="44"><span class="schnitt" style="--c:61.1%" data-t="NameYourFrame" aria-hidden="true"></span></a><h1>Handy-Ansicht</h1><a class="knopf" id="zurueck" href="./?direkt#start">Zur Desktop-Ansicht</a></main>
-<div class="telefon"><div><iframe title="NameYourFrame auf dem Smartphone"></iframe></div></div>
+<main class="links"><a class="marke" href="./?direkt#start" aria-label="NamesToArt"><img src="img/biene.svg" alt="" width="60" height="44"><span class="schnitt" style="--c:61.1%" data-t="NamesToArt" aria-hidden="true"></span></a><h1>Handy-Ansicht</h1><a class="knopf" id="zurueck" href="./?direkt#start">Zur Desktop-Ansicht</a></main>
+<div class="telefon"><div><iframe title="NamesToArt auf dem Smartphone"></iframe></div></div>
 <script>
 (function () {
-  var d = document, T = { de: ['de.html', 'NameYourFrame: Handy-Ansicht', 'Handy-Ansicht', 'Zur Desktop-Ansicht', 'NameYourFrame auf dem Smartphone'], en: ['./', 'NameYourFrame: phone view', 'Phone view', 'Back to desktop view', 'NameYourFrame on a smartphone'], es: ['es.html', 'NameYourFrame: vista móvil', 'Vista móvil', 'Volver a la vista de escritorio', 'NameYourFrame en el móvil'], fr: ['fr.html', 'NameYourFrame : vue mobile', 'Vue mobile', 'Retour à la vue ordinateur', 'NameYourFrame sur un smartphone'] }, l = (location.search.match(/[?&](de|en|es|fr)\b/) || [0, 'en'])[1], q = T[l], f = d.querySelector('iframe'), z = d.getElementById('zurueck'), t = d.querySelector('.telefon');
+  var d = document, T = { de: ['de.html', 'NamesToArt: Handy-Ansicht', 'Handy-Ansicht', 'Zur Desktop-Ansicht', 'NamesToArt auf dem Smartphone'], en: ['./', 'NamesToArt: phone view', 'Phone view', 'Back to desktop view', 'NamesToArt on a smartphone'], es: ['es.html', 'NamesToArt: vista móvil', 'Vista móvil', 'Volver a la vista de escritorio', 'NamesToArt en el móvil'], fr: ['fr.html', 'NamesToArt : vue mobile', 'Vue mobile', 'Retour à la vue ordinateur', 'NamesToArt sur un smartphone'] }, l = (location.search.match(/[?&](de|en|es|fr)\b/) || [0, 'en'])[1], q = T[l], f = d.querySelector('iframe'), z = d.getElementById('zurueck'), t = d.querySelector('.telefon');
   d.documentElement.lang = l; d.title = q[1]; d.querySelector('h1').textContent = q[2]; z.textContent = q[3]; f.title = q[4]; z.href = d.querySelector('.marke').href = q[0] + '?direkt#start'; f.src = q[0] + '?handy' + (location.hash || '#start');
   function mass() { t.style.setProperty('--k', Math.min(1, (window.innerHeight - 40) / 876, (window.innerWidth - 32) / 422).toFixed(3)); } mass(); window.addEventListener('resize', mass);
   z.onclick = function (e) { var l = null; try { l = f.contentWindow.location; } catch (x) {} if (!l) return; e.preventDefault(); location.href = ((l.pathname.match(/(de|es|fr)\.html$/) || [''])[0] || './') + '?direkt' + (l.hash || '#start'); };

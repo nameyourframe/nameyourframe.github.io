@@ -1,4 +1,4 @@
-/* NameYourFrame – eigenes Foto: freistellen, Umriss nachzeichnen, nachbearbeiten */
+/* NamesToArt – eigenes Foto: freistellen, Umriss nachzeichnen, nachbearbeiten */
 (function (root) {
   'use strict';
   function mk(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }

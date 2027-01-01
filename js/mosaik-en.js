@@ -1,4 +1,4 @@
-/* NameYourFrame – Mosaik: Fassung en (automatisch erzeugt von v19/bau.py). Übersetzt alles, was das Programm auf Deutsch in die Seite schreibt. */
+/* NamesToArt – Mosaik: Fassung en (automatisch erzeugt von v19/bau.py). Übersetzt alles, was das Programm auf Deutsch in die Seite schreibt. */
 (function (root) {
   'use strict';
   var W = {"kontur":"Contour","hv":"horizontal and vertical","h":"horizontal","v":"vertical","gr":"size","ef":": custom color","fig":["slim","medium","heavyset"],"von":" of name ","dop":": "}, D = Object.assign({}, root.WB.D), M = root.WB.M, G = root.WB.G,

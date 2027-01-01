@@ -1,4 +1,4 @@
-/* NameYourFrame – Wortwolke aus einem Chat oder einem Text.
+/* NamesToArt – Wortwolke aus einem Chat oder einem Text.
    Zählt die Wörter eines exportierten Chats (Textdatei, ZIP mit Textdatei oder JSON) oder eines beliebigen Textes.
    Alles geschieht im Browser, die Datei wird nirgendwohin übertragen und nicht gespeichert. */
 (function (root) {

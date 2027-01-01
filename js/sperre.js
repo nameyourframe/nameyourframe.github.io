@@ -1,4 +1,4 @@
-/* NameYourFrame – Sperrliste: Bekannte verbotene Parolen und Namen aus dem Nationalsozialismus und von Terrorgruppen werden nicht gezeichnet.
+/* NamesToArt – Sperrliste: Bekannte verbotene Parolen und Namen aus dem Nationalsozialismus und von Terrorgruppen werden nicht gezeichnet.
    Verglichen wird ohne Groß- und Kleinschreibung, Leerzeichen, Zeichen und Ziffern anstelle von Buchstaben. Die Eingabe bleibt auf dem Gerät. */
 (function (root) {
   'use strict';

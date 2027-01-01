@@ -1,4 +1,4 @@
-/* NameYourFrame – Formen nachladen. Das Verzeichnis (formen.js) ist sofort da, die Umrisse kommen nach Themen. */
+/* NamesToArt – Formen nachladen. Das Verzeichnis (formen.js) ist sofort da, die Umrisse kommen nach Themen. */
 (function (root) {
   'use strict';
   var CATS = [['musik', 'Musik'], ['tiere', 'Tiere'], ['familie', 'Familie & Liebe'], ['genuss', 'Essen & Trinken'], ['wort', 'Schriftzüge'], ['film', 'Film & Serien'], ['buch', 'Bücher'], ['reise', 'Reisen & Länder'], ['bauwerke', 'Sehenswürdigkeiten'], ['religion', 'Religion'], ['fahrzeuge', 'Fahrzeuge'], ['sport', 'Sport'], ['natur', 'Natur & Gebäude'], ['hobby', 'Hobby & Beruf']];

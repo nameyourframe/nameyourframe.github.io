@@ -1,4 +1,4 @@
-# NameYourFrame
+# NamesToArt
 
 Zwei Funktionen auf einer Seite: Die **Wortwolke** setzt Namen und Begriffe dicht an dicht in eine Silhouette. Das **Mosaik** setzt viele eigene Fotos zu einem großen Bild zusammen. Beide geben druckfertige Dateien für Poster, Leinwand, Acrylglas, Metall, T-Shirt, Pullover und Hoodie aus. Alles läuft im Browser, es gibt keinen Server und keine Anmeldung.
 

@@ -1,4 +1,4 @@
-# NameYourFrame
+# NamesToArt
 # Suchmaschinen und KI-Assistenten, die Antworten mit Quellenangabe geben, sind willkommen.
 # KI-Training sowie Text und Data Mining bleiben nach Paragraf 44b Absatz 3 UrhG vorbehalten.
 
@@ -42,11 +42,11 @@ Allow: /
 Disallow: /formen/
 
 Sitemap: https://nameyourframe.github.io/sitemap.xml
-Sitemap: https://nameyourframe.github.io/hideandquest/sitemap.xml
-Sitemap: https://nameyourframe.github.io/cardyourday/sitemap.xml
-Sitemap: https://nameyourframe.github.io/kinonpaper/sitemap.xml
-Sitemap: https://nameyourframe.github.io/stayonpaper/sitemap.xml
+Sitemap: https://nameyourframe.github.io/hidetofind/sitemap.xml
+Sitemap: https://nameyourframe.github.io/guesttoseat/sitemap.xml
+Sitemap: https://nameyourframe.github.io/familytotree/sitemap.xml
+Sitemap: https://nameyourframe.github.io/staytoguide/sitemap.xml
 Sitemap: https://nameyourframe.github.io/chattoclip/sitemap.xml
-Sitemap: https://nameyourframe.github.io/blamethedessert/sitemap.xml
-Sitemap: https://nameyourframe.github.io/saltyourmap/sitemap.xml
+Sitemap: https://nameyourframe.github.io/menutomystery/sitemap.xml
+Sitemap: https://nameyourframe.github.io/maptomenu/sitemap.xml
 Sitemap: https://nameyourframe.github.io/koberdigitalemedien/sitemap.xml

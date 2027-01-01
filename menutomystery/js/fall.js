@@ -1,0 +1,123 @@
+/* MenuToMystery – Krimispiel am Esstisch: lost den Täter, verteilt Alibis und Spuren so, dass genau eine Person übrig bleibt, und zeichnet alle Unterlagen.
+   Eigene Entwicklung, keine fremden Bibliotheken, alle Motive selbst gezeichnet. */
+(function (W) {
+  'use strict';
+  const S = W.SATZ, { txt, umbruch, breite, seite } = S, z = n => (+n).toFixed(2);
+  const PAPIER = { a4: [210, 297], letter: [215.9, 279.4] }, GRAU = '#5e5b57', K = 4.94; // K = 14 Punkt, kleinste Schrift auf allen Blättern
+  let T0 = '#1b1a1f', GELB = '#ffcf1a', AD = '#1b1a1f', HELL = '#fff3c4', DEL = 'Dela', NEBEN = '';
+  const TON = { nachtisch: '#a12c54', hotel: '#1f5a4c', zug: '#23466e', gans: '#8c2f1c', buero: '#5a3d2b' };
+  const zufall = k => { let a = k >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+
+  // ---------- Der Fall. n Gäste, R Räume, vier Zeiten. Um t war der Täter allein in Raum x und behauptet, in y gewesen zu sein.
+  // ort: Raum mit Kühlschrank, Ofen oder Kaffeemaschine. Zur Tatzeit war dort niemand außer vielleicht dem Täter, sonst gäbe es Zeugen.
+  function lose(n, R, stufe, keim, taeter, ort = -1) {
+    const r = zufall(keim), i0 = m => Math.floor(r() * m), misch = l => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = i0(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    for (let versuch = 0; versuch < 400; versuch++) {
+      const c = taeter === undefined ? i0(n) : taeter, t = 1 + i0(3), wo = [], ohne = stufe === 'knifflig' ? 3 : 2;
+      for (let q = 0; q < 4; q++) { // wer wann wo: Einzelne in eigenen Räumen, der Rest in Gruppen zu mindestens zweit
+        const raeume = misch([...Array(R).keys()].filter(p => q !== t || p !== ort)), leute = misch([...Array(n).keys()].filter(p => q !== t || p !== c)), platz = q === t ? raeume.length - 2 : R;
+        let e = q === t ? Math.max(1, Math.min(ohne - 1 + i0(2), leute.length - 2, platz - 1)) : i0(Math.min(3, platz - 1)); let rest = leute.length - e; if (rest === 1) { e++; rest = 0; }
+        const zeile = Array(n).fill(-1); let k = 0; for (let i = 0; i < e; i++) zeile[leute[i]] = raeume[k++];
+        const g = rest ? Math.max(1, Math.min(platz - k, Math.floor(rest / 2), 1 + i0(3))) : 0; for (let i = 0; i < rest; i++) zeile[leute[e + i]] = raeume[k + i % g]; k += g;
+        if (q === t) { const x = ort >= 0 && r() < 1.5 / R ? ort : raeume[k]; zeile[c] = x; wo.push(zeile); wo.x = x; wo.y = raeume[k + 1]; } else wo.push(zeile);
+      }
+      if (wo[t].includes(-1) || wo.y === undefined || wo.x === undefined) continue;
+      const sagt = wo.map(q => [...q]); sagt[t][c] = wo.y;
+      const allein = (q, p) => sagt[q].filter(v => v === sagt[q][p]).length === 1;
+      // Merkmale: Verdächtige gleichen dem Täter in den ersten beiden, das dritte trennt sie
+      const mk = Array.from({ length: n }, () => [i0(2), i0(2), i0(2)]), solo = misch([...Array(n).keys()].filter(p => p !== c && allein(t, p))); if (!solo.length) continue;
+      const gleich = Math.min(solo.length, stufe === 'knifflig' ? 2 : 1); solo.forEach((p, i) => { mk[p] = i < gleich ? [mk[c][0], mk[c][1], 1 - mk[c][2]] : [mk[c][0], 1 - mk[c][1], i0(2)]; });
+      const nach = [[...Array(n).keys()].filter(p => mk[p][0] === mk[c][0] && [1, 2, 3].some(q => allein(q, p))), [...Array(n).keys()].filter(p => mk[p][0] === mk[c][0] && mk[p][1] === mk[c][1] && allein(t, p))];
+      if (nach[1].length < 2 || nach[0].length < Math.min(3, n - 1)) continue;
+      const hinweise = [{ a: 'zeit1', q: 0 }, { a: 'merkmal', m: 0 }, { a: 'zeit2', q: t }, { a: 'merkmal', m: 1 }, { a: 'raum', x: wo.x, q: t }, stufe === 'knifflig' ? { a: 'leer', x: wo.y, q: t } : { a: 'merkmal', m: 2 }];
+      return { c, t, x: wo.x, y: wo.y, wo, sagt, mk, hinweise, nach: [nach[0].length, nach[1].length] };
+    } return null; }
+
+  // ---------- Motive
+  const p = (d, f, x = '') => `<path d="${d}" fill="${f}"${x}/>`, li = (d, f, w) => `<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, kr = (x, y, r, f, m = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${m}/>`, re = (x, y, b, h, f, r = 0) => `<rect x="${x}" y="${y}" width="${b}" height="${h}" fill="${f}"${r ? ` rx="${r}"` : ''}/>`;
+  // Zeichenfeld 200 × 140, Lichtkegel von oben, Gegenstand auf dem Tisch
+  const DING = {
+    nachtisch: f => p('M62 62H138L128 112Q100 120 72 112Z', '#fff', ' opacity=".22"') + p('M66 82H134L128 111Q100 118 72 111Z', f) + p('M64 72H136L134 84H66Z', '#fff') + li('M62 62H138L128 112Q100 120 72 112Z', '#fff', 2.4) + p('M96 114H104V122H96Z', '#fff') + p('M78 122H122V127H78Z', '#fff') + kr(150, 121, 6.5, GELB) + li('M151 115Q155 106 163 104', GELB, 2) + li('M112 60L134 28', '#fff', 3.4) + `<ellipse cx="137" cy="23" rx="6" ry="9" transform="rotate(35 137 23)" fill="#fff"/>`,
+    hotel: f => p('M52 104Q56 58 100 56Q144 58 148 104Z', GELB) + re(44, 104, 112, 10, '#fff', 2) + re(96, 44, 8, 12, '#fff') + kr(100, 42, 6, '#fff') + li('M66 96Q70 74 88 68', '#fff', 3) + re(56, 114, 88, 8, f) + `<g transform="translate(160 78) rotate(18)">${re(-9, 0, 18, 32, '#fff', 3)}${kr(0, 7, 3, f)}${txt(0, 25, '13', 11, { sch: DEL, f: T0 })}</g>`,
+    zug: f => p('M20 58Q20 46 34 46H180V108H20Z', f) + re(20, 78, 160, 6, GELB) + [40, 70, 100, 130, 156].map((x, i) => re(x - (i ? 0 : 8), 55, 20, 17, i === 2 ? GELB : '#fff', 2)).join('') + re(20, 108, 160, 4, '#fff') + [44, 66, 134, 156].map(x => kr(x, 115, 7, '#fff') + kr(x, 115, 2.6, T0)).join('') + li('M6 124H194', '#fff', 2.4) + [[14, 30], [48, 20], [92, 32], [134, 16], [172, 30], [186, 12], [70, 8], [112, 12], [28, 10]].map(([x, y]) => kr(x, y, 1.8, '#fff')).join(''),
+    gans: f => `<ellipse cx="100" cy="112" rx="74" ry="10" fill="#fff"/><ellipse cx="100" cy="109" rx="58" ry="6" fill="${T0}" opacity=".16"/>` + p('M44 60Q46 18 100 16Q154 18 156 60Z', GELB, ' transform="rotate(-14 100 60) translate(4 4)"') + `<g transform="rotate(-14 100 60) translate(4 4)">${kr(100, 11, 6, '#fff')}${li('M58 52Q62 32 82 26', '#fff', 3)}${re(38, 60, 124, 6, '#fff', 3)}</g>` + li('M84 106q6 -5 12 0t12 0t12 0', f, 2.4) + S.zweig(34, 104, 62, 96, .2, 3, 9, '#6f9a6a', '#fff'),
+    buero: f => re(56, 26, 88, 24, f, 4) + re(56, 26, 26, 92, f, 4) + re(56, 106, 88, 14, f, 3) + re(120, 32, 16, 8, GELB, 1) + txt(128, 38.6, '7', 7, { sch: DEL, f: T0 }) + re(96, 50, 22, 7, '#fff', 1) + p('M94 78H124V96Q124 104 116 104H102Q94 104 94 96Z', '#fff') + li('M124 82Q133 82 133 89T123 95', '#fff', 3) + li('M104 70q-4 -5 0 -9M112 70q-4 -5 0 -9', '#fff', 1.8) + li('M56 112Q34 114 34 98T22 84', '#fff', 3) + li('M19 88L25 78', GELB, 3) + re(14, 66, 9, 12, '#fff', 2)
+  };
+  const buehne = (th, x, y, b, h) => { const g = Math.min(b / 200, h / 140), ox = x + (b - 200 * g) / 2, oy = y + h - 134 * g; return `<rect x="${z(x)}" y="${z(y)}" width="${z(b)}" height="${z(h)}" fill="${T0}"/><path d="M${z(x + b * .44)} ${z(y)}H${z(x + b * .56)}L${z(x + b * .97)} ${z(y + h)}H${z(x + b * .03)}Z" fill="${NEBEN || TON[th]}" opacity=".55"/><ellipse cx="${z(x + b / 2)}" cy="${z(oy + 122 * g)}" rx="${z(Math.min(b * .47, 96 * g))}" ry="${z(9 * g)}" fill="#000" opacity=".35"/><g transform="translate(${z(ox)} ${z(oy)}) scale(${g.toFixed(4)})">${DING[th](NEBEN || TON[th])}</g>`; };
+  const lupe = (x, y, g, f) => `<g transform="translate(${z(x)} ${z(y)}) scale(${z(g / 20)})">${li('M6 6L14 14', f, 3.4)}<circle cx="0" cy="0" r="8" fill="none" stroke="${f}" stroke-width="2.4"/></g>`;
+
+  // ---------- Text
+  const absatz = (t, x, y, b, gr, o = {}) => { const zl = umbruch(t, b, gr, o.sch, o.fett); return [zl.map((q, i) => txt(x, y + i * gr * (o.zh || 1.42), q, gr, { a: 'start', ...o })).join(''), y + zl.length * gr * (o.zh || 1.42)]; };
+  const gross = (t, x, y, b, gr, o = {}) => txt(x, y, t, S.pass(t, b, gr, DEL, 0), { sch: DEL, a: 'start', ...o });
+  const titel = (t, x, y, b, gr, zeilen, o = {}) => { let g = gr, l; for (; g > 5; g *= .94) { l = umbruch(t, b, g, DEL); if (l.length <= zeilen && l.every(q => breite(q, g, DEL) <= b)) break; } return [l.map((q, i) => txt(x, y + g * .8 + i * g * 1.12, q, g, { sch: DEL, a: 'start', ...o })).join(''), y + l.length * g * 1.12, g]; };
+  const setz = (t, o) => String(t).replace(/\{(\w+)\}/g, (m, k) => o[k] === undefined ? m : o[k]);
+  const reihe = (l, und) => { if (und === 'y' && /^h?i(?!e)/i.test(l[l.length - 1])) und = 'e'; return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' ' + und + ' ' + l[l.length - 1]; };
+  function namen(t) { const aus = []; for (const q of String(t || '').split(/[\n,;]+/).map(s => s.trim().replace(/\s+/g, ' ').slice(0, 22)).filter(Boolean)) if (!aus.some(v => v.toLowerCase() === q.toLowerCase())) aus.push(q); return aus; }
+
+  // Vier Zeiten in der Stunde vor dem Essen, dazu der Beginn, in der Schreibweise der Sprache
+  const uhr = (min, l) => { min = (min + 1440) % 1440; const h = Math.floor(min / 60), m = String(min % 60).padStart(2, '0'); return l === 'en' ? `${h % 12 || 12}:${m} ${h < 12 ? 'am' : 'pm'}` : l === 'fr' ? `${h} h ${m}` : l === 'es' ? `${h}:${m} h` : l === 'nl' ? `${h}.${m} uur` : l === 'pt' ? `${h}h${m}` : `${h}:${m} Uhr`; };
+  const zeiten = (beginn, l) => { const m = /^(\d{1,2}):(\d\d)$/.exec(beginn || ''), b = m ? +m[1] * 60 + +m[2] : 1140; return { vier: [60, 45, 30, 15].map(q => uhr(b - q, l)), beginn: uhr(b, l) }; };
+
+  /* a: { thema, gaeste:[…], raeume:[…], stufe, papier, wann, beginn, wo, gang:[3], look, keim, taeter?, original? } · D: Texte einer Sprache · l: Sprache
+     Ohne original bleiben alle Blätter verschlossen, die etwas verraten. Offen sind dann nur die ersten zwei Hinweise und ein Heft, beide aus einem Beispielfall. */
+  function seiten(a, D, schutz, l = 'de') {
+    const q0 = a.look || { d: '#1b1a1f', a: '#ffcf1a', t: '', f: 'Dela', ad: '#1b1a1f', hell: '#fff3c4' }; T0 = q0.d; GELB = q0.a; AD = q0.ad; HELL = q0.hell; DEL = q0.f; NEBEN = q0.t;
+    const w = D.worte, [B, H] = PAPIER[a.papier] || PAPIER.a4, th = DING[a.thema] ? a.thema : 'nachtisch', F = D.faelle[th], ton = NEBEN || TON[th], N = a.gaeste.slice(0, 10), n = N.length, RA = a.raeume, aus = [], R = 16, IB = B - 2 * R, Z = 1.36;
+    const OB = { nachtisch: 1, gans: 1, buero: 1 }, fall = lose(n, RA.length, a.stufe, a.keim, a.taeter, OB[th] ? RA.findIndex(q => q === 'kueche' || q === 'teekueche') : -1); if (!fall) return { seiten: [], fall: null };
+    const u = zeiten(a.beginn, l), zt = u.vier, wann = [a.wann.slice(0, 50), u.beginn].filter(Boolean).join(', '), wo = a.wo.slice(0, 70), rn = i => D.raeume[RA[i]][0], MK = F.merkmale.map(i => D.merkmale[i]), rolle = i => F.rollen[i];
+    const blatt = (id, name, inh, o = {}) => aus.push({ id, name, geheim: !!o.geheim, svg: seite(inh, o.quer ? H : B, o.quer ? B : H, { schutz }) }), zu = (id, name) => aus.push({ id, name, zu: true });
+    const fuss = (b = B, h = H) => txt(b / 2, h - 7, F.titel, K, { f: GRAU }), T = (t, x, y, b, gr = K, o = {}) => absatz(t, x, y, b, gr, { zh: Z, ...o });
+    const r2 = zufall(a.keim ^ 0x51f3), gm = [...Array(10).keys()], geheim = i => D.geheim[a.original ? gm[i] : i % 2]; if (a.original) for (let i = 9; i > 0; i--) { const j = Math.floor(r2() * (i + 1)); [gm[i], gm[j]] = [gm[j], gm[i]]; }
+    const kopf = (t, b = B, x = '') => re(0, 0, b, 28, T0) + gross(t, R, 18.5, b - 2 * R - (x ? 22 : 0), 9.5, { f: GELB }) + (x ? txt(b - R, 18, x, 5.4, { a: 'end', f: '#fff', fett: 1 }) : '');
+
+    // Plakat
+    { let s = re(0, 0, B, H, T0) + buehne(th, 0, H * .3, B, H * .44) + re(0, H * .74, B, H * .26, GELB); s += titel(F.titel, R, 22, IB, 25, 3, { f: GELB })[0]; let [q, y] = titel(F.frage, R, H * .74 + 9, IB, 12.5, 2, { f: AD }); s += q; y += 7; for (const t of [wann, wo].filter(Boolean)) { [q, y] = T(t, R, y, IB, 5.4, { fett: 1, f: AD }); s += q; } s += T(reihe(N, w.und), R, y + 2, IB, K, { f: AD })[0]; blatt('plakat', w.plakat, s); }
+
+    // Geschichte zum Vorlesen
+    { let s = buehne(th, 0, 0, B, H * .36), y = H * .36 + 16, q; [q, y] = titel(F.titel, R, y - 6, IB, 13, 2, { f: T0 }); s += q; y += 11; for (const t of F.lage) { [q, y] = T(t, R, y, IB, 5.6, { zh: 1.48 }); s += q; y += 5; } blatt('geschichte', w.geschichte, s + fuss()); }
+
+    // Anleitung: so viele Seiten, wie der Text in gut lesbarer Größe braucht
+    { const teile = [], pack = (tt, id, l1, mehr) => { let s = '', y = 42, q, y2; const fertig = () => { teile.push([id, tt, s]); s = ''; y = 42; }, hoch = (t, b) => umbruch(t, b, K).length * K * Z; l1.forEach(([k, t], i) => { if (y + 7 + hoch(t, IB - 13) > H - 16) fertig(); s += kr(R + 4.4, z(y - 1.7), 5, GELB) + txt(R + 4.4, y + .2, String(i + 1), 5.4, { sch: DEL, f: AD }) + txt(R + 14, y, k, 5.6, { a: 'start', fett: 1 }); [q, y] = T(t, R + 14, y + 7, IB - 14); s += q; y += 3.4; }); if (mehr) { const hh = 9 + mehr[1].reduce((c, t) => c + hoch(t, IB - 7) + 1.4, 0); if (y + hh > H - 14) fertig(); y += 2; s += txt(R, y, mehr[0], 5.6, { a: 'start', fett: 1, f: ton }); y += 7.6; for (const t of mehr[1]) { [q, y2] = T(t, R + 7, y, IB - 7); s += re(R, z(y - 3.4), 3.2, 3.2, ton) + q; y = y2 + 1.4; } } fertig(); };
+      pack(w.anleitung, 'vorher', w.vorher); pack(w.ablauf, 'abend', w.abend, [w.regeln_h, w.regeln]); teile.forEach(([id, tt, s], i) => blatt('anleitung' + (i + 1), tt, kopf(tt, B, `${i + 1}/${teile.length}`) + s + fuss())); }
+
+    // Einladungen, zwei je Blatt
+    const paare = (id, name, liste, zeichne, o = {}) => { for (let i = 0; i < liste.length; i += 2) { const h = H / 2, nm = liste.length > 2 ? `${name} ${i / 2 + 1}` : name, k = id + (i / 2 + 1); if (o.nur !== undefined && i >= o.nur) { zu(k, nm); continue; } blatt(k, nm, zeichne(liste[i], 0, h) + (i + 1 < liste.length ? zeichne(liste[i + 1], h, h) : '') + `<path d="M4 ${z(h)}H${z(B - 4)}" stroke="${GRAU}" stroke-width=".3" stroke-dasharray="2.4 2"/>`, o); } };
+    const trage = i => fall.mk[i].map((v, k) => MK[k][1][v]);
+    paare('einladung', w.einladungen, [...Array(n).keys()], (i, y0, h) => { const bb = B * .33, x = bb + 9, b = B - x - 11; let s = buehne(th, 0, y0, bb, h) + titel(F.titel, 8, y0 + 12, bb - 14, 10, 6, { f: GELB })[0]; let [q, y] = titel(N[i], x, y0 + 11, b, 12, 1, { f: T0 }); s += q; [q, y] = T(w.eintext, x, y + 7, b, 5.4); s += q; [q, y] = T(`${w.amt}: ${rolle(i)[0]}`, x, y + 3, b, 5.6, { fett: 1, f: ton }); s += q; [q, y] = T(rolle(i)[1], x, y, b, 5.4); s += q; s += txt(x, y + 3, w.trage, 5.4, { a: 'start', fett: 1 }); [q, y] = T(reihe(trage(i), w.und), x, y + 10.4, b, 5.4); s += q;
+      const unten = [[wann, 5.2, 1], [wo, K, 0], [F.alter, K, 0, GRAU]].filter(t => t[0]).map(t => [umbruch(t[0], b, t[1], 'Figtree', t[2]), ...t.slice(1)]), hu = unten.reduce((c, t) => c + t[0].length * t[1] * 1.3, 0); y = y0 + h - 9 - hu + 5; s += re(z(x), z(y - 8.5), z(b), .8, ton); for (const [Z2, g, fett, f] of unten) for (const t of Z2) { s += txt(x, y, t, g, { a: 'start', fett, f: f || T0 }); y += g * 1.3; } return s; });
+
+    // Tischkarten zum Aufstellen, zwei je Blatt
+    paare('tisch', w.tischkarten, [...Array(n).keys()], (i, y0, h) => { const m = y0 + h / 2, vorn = re(0, z(m), B, z(h / 2), GELB) + gross(N[i], R, m + 24, IB, 19, { f: AD }) + txt(R, m + 35, rolle(i)[0], S.pass(rolle(i)[0], IB, 6.4, 'Figtree', 1), { a: 'start', fett: 1, f: AD }) + trage(i).map((t, k) => { const bk = (IB - 8) / 3, x = R + k * (bk + 4); return re(z(x), z(m + h / 2 - 27), z(bk), 15, T0) + txt(x + bk / 2, m + h / 2 - 17.6, t, S.pass(t, bk - 3, 5.4, 'Figtree', 1), { f: '#fff', fett: 1 }); }).join(''); return vorn + `<g transform="rotate(180 ${z(B / 2)} ${z(y0 + h / 4)})">${re(0, z(y0), B, z(h / 2), T0)}${txt(B / 2, y0 + h / 4 + 6, N[i], S.pass(N[i], IB, 19, DEL), { sch: DEL, f: GELB })}</g><path d="M0 ${z(m)}H${z(B)}" stroke="#fff" stroke-width=".4" stroke-dasharray="3 2"/>`; });
+
+    // Ermittlungsbogen im Querformat, damit alles in 14 Punkt Platz hat
+    { const QB = H, QH = B, b = QB - 2 * R; let s = kopf(w.bogen, QB) + lupe(QB - R - 10, 13, 12, GELB), [q, y] = T(w.bogentipp, R, 37, b); s += q; y += 0; const nb = 40, tb = 105, zb = (b - nb - tb) / 4, unten = 43, rh = Math.min(17, (QH - unten - y - 9) / n), y1 = y - 2; y = y1; s += re(R, z(y), z(b), 9, GELB) + txt(R + 2, y + 6.3, w.wer, K, { a: 'start', fett: 1, f: AD }) + zt.map((t, k) => txt(R + nb + tb + zb * (k + .5), y + 6.3, t, K, { fett: 1, f: AD })).join(''); y += 9;
+      N.forEach((nm, i) => { const m = y + rh / 2 + 1.7; s += `<path d="M${R} ${z(y + rh)}H${z(QB - R)}" stroke="${T0}" stroke-width=".35"/>` + (() => { if (breite(nm, K, 'Figtree', 1) <= nb - 3) return txt(R + 2, m, nm, S.pass(nm, nb - 3, 5.2, 'Figtree', 1), { a: 'start', fett: 1 }); const i2 = [...nm.matchAll(/[ -]/g)].map(q => q.index + 1).sort((p1, p2) => Math.abs(p1 - nm.length / 2) - Math.abs(p2 - nm.length / 2))[0] || Math.ceil(nm.length / 2); return [nm.slice(0, i2).trim(), nm.slice(i2)].map((t, k) => txt(R + 2, m - 2.7 + k * 5.4, t, S.pass(t, nb - 2, K, 'Figtree', 1), { a: 'start', fett: 1 })).join(''); })(); const tr = trage(i).join(', '); { const Z2 = breite(tr, K) <= tb - 3 ? [tr] : [trage(i).slice(0, 2).join(', ') + ',', trage(i)[2]]; Z2.forEach((t, k) => { s += txt(R + nb + 2, m + (Z2.length > 1 ? -2.7 + k * 5.4 : 0), t, S.pass(t, tb - 2, K), { a: 'start', f: GRAU }); }); } y += rh; });
+      for (const x of [nb, ...[0, 1, 2, 3].map(k => nb + tb + zb * k)]) s += `<path d="M${z(R + x)} ${z(y1)}V${z(y)}" stroke="${T0}" stroke-width=".35"/>`; s += `<rect x="${R}" y="${z(y1)}" width="${z(b)}" height="${z(y - y1)}" fill="none" stroke="${T0}" stroke-width=".7"/>`; y += 9.5;
+      const strich = (t, x, bb) => txt(x, y, t, K, { a: 'start', fett: 1 }) + `<path d="M${z(x + breite(t, K, 'Figtree', 1) + 2)} ${z(y + .8)}H${z(x + bb)}" stroke="${T0}" stroke-width=".35"/>`; s += strich(w.verdacht[0], R, b / 2 - 5) + strich(w.verdacht[1], R + b / 2 + 3, b / 2 - 3); y += 6; s += re(R, z(y), z(b), 11, HELL); y += 7.4; s += strich(w.anklage[0], R + 4, b / 3 - 8) + strich(w.anklage[1], R + b / 3 + 3, b / 3 - 8) + strich(w.anklage[2], R + b * 2 / 3 + 3, b / 3 - 7); y += 9.2; s += txt(R, y, w.punkte, S.pass(w.punkte, b, K), { a: 'start' }); blatt('bogen', w.bogen, s, { quer: 1 }); }
+
+    // Speisekarte und Urkunde
+    { let s = buehne(th, 0, 0, B, H * .4) + txt(B / 2, H * .4 + 24, w.menue, 15, { sch: DEL, f: T0 }); w.gaenge.forEach((g, k) => { const y = H * .4 + 44 + k * 33; s += re(z(B / 2 - 14), z(y - 6), 28, .8, ton) + txt(B / 2, y + 3, g, 5.2, { fett: 1, f: ton }); const t = (a.gang[k] || '').slice(0, 90), Z2 = umbruch(t, IB - 10, 7, 'Figtree', 1).slice(0, 2); s += t ? Z2.map((q, j) => txt(B / 2, y + 12 + j * 8, q, S.pass(q, IB, 7, 'Figtree', 1), { fett: 1 })).join('') : `<path d="M${z(B * .25)} ${z(y + 13)}H${z(B * .75)}" stroke="${GRAU}" stroke-width=".35"/>`; }); blatt('menue', w.menue, s + fuss()); }
+    { let s = re(0, 0, B, H, GELB) + `<rect x="9" y="9" width="${z(B - 18)}" height="${z(H - 18)}" fill="none" stroke="${AD}" stroke-width="1.6"/>` + lupe(B / 2 - 9, 62, 62, AD) + txt(B / 2, 142, w.urkunde, S.pass(w.urkunde, IB - 10, 19, DEL), { sch: DEL, f: AD }); umbruch(w.urtext, IB - 20, 6.2).forEach((q, i) => { s += txt(B / 2, 158 + i * 9, q, 6.2, { f: AD }); }); s += `<path d="M${z(B * .2)} 206H${z(B * .8)}" stroke="${AD}" stroke-width=".6"/>` + txt(B / 2, 213.4, w.urname, K, { f: AD }) + txt(B / 2, H - 31, F.titel, S.pass(F.titel, IB - 10, 8, DEL), { sch: DEL, f: AD }) + txt(B / 2, H - 21, wann, S.pass(wann, IB - 10, K), { f: AD }); blatt('urkunde', w.urkunde, s); }
+
+    // Ab hier geheim. Jedes Blatt wird einmal gefaltet: Die Unterkante kommt bis an den Streifen, die Schrift liegt innen.
+    { let s = re(0, 0, B, H, T0) + lupe(B / 2 - 7, 74, 52, GELB), [q, y] = titel(w.stopp, R, 128, IB, 17, 3, { f: GELB }); s += q; [q, y] = T(w.stopp1, R, y + 14, IB, 6.6, { f: '#fff' }); s += q; [q, y] = T(w.stopp2, R, y + 5, IB, 6.6, { f: '#fff', fett: 1 }); blatt('stopp', w.stopp, s + q); }
+    const falz = (y0, hoch, kh) => { const f2 = y0 + kh + (hoch - kh) / 2; return `<path d="M0 ${z(f2)}H${z(B)}" stroke="${GRAU}" stroke-width=".35" stroke-dasharray="1.2 2.2"/>`; };
+    function versteck(i) { const r3 = zufall(a.keim ^ 0x2c9d); const ord = [...RA.keys()]; for (let k = ord.length - 1; k > 0; k--) { const j = Math.floor(r3() * (k + 1)); [ord[k], ord[j]] = [ord[j], ord[k]]; } const q = D.raeume[RA[ord[i % ord.length]]]; return `${q[0]}, ${q[1][i < ord.length ? i % 2 : 1 - (i - ord.length) % 2]}`; }
+    const hintext = h => h.a === 'zeit1' ? setz(F.h[0], { t: zt[h.q] }) : h.a === 'zeit2' ? setz(F.h[1], { t: zt[h.q] }) : h.a === 'raum' ? setz(F.h[2], { r: rn(h.x), t: zt[h.q] }) : h.a === 'leer' ? setz(w.h_leer, { r: rn(h.x), t: zt[h.q] }) : MK[h.m][2][fall.mk[fall.c][h.m]];
+    paare('hinweis', w.hinweise, [0, 1, 2, 3, 4, 5], (i, y0, h) => { const k = 36, g = Math.floor(i / 2); let s = re(0, z(y0), B, k, T0) + gross(`${w.hinweis} ${i + 1}`, R, y0 + 16, 88, 10, { f: GELB }) + txt(B - R, y0 + 15, w.gaenge[g], 5.4, { a: 'end', f: '#fff', fett: 1 }); const v = versteck(i); s += txt(R, y0 + 28.5, v, S.pass(v, IB, 5.4), { a: 'start', f: '#fff' }); const [q] = absatz(hintext(fall.hinweise[i]), R, y0 + k + 17, IB, 7.4, { fett: 1, zh: 1.36 }); return s + q + falz(y0, h, k) + lupe(B - R - 12, y0 + h - 18, 12, ton); }, { geheim: 1, nur: a.original ? undefined : 2 });
+    const hefte = G => N.map((nm, i) => { if (!a.original && i) return null; const k = 50, ich = i === fall.c, g = geheim(i), nb = (i + 1) % n, o = geheim(nb); let s = re(0, 0, B, k, GELB) + gross(nm, R, 26, IB, 17, { f: AD }) + txt(R, 36, rolle(i)[0], S.pass(rolle(i)[0], IB, 6, 'Figtree', 1), { a: 'start', fett: 1, f: AD }) + txt(R, 44.5, w.nurdu, S.pass(w.nurdu, IB, K), { a: 'start', f: AD });
+      const knick = k + (H - k) / 2; let y = k + 12, q; const hd = t => { s += txt(R, y, t, G + .5, { a: 'start', fett: 1, f: ton }); y += G + 2.4; }, text = t => { [q, y] = T(t, R, y, IB, G); s += q; y += 3.4; };
+      s += txt(R, y, ich ? w.schuldig : w.unschuldig, S.pass(ich ? w.schuldig : w.unschuldig, IB, 8, DEL), { sch: DEL, a: 'start', f: T0 }); y += 9; text(ich ? setz(w.schuldtext, { tat: F.du }) : w.unschuldtext);
+      hd(w.alibi); for (let t = 0; t < 4; t++) { const mit = N.filter((_, p2) => p2 !== i && fall.sagt[t][p2] === fall.sagt[t][i]), zl = `${rn(fall.sagt[t][i])}, ${mit.length ? w.mit + ' ' + reihe(mit, w.und) : w.allein}`; s += txt(R, y, zt[t], G, { a: 'start', fett: 1 }); [q, y] = T(zl, R + G * 5.7, y, IB - G * 5.7, G); s += q; y += .4; }
+      const oben = y; y = Math.max(knick + 9, y + 6); // Alle Hefte sind etwa gleich voll, damit niemand am Blatt erkennt, wer es war
+      if (ich) { hd(w.wahrheit); text(setz(w.wahrtext, { t: zt[fall.t], x: rn(fall.x), y: rn(fall.y) })); hd(w.gestaendnis); text(rolle(i)[2]); } else { hd(w.fragen_h); for (const t of w.fragen.slice(0, 3)) { s += kr(R + 1.6, z(y - 1.7), 1.3, ton); [q, y] = T(t, R + 7, y, IB - 7, G); s += q; } y += 3; }
+      hd(w.geheimnis); text(g[1]); hd(w.gesehen); text(setz(o[0], { N: N[nb] }));
+      return { s: s + falz(0, H, k), passt: oben - G < knick && y - 3.4 - G < H - 5 }; });
+    let G = 6.2, HF = hefte(G); while (G > K && HF.some(q => q && !q.passt)) { G = Math.max(K, G - .2); HF = hefte(G); }
+    HF.forEach((q, i) => { const id = 'heft' + (i + 1), nm = `${w.heft} ${N[i]}`; if (!q) { zu(id, nm); return; } blatt(id, nm, q.s, { geheim: 1 }); aus[aus.length - 1].passt = q.passt; });
+    // Auflösung: in der Vorschau verschlossen, im Original zum Falten
+    if (!a.original) zu('loesung', w.loesung); else { const k = 50, kn = k + (H - k) / 2; let s = re(0, 0, B, k, T0) + gross(w.loesung, R, 27, IB, 17, { f: GELB }) + txt(R, 40, w.erstam, S.pass(w.erstam, IB, 5.4), { a: 'start', f: '#fff' }); const [q, y1] = titel(setz(w.warens, { N: N[fall.c] }), R, k + 10, IB, 15, 2, { f: T0 }); s += q; let y = y1 + 10, e, q2; for (const t of [setz(w.los1, { N: N[fall.c], tat: F.tat, t: zt[fall.t], x: rn(fall.x) }), setz(w.los2, { N: N[fall.c], y: rn(fall.y), t: zt[fall.t] }), setz(w.los3, { m: reihe(trage(fall.c).slice(0, a.stufe === 'knifflig' ? 2 : 3), w.und), t: zt[fall.t] }), w.zf[0] + rolle(fall.c)[2] + w.zf[1]]) { [e, q2] = T(t, R, y, IB, 5.6); if (y - 6 < kn + 3 && q2 - 8 > kn - 3) { y = kn + 12; [e, q2] = T(t, R, y, IB, 5.6); } s += e; y = q2 + 5; } blatt('loesung', w.loesung, s + falz(0, H, k), { geheim: 1 }); }
+    return { seiten: aus, fall };
+  }
+  W.FALL = { lose, seiten, namen, zeiten, THEMEN: Object.keys(DING), TON, bild: (th, b, h) => { T0 = '#1b1a1f'; GELB = '#ffcf1a'; DEL = 'Dela'; NEBEN = ''; return seite(buehne(th, 0, 0, b, h), b, h); } };
+})(typeof window !== 'undefined' ? window : globalThis);

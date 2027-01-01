@@ -1,4 +1,4 @@
-/* NameYourFrame – Mosaik: rechnet das Mosaik neben der Seite her, damit sie bedienbar bleibt. Nichts davon verlässt den Browser. */
+/* NamesToArt – Mosaik: rechnet das Mosaik neben der Seite her, damit sie bedienbar bleibt. Nichts davon verlässt den Browser. */
 importScripts('mosaik.js' + self.location.search);
 self.onmessage = function (e) {
   var q = e.data; try {

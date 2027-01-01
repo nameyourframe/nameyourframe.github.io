@@ -1,4 +1,4 @@
-/* NameYourFrame – Zählung ohne Personenbezug (GoatCounter).
+/* NamesToArt – Zählung ohne Personenbezug (GoatCounter).
    Solange CODE leer ist, wird nichts gezählt und nichts gesendet.
    Einschalten: kostenloses Konto auf goatcounter.com anlegen und den eigenen Code eintragen, zum Beispiel 'nameyourframe' für nameyourframe.goatcounter.com.
    Gezählt werden nur Seitenaufrufe und was gespeichert wurde (Form, Produkt, Dateiart). Eigene Namen, Fotos und Wörter werden nie gesendet. */

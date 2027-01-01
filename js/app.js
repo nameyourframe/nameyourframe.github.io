@@ -1,4 +1,4 @@
-/* NameYourFrame – Oberfläche */
+/* NamesToArt – Oberfläche */
 (function () {
   'use strict';
   /* Das Mosaik hat auf derselben Seite sein eigenes Studio in #mosaikwelt. Hier wird überall daran vorbeigesucht. */
@@ -152,7 +152,7 @@
   function anleitung() {
     [[BILDER, 'img/anleitung/', 'wortwolke'], [BILDERM, 'img/mosaik/anleitung/', 'mosaik']].forEach(function (q) { $$('[data-bilder=' + q[2] + ']').forEach(function (o) { o.innerHTML = q[0].map(function (b, i) { return '<li data-nr="' + (i + 1) + '" data-s="' + b[3] + '"><img src="' + q[1] + (EN ? LG + '-' : '') + (i + 1) + '.webp" alt="' + esc(b[2]) + '" loading="lazy" width="760" height="760"><h4><b>' + (i + 1) + '</b><span>' + b[0] + '</span></h4><p>' + b[1] + '</p></li>'; }).join(''); }); });
     $$('[data-film]').forEach(function (k) {
-      var art = matchMedia('(max-width:700px)').matches ? 'hoch' : 'quer'; k.classList.add(art); k.innerHTML = '<video playsinline preload="none" poster="video/trailer-' + art + ORT + '.webp" aria-label="Film: NameYourFrame in 56 Sekunden"></video><button type="button" class="filmstart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Film, 56 Sekunden</span></button>'; var v = $('video', k), b = $('button', k);
+      var art = matchMedia('(max-width:700px)').matches ? 'hoch' : 'quer'; k.classList.add(art); k.innerHTML = '<video playsinline preload="none" poster="video/trailer-' + art + ORT + '.webp" aria-label="Film: NamesToArt in 56 Sekunden"></video><button type="button" class="filmstart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Film, 56 Sekunden</span></button>'; var v = $('video', k), b = $('button', k);
       b.onclick = function () { if (!v.src) v.src = 'video/trailer-' + art + ORT + '.mp4'; b.hidden = true; v.controls = true; $$('video').forEach(function (o) { if (o !== v) o.pause(); }); var p = v.play(); if (p) p.catch(function () { b.hidden = false; }); }; v.addEventListener('ended', function () { v.controls = false; b.hidden = false; $('span', b).textContent = 'Noch einmal'; v.load(); });
     });
     var d = $('#anleitung'); function art(n) { $$('[data-bilder]', d).forEach(function (o) { o.hidden = o.dataset.bilder !== n; }); $$('[data-art]', d).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.art === n)); }); } $$('[data-art]', d).forEach(function (b) { b.onclick = function () { art(b.dataset.art); }; });
@@ -776,7 +776,7 @@
     var mp = P.W * P.H / 1e6; if (mp > 160) ex += ' Die Datei ist sehr groß, das Speichern dauert auf dem Handy eine Weile.'; a.className = 'ampel ' + c; a.innerHTML = '<b>' + t[0] + '</b>' + t[1] + '<br>Datei: ' + de(P.w) + ' × ' + de(P.h) + ' cm, ' + de(P.W, 0) + ' × ' + de(P.H, 0) + ' Pixel.' + ex;
   }
   $('#dpiwahl').addEventListener('change', function () { this._own = this.value === 'eigen'; if (!this._own) S.dpi = +this.value; sync(); save(); });
-  function fname(x) { var s = shape(), n = ((s.gn && s.gn !== s.name ? s.gn + ' ' : '') + (s.name || 'motiv')).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'motiv'; return 'nameyourframe-' + n + T('-' + S.variant + x); }
+  function fname(x) { var s = shape(), n = ((s.gn && s.gn !== s.name ? s.gn + ' ' : '') + (s.name || 'motiv')).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'motiv'; return 'namestoart-' + n + T('-' + S.variant + x); }
   function msg(t, bad) { var m = $('#ladenmeldung'); m.className = 'meldung' + (bad ? ' fehler' : ''); m.textContent = t; }
   /* Entwurf: klein und mit Dartpfeil. Eine Datei ohne Pfeil erzeugt nur der Bestellserver nach der Zahlung */
   function entwurf() {
@@ -804,7 +804,7 @@
   }
   /* Bestellen: Das Motiv geht als Vektorgrafik an den Bestellserver. Die Vorschau im Fenster trägt den Dartpfeil. */
   function bestelldaten(nurSchau, dazu) {
-    var D = current(), s = shape(), m = layout(D), d = { titel: s.gn && s.gn !== s.name && S.shape !== 'eigene' ? s.gn + ' ' + s.name : S.shape === 'eigene' ? T('Eigenes Foto') : s.name || 'Motiv', masse: isCloth() ? de(m.w) + ' × ' + de(m.h) + ' cm' : de(S.wcm) + ' × ' + de(S.hcm) + ' cm', dpi: S.dpi, datei: fname('').replace(/^nameyourframe-/, '') };
+    var D = current(), s = shape(), m = layout(D), d = { titel: s.gn && s.gn !== s.name && S.shape !== 'eigene' ? s.gn + ' ' + s.name : S.shape === 'eigene' ? T('Eigenes Foto') : s.name || 'Motiv', masse: isCloth() ? de(m.w) + ' × ' + de(m.h) + ' cm' : de(S.wcm) + ' × ' + de(S.hcm) + ' cm', dpi: S.dpi, datei: fname('').replace(/^namestoart-/, '') };
     if (nurSchau) { d.vorschau = artwork(D, 480); return d; } var alt = S.out; d.svgHintergrund = svgText(D, true); S.out = 'ohne'; try { d.svg = svgText(D); } finally { S.out = alt; } if (dazu && dazu.einfarbig) d.einfarbig = { schwarz: svgText(D, false, '#000000'), weiss: svgText(D, false, '#ffffff') }; return d;
   }
   $('#speichern').onclick = function () { if (!current() || own().length < MIN || !$('#agbja').checked || !KASSE) return; KASSE.oeffnen(bestelldaten); zaehlen('Bestellfenster'); };

@@ -1,4 +1,4 @@
-/* NameYourFrame – Nahansicht auf der Startseite: Ein Tipp geht ganz nah heran, dann mit Finger oder Maus verschieben. Das große Bild lädt erst beim ersten Heranholen. */
+/* NamesToArt – Nahansicht auf der Startseite: Ein Tipp geht ganz nah heran, dann mit Finger oder Maus verschieben. Das große Bild lädt erst beim ersten Heranholen. */
 (function () {
   'use strict';
   var MAX = 8;

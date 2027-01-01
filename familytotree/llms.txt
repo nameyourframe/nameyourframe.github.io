@@ -1,0 +1,46 @@
+# FamilyToTree
+
+> Family tree as a tree, fan chart, solar system, Milky Way or pedigree: open your genealogy file (.ged) or type the names, up to 30 generations, PDF up to A0. The file stays on your device.
+
+- Open a file or type: Choose a genealogy file ending in .ged. Or enter up to 31 people by hand.
+- Choose chart and person: 15 shapes from tree and pedigree to the solar system, starting from anyone in the file.
+- Have it printed: PDF up to A0. You can hide living people on the poster.
+
+## Prices
+- One poster: €9.90 (PDF up to A0 or 24 × 36 in, any chart)
+
+Orders are not open yet. Designing and the preview are free.
+
+## Questions
+
+### Where do I get a genealogy file?
+Almost every family history program and most websites can save your own tree as a file ending in .ged. The option is usually called “Export” or “Download tree” and sits in your tree’s settings. Open that file here.
+
+### Which shapes are there?
+Fan chart, pedigree, descendants, tree and hourglass. Solar system, planets, Milky Way and star map. Tree rings, river and honeycomb. And just for fun: folders like on a computer, a metro map and lifelines.
+
+### I have no file. Does it still work?
+Yes. Enter yourself, your parents, grandparents and great-grandparents by hand. You can leave fields empty.
+
+### Is my file uploaded?
+No. Your browser reads it on your device. When you close the page, it is gone.
+
+### Can I put a picture or crest on the poster?
+Yes. You load a picture from your device and it sits above the title. The picture never leaves your device. Only use pictures you have the rights to.
+
+### What happens to living people?
+Tick a box and the poster shows only “Living” instead of name and year. Anyone without a death date who was born less than 110 years ago, or has no birth year, counts as living.
+
+### How many generations fit?
+Up to 30, if they are in your genealogy file. Only known ancestors are drawn, and every line gets as much room as it needs. With many people I recommend A1 or larger. The page tells you how high the smallest names will be.
+
+### What does the poster take from my file?
+Names, years of life, places of birth and occupations. Pictures and notes are not included. If someone has several sets of parents, the first is used.
+
+## Languages
+- English: https://nameyourframe.github.io/familytotree/
+- Deutsch: https://nameyourframe.github.io/familytotree/de.html
+- Español: https://nameyourframe.github.io/familytotree/es.html
+- Français: https://nameyourframe.github.io/familytotree/fr.html
+- Nederlands: https://nameyourframe.github.io/familytotree/nl.html
+- Português: https://nameyourframe.github.io/familytotree/pt.html

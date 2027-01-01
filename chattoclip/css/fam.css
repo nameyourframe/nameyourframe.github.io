@@ -1,4 +1,4 @@
-/* Gemeinsames Gerüst von HideAndQuest, CardYourDay und KinOnPaper, aufgebaut auf style.css von NameYourFrame */
+/* Gemeinsames Gerüst von HideToFind, GuestToSeat und FamilyToTree, aufgebaut auf style.css von NamesToArt */
 @font-face{font-family:Cinzel;src:url(../fonts/cinzel-900.woff2) format("woff2");font-weight:700;font-display:swap}
 .kopf .marke{font-size:clamp(15px,4.4vw,1.45rem)}.sprache{display:flex;gap:6px}.sprache a{padding:4px;display:block}.sprache img{display:block;width:33px;height:22px;outline:1.5px solid var(--tinte);outline-offset:-1px}.sprache [aria-current]{box-shadow:0 0 0 3px var(--tinte)}
 .menue .nurbreit{white-space:nowrap}
@@ -41,7 +41,7 @@ section.dreischritt{padding-bottom:clamp(30px,4vw,60px)}.preise td{width:1%}
 .filmstriche{position:absolute;left:3%;right:3%;top:1.6%;display:flex;gap:3px;pointer-events:none}.filmstriche span{flex:1;height:4px;background:rgba(128,128,128,.55);overflow:hidden}.filmstriche i{display:block;height:100%;background:#fff;box-shadow:0 0 0 1px rgba(27,26,31,.35);transform:scaleX(0);transform-origin:left}
 .filmzone{position:absolute;top:0;bottom:0;border:0;background:transparent;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}.filmzone.links{left:0;width:34%}.filmzone.rechts{right:0;width:66%}.filmzone:focus-visible{outline:4px solid var(--gelb);outline-offset:-6px}
 .minibilder{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.minibilder button{position:relative;width:60px;height:60px;padding:0;border:2px solid var(--tinte);background:#fff;cursor:pointer}.minibilder canvas{width:100%;height:100%;display:block}.minibilder button::after{content:"×";position:absolute;right:-2px;top:-2px;width:22px;height:22px;background:var(--tinte);color:var(--gelb);font:700 17px/21px Figtree,sans-serif;text-align:center}
-/* StayOnPaper: Ort, Regionen, Umgebung, Fotos */
+/* StayToGuide: Ort, Regionen, Umgebung, Fotos */
 .landort{align-items:end}.ortliste{border:2px solid var(--tinte);background:#fff;margin-top:-2px}.ortliste div{padding:12px;cursor:pointer;border-bottom:1px solid #ddd8cc}.ortliste div:last-child{border:0}.ortliste div:hover,.ortliste div[aria-selected=true]{background:var(--gelb)}
 .passt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.passt[hidden]{display:none}.passt span{width:100%;font-size:.95rem}.chip{font:inherit;font-weight:700;border:2px solid var(--tinte);background:var(--gelb);color:var(--tinte);padding:9px 14px;min-height:44px;cursor:pointer}
 .nr{white-space:nowrap}#nummern .hakenzeile{font-weight:400}#nummern .nr{margin-left:4px}
@@ -49,7 +49,7 @@ section.dreischritt{padding-bottom:clamp(30px,4vw,60px)}.preise td{width:1%}
 .umzeile{padding:2px 0 10px}.umzeile .hakenzeile{margin-top:6px}.umzeile small{display:block;font-weight:400;font-size:.92rem;color:#5e5b57}.umzeile input[type=text]{margin-top:8px}
 .fotozeile{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #cfc9bb}.fotozeile img{width:96px;height:96px;object-fit:cover}.fotozeile input,.fotozeile select{margin-top:0;margin-bottom:8px;width:100%}.fotozeile .linkknopf{display:inline-block;margin:0 14px 0 0}
 #umsuche{margin-top:27px}#umsuche:disabled{opacity:.5}
-/* BlameTheDessert: Fälle mit Bild */
+/* MenuToMystery: Fälle mit Bild */
 .faelle{display:grid;gap:8px}.kachel.fall{flex-direction:row;justify-content:flex-start;gap:14px;text-align:left;padding:8px;hyphens:manual;overflow-wrap:normal}.fall [data-ding]{width:104px;flex:none;line-height:0}.fall [data-ding] svg{width:100%;height:auto;display:block}.fall b{display:block;font-size:1.08rem;margin-bottom:2px}.fall>span:last-child{font-weight:400;line-height:1.3}.fall small{display:block;margin-top:3px;font-size:.88rem;color:#5e5b57}.kachel.fall:has(input:checked) small{color:#1b1a1f}
 .gangfeld{display:block;margin-top:10px;font-size:.95rem}.gangfeld input{margin-top:4px}
 /* Kopierschutz: Vorschau verdeckt, Gutscheincode */
@@ -62,7 +62,7 @@ section.dreischritt{padding-bottom:clamp(30px,4vw,60px)}.preise td{width:1%}
 .pakete{border:0;margin:14px 0 0;padding:0}.pakete legend{font-weight:700;margin-bottom:8px}.pakete label{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 12px;border:2px solid var(--tinte);padding:10px 12px;margin-bottom:8px;cursor:pointer;line-height:1.35}.pakete input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.pakete strong,.paketsumme strong{font-family:Dela,sans-serif;font-weight:400;white-space:nowrap}.pakete span{grid-column:1/-1;font-size:.95rem}.pakete label:has(input:checked){background:var(--gelb);box-shadow:inset 0 0 0 2px var(--tinte)}.pakete label:focus-within{outline:3px solid var(--tinte);outline-offset:2px}
 .paketfall{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;font-weight:700;margin-top:8px}.paketfall select{min-height:48px;padding:9px 12px;border:2px solid var(--tinte);border-radius:0;background:#fff;font-size:1rem;width:100%}.paketsumme{display:flex;justify-content:space-between;border-top:2px solid var(--tinte);padding:12px 0;margin:14px 0 4px;font-size:1.15rem}
 
-/* HideAndQuest: Gruppen, Ortswahl je Gegenstand, Knopf zum Erstellen */
+/* HideToFind: Gruppen, Ortswahl je Gegenstand, Knopf zum Erstellen */
 .unterkopf{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:16px 0 8px}
 .dingzeile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center;margin:0 0 8px}
 .dingzeile b{overflow-wrap:anywhere}
@@ -71,7 +71,7 @@ section.dreischritt{padding-bottom:clamp(30px,4vw,60px)}.preise td{width:1%}
 /* ChatToClip: Fotos der Personen */
 .nebenein>*{min-width:0}@media (max-width:360px){.nebenein{grid-template-columns:1fr}}
 
-/* StayOnPaper: Sprachen, Umkreis */
+/* StayToGuide: Sprachen, Umkreis */
 .nebenein.drei{grid-template-columns:repeat(3,1fr)}@media (max-width:620px){.nebenein.drei{grid-template-columns:1fr}}.sprachreiter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:4;background:var(--papier,#fff);padding:10px 0;margin-top:20px;border-bottom:2px solid var(--tinte)}.sprachreiter[hidden]{display:none}.sprachreiter span{width:100%;font-weight:700}.sprachreiter .chip[aria-pressed=false]{background:#fff}
 .umfilter{width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--tinte);border-radius:0;background:#fff;font:inherit;margin:4px 0 6px}.umzeile textarea{width:100%;min-height:0;margin-top:8px;padding:9px 12px;border:2px solid var(--tinte);border-radius:0;background:#fff;font:inherit;line-height:1.4;resize:vertical}#wwtipp{margin-top:10px}tr.an{background:var(--gelb)}
 
@@ -140,7 +140,7 @@ section.dreischritt{padding-bottom:clamp(30px,4vw,60px)}.preise td{width:1%}
 
 .gelban{font:400 1rem/1.3 Figtree,sans-serif;letter-spacing:0;white-space:nowrap;color:#5e5b57}h2 .gelban{font-size:1.05rem}
 
-/* KinOnPaper: Zeichen zu jeder Form, Farbstreifen je Stil */
+/* FamilyToTree: Zeichen zu jeder Form, Farbstreifen je Stil */
 .formzeichen{display:block;width:44px;height:32px}.kachel .tonstreif{display:flex;width:100%;max-width:84px;height:18px;border:1.5px solid var(--tinte);border-radius:0;background:none}.kachel .tonstreif i{flex:1;width:auto;height:auto;border:0;border-radius:0;display:block}.mehrreihen{margin-top:10px}.mehrreihen summary{font-weight:700;padding:12px 0;cursor:pointer}
 
 .pakete.schmal label{min-height:52px;align-content:center;margin-bottom:6px}.pakete.schmal span{color:#5e5b57}.pakete.schmal label:has(input:checked) span{color:var(--tinte)}.paketknoepfe{display:grid;gap:8px;margin:10px 0}.paketknoepfe:empty{display:none}

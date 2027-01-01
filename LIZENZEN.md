@@ -14,7 +14,7 @@ Bewusst nicht dabei, weil Marken, laufende Schutzfristen oder besondere Gesetze 
 
 **Szenenbilder** (`img/raum`, `img/person`, `img/band`, `img/band-en`): mit dem Bildgenerator von Canva erzeugt und weiterbearbeitet. Die Personen gibt es nicht. Für die Nutzung gelten die Canva-Bedingungen für KI-Inhalte.
 
-**Beispielfotos und Mosaike** (`img/mosaik`): Fotos mit dem Bildgenerator von Canva erzeugt und weiterbearbeitet. Die gezeigten Menschen und Orte gibt es nicht. Die Mosaike daraus hat NameYourFrame berechnet.
+**Beispielfotos und Mosaike** (`img/mosaik`): Fotos mit dem Bildgenerator von Canva erzeugt und weiterbearbeitet. Die gezeigten Menschen und Orte gibt es nicht. Die Mosaike daraus hat NamesToArt berechnet.
 
 **Logo** (`img/biene.svg`, `img/icon.svg`): eigene Zeichnung.
 

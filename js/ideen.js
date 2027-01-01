@@ -1,4 +1,4 @@
-/* NameYourFrame – Beispiele. Band-, Film-, Lied- und Fahrernamen sind ausgedacht, Übereinstimmungen wären Zufall.
+/* NamesToArt – Beispiele. Band-, Film-, Lied- und Fahrernamen sind ausgedacht, Übereinstimmungen wären Zufall.
    Autorinnen und Autoren sind lange verstorben, Orte sind echt. */
 (function (root) {
   'use strict';

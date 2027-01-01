@@ -1,4 +1,4 @@
-/* NameYourFrame – Studio: links arbeiten, in der Mitte die Namen, rechts die Vorschau. Flächen sind weiß, Linien trennen. */
+/* NamesToArt – Studio: links arbeiten, in der Mitte die Namen, rechts die Vorschau. Flächen sind weiß, Linien trennen. */
 .im-studio{--skala:0px}.im-studio .fuss{display:none}.im-studio .kopf{--kopf:calc(56px + var(--oben))}html.im-studio{--kopf:calc(56px + var(--oben));scroll-padding-top:calc(var(--kopf) + var(--skala) + 12px)}
 [tabindex="-1"]:focus-visible{outline:0!important;box-shadow:none!important}.studio h2{font-size:1.55rem;outline:0}.studio h3{font-size:1.02rem;margin:0 0 8px;outline:0}.klein:not(.knopf){font-size:.94rem;color:var(--grau);line-height:1.4}
 
