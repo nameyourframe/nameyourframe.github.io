@@ -66,3 +66,307 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 
 SPDX-License-Identifier: Unicode-3.0
+
+
+Fotos von Wahrzeichen und Landschaften / photos of landmarks and landscapes, zugeschnitten und verkleinert / cropped and resized:
+
+wz-de.jpg: "Brandenburger Tor / The Brandenburg Gate - Berlin at sunset.", kitmasterbloke, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/58415659@N00/51955624645
+wz-fr.jpg: "Mont Saint-Michel", frankieleon, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/23307937@N04/51600778825
+wz-it.jpg: "Tre Cime di Lavaredo", Eric Kilby, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/8749778@N06/52643986917
+wz-es.jpg: "Aqueduct of Segovia #1", Luis Ascenso, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/107521854@N05/52345162245
+wz-gr.jpg: "Blue Domes and Santorini Caldera, Oia, Greece", w_lemay, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/59081381@N03/53552725588
+wz-et.jpg: "Simien Mountain Range", scotted400, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/30557460@N05/51708733759
+wz-in.jpg: "Houseboat on Alleppey backwaters (Kerala, India 2023)", paularps, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/21160385@N02/52704323376
+wz-th.jpg: "Phang Nga Bay Landscape", aken_arin, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/202652400@N06/54555590119
+wz-mx.jpg: "Popocatepetl Volcano with Fields - Atlixco - Puebla - Mexico", Adam Jones, Ph.D. - Global Photo Archive, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/41000732@N04/52203662669
+wz-ma.jpg: "Ait Ben Haddou", wonker, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/94056408@N00/1798900305
+wz-pe.jpg: "Vinicunca (Rainbow Mountain) (14)", Backpackreiziger, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/101061161@N06/48183223957
+wz-jp.jpg: "Himeji Castle", reggiepen, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/42438962@N05/25631809413
+wz-de-bw.jpg: "DE Heidelberg view from castle - 1960 (EU60-K09-19)", David Pirmann, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/9905418@N05/51404731653
+wz-de-by.jpg: "Neuschwanstein Castle", robef, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/45953381@N05/8403775748
+wz-de-bb.jpg: "Lehde/Spreewald", Derbeth, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/76351845@N00/2923340815
+wz-de-hb.jpg: "Bremer Rathaus", a.steltner, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/24982611@N08/4964195286
+wz-de-hh.jpg: "Hamburg Speicherstadt", _steffen, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/26063859@N06/52621854940
+wz-de-he.jpg: "Römerberg, Frankfurt", Konrad Hädener, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/66003322@N03/7992808492
+wz-de-mv.jpg: "Kreidefelsen vor Sassnitz", abbilder, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/21617436@N00/48164155047
+wz-de-ni.jpg: "Lueneburg Heath (15)", Ephemeral Impressions, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/145400091@N04/54116975586
+wz-de-nw.jpg: "20241020_Rhine River Cruise_4719 Cologne, Germany sRGBg", Dan Lundberg, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/9508280@N07/54171079374
+wz-de-rp.jpg: "img782", daves_archive1, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/146272131@N07/49168129951
+wz-de-sl.jpg: "Saarschleife", Tupolev und seine Kamera, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/14069557@N03/52018313783
+wz-de-sn.jpg: "Beautiful shot of the Bastei stone formations in Saxony, Germany", Rick McCharles, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/71035721@N00/53175598081
+wz-de-st.jpg: "Vapor en Harz", elandroid, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/26802171@N05/54411277599
+wz-de-sh.jpg: "Leuchtturm Westerhever", Gunnar Ries zwo, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/44949218@N02/54174157500
+wz-de-th.jpg: "Wartburg, Eisenach", Robert Scarth, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/18222776@N00/241708183
+wz-es-an.jpg: "Ronda", Pepe Serrano Fotografia, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/8883076@N06/52629743962
+wz-es-ar.jpg: "Ordesa Valley and Monte Perdido", dobetoh, Public Domain Mark 1.0, https://creativecommons.org/publicdomain/mark/1.0/, https://www.flickr.com/photos/154708229@N08/44151795961
+wz-es-as.jpg: "Covadonga", < Warloofer >, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/28463359@N08/4931918308
+wz-es-cb.jpg: "FUENTE DÉ", enricrubioros1, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/129640646@N03/51557519312
+wz-es-cm.jpg: "Molinos de Consuegra #7", Luis Ascenso, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/107521854@N05/51507038932
+wz-es-cn.jpg: "Pico del Teide, Tenerife", unukorno, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/82622112@N00/53489022411
+wz-es-ct.jpg: "Montserrat", Jorge Franganillo, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/46191841@N00/51641488029
+wz-es-ex.jpg: "Teatro Romano de Mérida", jafsegal (Thanks for the 4,5 million views), CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/67525885@N00/5324360467
+wz-es-ga.jpg: "Catedral de Santiago de Compostela. Spain", vpogarcia, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/30818455@N03/51879304030
+wz-es-ib.jpg: "Cap de Formentor", sergei.gussev, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/133200397@N03/44593326351
+wz-es-md.jpg: "Madrid: Puerta de Alcalá", Jorge Franganillo, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/46191841@N00/51454838151
+wz-es-mc.jpg: "Murcia", santiagolopezpastor, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/100759833@N05/45781960862
+wz-es-nc.jpg: "Las Bardenas Reales", Michael Bliefert, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/8880696@N06/53024009852
+wz-es-pv.jpg: "GaztelugatxeView", Ruben Holthuijsen, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/60057960@N06/53789947578
+wz-es-ri.jpg: "Color Rioja", Shaury, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/42526872@N00/3473462939
+wz-es-vc.jpg: "Peñón de Ifach", boklm, CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/, https://www.flickr.com/photos/85825630@N00/35028065650
+wz-fr-ara.jpg: "The Aiguille du Midi Cable Car departing from Plan de l'Aiguille (2,317m), France", Wloski, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/56022513@N04/53444848644
+wz-fr-bfc.jpg: "Vézelay la colline éternelle", Lexe-I, Public Domain Mark 1.0, https://creativecommons.org/publicdomain/mark/1.0/, https://www.flickr.com/photos/35243930@N08/33592584163
+wz-fr-bre.jpg: "La pointe du Raz et l'Ile de Sein (Bretagne, France)", dalbera, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/72746018@N00/53074466596
+wz-fr-cvl.jpg: "Le Chateau de Chaumont-sur-Loire", dalbera, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/72746018@N00/52379350129
+wz-fr-cor.jpg: "Bonifacio, Corsica, France", vigour, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/85656602@N00/1438498373
+wz-fr-ges.jpg: "Strasbourg Blue Hour", radkuch.13, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/137294100@N08/51162776606
+wz-fr-hdf.jpg: "Chateau de Chantilly", diocrio, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/35303249@N00/51860307199
+wz-fr-idf.jpg: "Arc de Triomphe, Paris France (2)", larrywkoester, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/126110866@N08/54070585175
+wz-fr-nor.jpg: "Mont Saint-Michel", frankieleon, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/23307937@N04/51600778825
+wz-fr-naq.jpg: "DuneDuPilat1", Ruben Holthuijsen, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/60057960@N06/50285794881
+wz-fr-occ.jpg: "Pont du Gard", Mickaël T., CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/31712587@N04/21726597391
+wz-fr-pdl.jpg: "Saumur (Maine-et-Loire)", sybarite48, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/26082117@N07/51948974252
+wz-fr-pac.jpg: "Plateau de Valensole", Ylliab Photo, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/96282742@N07/14586675683
+wz-en-em.jpg: "Mam Tor, Peak District National Park", john shortland, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/16436271@N02/53698844832
+wz-en-ee.jpg: "Ely Cathedral seen across the River Ouse water meadows", kitmasterbloke, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/58415659@N00/51852769828
+wz-en-ln.jpg: "Tower Bridge, London, UK", John Briody Photography, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/154266841@N04/52155323441
+wz-en-ne.jpg: "Bamburgh Castle", alexbrn, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/45086087@N00/3825744717
+wz-en-nw.jpg: "Windermere, Cumbria, Lake District, England", cattan2011, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/68166820@N08/50772929512
+wz-en-se.jpg: "Seven Sisters", oatsy40, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/68089229@N06/51581582943
+wz-en-sw.jpg: "Durdle Door, Dorset", Andrew and Annemarie, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/13818951@N08/16156017631
+wz-en-wm.jpg: "Ironbridge 181024 144756 2", Richard Szwejkowski, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/68112440@N07/54219394220
+wz-en-yh.jpg: "York Minster", . Ray in Manila, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/21186555@N07/52493485912
+wz-eu-al.jpg: "Berat-Albania", Godo-Godaj, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/13832715@N05/3276686057
+wz-eu-ad.jpg: "Lagos de Tristaine, Andorra", awkhzxcr71, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/195176064@N03/51930515997
+wz-eu-be.jpg: "Bridge over Bruges Canal, Belguim", kevgibbo, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/72882846@N00/3382182076
+wz-eu-ba.jpg: "Stari Most, Mostar, Bosnia and Herzegovina", Sharon Hahn Darlin, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/41980486@N07/52256010115
+wz-eu-bg.jpg: "Rila Monastery, Bulgaria", David Jones, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/45457437@N00/40364217673
+wz-eu-dk.jpg: "Nyhavn - Copenhagen", Haydn Blackey, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/54549113@N00/52358914926
+wz-eu-ee.jpg: "Tallinn Old Town Skyline", wgauthier, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/59442036@N08/52432521369
+wz-eu-fi.jpg: "Helsinki Cathedral, White Night", Dimitry B, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/61533954@N00/9168343124
+wz-eu-ie.jpg: "cliffs of moher", scott1346, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/42549779@N06/51814350766
+wz-eu-is.jpg: "2023 (challenge No. 3 - old unpublished pics) - Day 362 - Skogafoss, Skogar, Iceland 2010", ambabheg, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/31518985@N04/53426288230
+wz-eu-xk.jpg: "Iconic image of the city.", young shanahan, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/14759783@N04/52226651498
+wz-eu-hr.jpg: "A view from above of the city wall of Dubrovnik, Croatia", larrywkoester, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/126110866@N08/52643588789
+wz-eu-lv.jpg: "Riga Old Town from the river", Bex.Walton, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/7831824@N04/54471929903
+wz-eu-li.jpg: "Scholl on a hill.", young shanahan, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/14759783@N04/52312011201
+wz-eu-lt.jpg: "Trakai Island Castle", Brian Brandsberg Berg, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/50129095@N04/53668531954
+wz-eu-lu.jpg: "Vianden castle", kewl, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/58411470@N00/52595230946
+wz-eu-mt.jpg: "Valletta city view from Sliema", Bex.Walton, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/7831824@N04/51535671631
+wz-eu-mc.jpg: "Quartier de la Condamine et Port Hercule", charles.jacques, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/157685198@N08/51430059453
+wz-eu-me.jpg: "Bay of Kotor", D-Stanley, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/79721788@N00/53709084175
+wz-eu-nl.jpg: "Kinderdijk", y entonces, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/86896868@N00/41844284045
+wz-eu-mk.jpg: "Church of Sveti Jovan at Kaneo.", young shanahan, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/14759783@N04/52229315151
+wz-eu-no.jpg: "LES SEPT SŒURS", marsupilami92, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/41538865@N06/52426941655
+wz-eu-at.jpg: "Hallstatt, Austria", umairadeeb, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/85594718@N07/52217576166
+wz-eu-pl.jpg: "Wawel Castle, Krakow (Poland).", dotsonmapstravel, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/186877176@N04/51591779832
+wz-eu-pt.jpg: "PT Lisbon Belem Tower R02 1973 - Found Photo", David Pirmann, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/9905418@N05/52000039363
+wz-eu-md.jpg: "The valley next to Orheiul Vechi Monastery", steve.upton, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/156533715@N03/54437314380
+wz-eu-ro.jpg: "Bran Castle", Jocelyn777 Love Europe, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/42201095@N03/54229805251
+wz-eu-ru.jpg: "Moscow 81", Alexxx1979, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/77650784@N04/53143037499
+wz-eu-sm.jpg: "San Marino", fdecomite, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/21649179@N00/250316070
+wz-eu-se.jpg: "Buildings in Stortorget - Gamla Stan - Stockholm", Haydn Blackey, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/54549113@N00/53130366997
+wz-eu-ch.jpg: "Matterhorn", Mangiafazula07, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/155686653@N02/34557281003
+wz-eu-rs.jpg: "Golubac Fortress - Serbia", Daniel ENGELVIN (ONE Million thanks), Public Domain Mark 1.0, https://creativecommons.org/publicdomain/mark/1.0/, https://www.flickr.com/photos/134469298@N03/30455488105
+wz-eu-sk.jpg: "Bratislava Castle", Kurayba, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/48503330@N08/8074729455
+wz-eu-si.jpg: "Lake Bled", Jorge Franganillo, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/46191841@N00/54152850853
+wz-eu-cz.jpg: "Charles Bridge – Prague", MarkvanJaarsveld, CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/, https://wordpress.org/photos/photo/29361eb0a9/
+wz-eu-ua.jpg: "Roof of Ukraine - July 2024", DanilsPhotosHD, CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/, https://www.flickr.com/photos/203101123@N06/55146690752
+wz-eu-hu.jpg: "Hungarian Parliament Building", Pierre Blaché, CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/, https://www.flickr.com/photos/141783395@N02/53961340879
+wz-eu-va.jpg: "Piazza San Pietro (St. Peter’s Square)", MCAD Library, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/69184488@N06/11892108926
+wz-eu-by.jpg: "Mir Castle", Alexxx1979, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/77650784@N04/16680940794
+wz-eu-cy.jpg: "Cyprus – coast from Akamas mountain", muffinn, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/26445715@N00/49633154558
+wz-af-eg.jpg: "Great Pyramid of Giza", girolame, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/91241612@N00/2427530661
+wz-af-dz.jpg: "Ghardaia", dantoujours, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/27538113@N00/15276537883
+wz-af-ao.jpg: "Marginal Promenade", D-Stanley, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/79721788@N00/19375091134
+wz-af-gq.jpg: "Malabo Harbour", Podknox, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/91198056@N00/3297513032
+wz-af-bj.jpg: "Lion cubs, Pendjari National Park", Raini4, Public Domain Mark 1.0, https://creativecommons.org/publicdomain/mark/1.0/, https://www.flickr.com/photos/53106173@N05/49128104826
+wz-af-bw.jpg: "Scenes from the Okavango Delta, Botswana", londonexpat, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/8141721@N04/52011128316
+wz-af-bf.jpg: "Burkina Faso", christian.costeaux, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/126450290@N02/14579093040
+wz-af-bi.jpg: "Banga, Burundi 3", christing-O-, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/76187282@N00/5669419104
+wz-af-cv.jpg: "Mindelo, São Vicente, Cabo Verde", CarolineG2011, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/58108850@N07/16638270705
+wz-af-cd.jpg: "Virunga Volcanoes", flöschen, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/38678621@N06/5444369295
+wz-af-dj.jpg: "Exploring Lake Assal Djibouti, deepest saline lake in Africa, It lies 155 m below sea level in the Afar Triangle, making it the lowest point on land in Africa.", gailhampshire, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/43272765@N04/54337367191
+wz-af-ci.jpg: "Ebrie lagoon, Tiagba, Cote d'Ivoire", eutrophication&hypoxia, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/48722974@N07/4465481506
+wz-af-er.jpg: "Asmara", D-Stanley, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/79721788@N00/8351468351
+wz-af-sz.jpg: "Swazi huts", TheLizardQueen, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/50194168@N00/115207528
+wz-af-ga.jpg: "FWS Directer Dan Ashe visits Gabon", USFWS Headquarters, Public Domain Mark 1.0, https://creativecommons.org/publicdomain/mark/1.0/, https://www.flickr.com/photos/50838842@N06/18711189036
+wz-af-gm.jpg: "gambia-beach", rezendi, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/12601730@N00/13644860505
+wz-af-gh.jpg: "Castle at Elmina Ghana", D-Stanley, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/79721788@N00/22780207880
+wz-af-gn.jpg: "Great place in West-Africa, the Fouta Djalon of Guinea-Conakry", 300td.org, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/18832004@N07/3518646246
+wz-af-gw.jpg: "Cows on the beach, Bubaque, Guinea-Bissau", GRIDArendal, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/148768555@N05/54410056255
+wz-af-cm.jpg: "Quedas de água de Ekom Nkam", carlosoliveirareis, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/54218923@N00/385662663
+wz-af-ke.jpg: "Acacias dot the landscape", Nagarjun, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/64924693@N00/52030798813
+wz-af-km.jpg: "Comoros: coral reef", Derek Keats, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/93242958@N00/5975110268
+wz-af-ls.jpg: "Malealea Lodge overnight pony trek route", Di.Malealea, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/39330872@N04/7384696930
+wz-af-ly.jpg: "Arch of Septimius Severus, Leptis Magna", NH53, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/33143388@N04/5148980462
+wz-af-mg.jpg: "Avenue of Baobabs, Madagascar", Rod Waddington, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/64607715@N05/22558139260
+wz-af-mw.jpg: "Lake Malawi", frankdouwes, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/26209626@N05/3344961079
+wz-af-ml.jpg: "Mosque at the Bandiagara Escarpment, Mali, W. Africa", emilio labrador, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/35914311@N03/3384273168
+wz-af-mr.jpg: "chinguetti gate", a participant, CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/, https://www.flickr.com/photos/134651548@N06/46287124615
+wz-af-mu.jpg: "Mauritius", lublud, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/127339305@N05/17175739036
+wz-af-mz.jpg: "Bazaruto - I", Cornelius Kibelka, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/77704362@N00/23918326530
+wz-af-na.jpg: "I bless the rains down in Africa", dullhunk, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/14829735@N00/51686812128
+wz-af-ne.jpg: "1997 #277-9A Agadez mosque", Dan Lundberg, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/9508280@N07/676380510
+wz-af-ng.jpg: "zuma rock", Jeff Attaway, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/33398364@N08/3329179458
+wz-af-cg.jpg: "Congo River from space", http://globalquiz.org, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/101106489@N06/23342282825
+wz-af-rw.jpg: "View of Kigali, Rwanda", oledoe, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/79749576@N00/264341670
+wz-af-zm.jpg: "ZW Victoria Falls west end - 1965 (W65-A72-33)", David Pirmann, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/9905418@N05/51433918551
+wz-af-st.jpg: "Bom Bom Beach", D-Stanley, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/79721788@N00/21226672491
+wz-af-sn.jpg: "Dakar Senegal - Looking North", Jeff Attaway, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/33398364@N08/5274051599
+wz-af-sc.jpg: "Seychelles - La Digue - Anse Source d'Argent", Olivier Cochard-Labbé, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/53645196@N00/58476206
+wz-af-sl.jpg: "Sierra Leone - River Nr 2", Edward Akerboom, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/75601614@N04/6794865877
+wz-af-zw.jpg: "ZW Salisbury-Harare area Great Zimbabwe ruins the great enclosure - 1965 (W65-A74-16)", David Pirmann, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/9905418@N05/51465075157
+wz-af-so.jpg: "Laas Geel", wgauthier, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/59442036@N08/51430581281
+wz-af-za.jpg: "Table Mountain Cape Town (28)", Tips For Travellers, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/8327374@N02/3162936065
+wz-af-sd.jpg: "Meroe Pyramids 2", nubianimage, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/132357696@N07/51967042284
+wz-af-ss.jpg: "The White Nile", D-Stanley, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/79721788@N00/8651152492
+wz-af-tz.jpg: "Mount Kilimanjaro, Tanzania", . Ray in Manila, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/21186555@N07/51904885703
+wz-af-tg.jpg: "kpalimé", bagardlaursenmaheva, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/130789082@N08/52271628876
+wz-af-td.jpg: "Ouei Village", D-Stanley, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/79721788@N00/24247417980
+wz-af-tn.jpg: "30056: Quiet morning streets in Sidi Bou Said", Panegyrics of Granovetter, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/37174512@N03/54183375740
+wz-af-ug.jpg: "Murchison Falls, Nile river", Rod Waddington, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/64607715@N05/52990730864
+wz-af-cf.jpg: "African elephant, Dzanga Sangha, Central African Republic", USFWS Headquarters, Public Domain Mark 1.0, https://creativecommons.org/publicdomain/mark/1.0/, https://www.flickr.com/photos/50838842@N06/18322370163
+wz-as-af.jpg: "Lake Band-e-Amir, Afghanistan", Carl Montgomery, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/83713082@N00/3067241283
+wz-as-am.jpg: "Mount Ararat behind Khor Virap monastery", mcfarlandmo, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/11850895@N07/52312016366
+wz-as-az.jpg: "The Maiden Tower.", young shanahan, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/14759783@N04/53151120173
+wz-as-bh.jpg: "Bahrain Fort", CosmoPolitician, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/92705627@N00/2304361407
+wz-as-bd.jpg: "Bangladesh", Orangeadnan, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/22707445@N00/543780615
+wz-as-bt.jpg: "Paro, Taktsang Goemba (Tiger's Nest)", Arian Zwegers, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/67769030@N07/15656560310
+wz-as-bn.jpg: "Exterior of Sultan Omar Ali Saifuddien Mosque - Brunei", bvi4092, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/13445173@N06/25393216544
+wz-as-cn.jpg: "CHI.323", dave massie, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/8764148@N06/53118434393
+wz-as-ge.jpg: "View of Gergeti Trinity Church and Mount Kazbeg from Stepantsminda, Georgia", Following Hadrian, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/41523983@N08/53390648530
+wz-as-id.jpg: "Mount Bromo, Java, Indonesia", sara marlowe, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/8237601@N06/1296883372
+wz-as-iq.jpg: "View of the Citadel - Erbil - Iraq - 02", Adam Jones, Ph.D. - Global Photo Archive, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/41000732@N04/5624535158
+wz-as-ir.jpg: "Mazandaran Province, Iran", Ninara, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/37583176@N00/53847872165
+wz-as-il.jpg: "Mitzpe Ramon Crater with black rocks", Mark A. Nakasone, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/99754803@N07/15453728405
+wz-as-jp.jpg: "Sunset - Mt. Fuji, Japan", gregor_y, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/96552722@N00/14177181
+wz-as-ye.jpg: "Dragon's Blood Trees", Rod Waddington, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/64607715@N05/51885598720
+wz-as-jo.jpg: "The Treasury - Petra, Jordan - Travel photography", Giuseppe Milo (www.pixael.com), CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/87690240@N03/49357000657
+wz-as-kh.jpg: "Angkor Wat", Arian Zwegers, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/67769030@N07/6198305217
+wz-as-kz.jpg: "Charyn Canyon", MrHicks46, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/14868775@N07/9281765203
+wz-as-qa.jpg: "Dhow on the beach ;-)", young shanahan, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/14759783@N04/52665562335
+wz-as-kg.jpg: "Serenity on Song-Kul.", peretzp, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/68877611@N00/3968872838
+wz-as-kw.jpg: "kuwait desert", makoshgl2003, Public Domain Mark 1.0, https://creativecommons.org/publicdomain/mark/1.0/, https://www.flickr.com/photos/29819595@N06/29855610135
+wz-as-la.jpg: "Luang Prabang Temple", Francisco Anzola, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/10345599@N03/1489961129
+wz-as-lb.jpg: "IMG_20170330_184723_HDR", marviikad, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/66543362@N00/33011520274
+wz-as-my.jpg: "A Mount KInabalu Dawn", ChR!s H@rR!0t, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/45470293@N08/52368253333
+wz-as-mv.jpg: "Maldives", Elena N, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/84645539@N00/3675282544
+wz-as-mn.jpg: "Mongolia Landscape", tiarescott, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/80403443@N00/43351805
+wz-as-mm.jpg: "Temples of Bagan", radkuch.13, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/137294100@N08/51984009608
+wz-as-np.jpg: "Mt. Ama Dablam", yifanova1109, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/164584629@N02/53455571726
+wz-as-kp.jpg: "Pohyon Temple, Mount Myohyang", D-Stanley, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/79721788@N00/5063239771
+wz-as-om.jpg: "Wahiba Sands Bidiya, Oman", dconvertini, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/42477684@N08/54551763281
+wz-as-pk.jpg: "The view from Baltit fort", Shaun D Metcalfe, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/40987041@N07/4077152277
+wz-as-ps.jpg: "Marsaba", hanna vaknin, CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/, https://www.flickr.com/photos/151301292@N04/44656774664
+wz-as-ph.jpg: "Banaue rice terraces. Terrazas de arroz de Banaue.", Jon Díez Supat, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/84651101@N00/3658198876
+wz-as-sa.jpg: "Hegra, Al-Ula, Saudi Arabia", Ali Lajami, CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/, https://www.flickr.com/photos/199903594@N07/53530613033
+wz-as-sg.jpg: "Singapore skyline", Nicolas Lannuzel, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/79022843@N00/4456318373
+wz-as-lk.jpg: "Sigiriya Rock, Sri Lanka", travelourplanet.com, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/63503049@N03/54061138049
+wz-as-kr.jpg: "Seongsan Ilchulbong", nurpax, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/50813633@N00/3783966331
+wz-as-sy.jpg: "Temple of Baal Shamin, Palmyra, Syria", oriana.italy, Public Domain Mark 1.0, https://creativecommons.org/publicdomain/mark/1.0/, https://www.flickr.com/photos/7662015@N05/20204977914
+wz-as-tj.jpg: "From Langar to Murghab, Tajikistan", Ninara, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/37583176@N00/44176726742
+wz-as-tw.jpg: "583142071", f09252926820, Public Domain Mark 1.0, https://creativecommons.org/publicdomain/mark/1.0/, https://www.flickr.com/photos/203961875@N06/54969649052
+wz-as-tl.jpg: "Atauro Island (I think)", yuhui-timor, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/79154824@N00/11618581
+wz-as-tr.jpg: "Cappadocia", cattan2011, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/68166820@N08/51297377797
+wz-as-tm.jpg: "Darvaza gas crater, Turkemistan (16)", Prof. Mortel, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/43714545@N06/53177839411
+wz-as-uz.jpg: "Tilla Kari Madrasa, 1646-60 ;Registan Samarkand, Uzbekistan (1)", Prof. Mortel, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/43714545@N06/53191447485
+wz-as-ae.jpg: "The Empty Quarter around Qasr al-Sarab Resort near Liwa, UAE (21)", Prof. Mortel, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/43714545@N06/51974052517
+wz-as-vn.jpg: "Ha Long Bay with boats Vietnam", bloggeratlarge, CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/, https://www.flickr.com/photos/184934270@N04/52262894752
+wz-na-ag.jpg: "English Harbour and Nelson's Dockyard - Antigua", bvi4092, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/13445173@N06/52475898541
+wz-na-bs.jpg: "Tropic of Cancer Beach - Great Exuma, Bahamas", guidab33, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/127342312@N08/15462458442
+wz-na-bb.jpg: "Block of Coral Limestone", D-Stanley, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/79721788@N00/53122122245
+wz-na-bz.jpg: "Das Lighthouse Reef mit dem Great Blue Hole in der Bildmitte - einem tiefen Bereich im ansonsten flachen Wasser vor der Küste von Belize", DLR_next, Public Domain Mark 1.0, https://creativecommons.org/publicdomain/mark/1.0/, https://www.flickr.com/photos/143220073@N04/51794608110
+wz-na-cr.jpg: "Arenal Volcano ...", Bernard DUPONT, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/65695019@N07/52367526945
+wz-na-dm.jpg: "Looking up at Trafalgar Falls Dominica", amanderson2, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/49399018@N00/52547488153
+wz-na-do.jpg: "Leaning Palm on Perfect Empty Beach in Dominican Republic", travelmag.com, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/113306963@N05/52757791035
+wz-na-sv.jpg: "El Salvador familias productoras", Podemos ser la generación Hambre Cero, CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/, https://www.flickr.com/photos/136748408@N02/34931274353
+wz-na-gd.jpg: "St Georges Harbour", ahisgett, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/37804979@N00/51918827252
+wz-na-gt.jpg: "Lake Atitlan", juanfran12gt, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/190923371@N05/51299497386
+wz-na-ht.jpg: "HT Cap-Haitien area Citadelle Laferriere from air - 1958 (NA58-K03-08)", David Pirmann, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/9905418@N05/51841016418
+wz-na-hn.jpg: "The coast of Roatan Guatemala", aagay, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/104082864@N04/52969859740
+wz-na-jm.jpg: "Jamaica - Dunn's River Falls", Stabbur's Master, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/124651729@N04/53464219420
+wz-na-ca.jpg: "Moraine Lake", Martin Bravenboer, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/32636272@N00/52334180752
+wz-na-cu.jpg: "Valle de Viñales VI", Pedro Nuno Caetano, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/12962905@N05/32865209316
+wz-na-ni.jpg: "View of Ometepe Island-Maderas Volcano - From Lake Nicaragua - Nicaragua", Adam Jones, Ph.D. - Global Photo Archive, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/41000732@N04/30940293183
+wz-na-pa.jpg: "Double Gate", D-Stanley, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/79721788@N00/52811159430
+wz-na-kn.jpg: "Timothy Hills ~ St. Kitts", Prayitno / Thank you for (12 millions +) view, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/34128007@N04/24978197578
+wz-na-lc.jpg: "The Pitons", D-Stanley, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/79721788@N00/53173808376
+wz-na-vc.jpg: "Superb beach, Tobago Cays", Ian A Gratton, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/60911558@N04/52596933693
+wz-na-tt.jpg: "Maracas, Trinidad", neiljs, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/59367690@N00/4500445157
+wz-na-us.jpg: "statue of liberty, downtown manhattan", stevendamron, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/97719890@N00/19056336508
+wz-sa-ar.jpg: "Perito Moreno Glacier", CazzJj, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/64249609@N08/54418876159
+wz-sa-bo.jpg: "Salar de Uyuni-9", deltafrut, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/55953988@N00/53642635050
+wz-sa-br.jpg: "Pão de Açúcar - Sugarloaf, Rio de Janeiro", Ben Tavener, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/77855978@N03/7281918028
+wz-sa-cl.jpg: "Torres del Paine", Giovanni Fasulo, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/64190528@N06/52730551636
+wz-sa-ec.jpg: "Cotopaxi volcano", flurdy, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/31241890@N00/3990150418
+wz-sa-gy.jpg: "Kaieteur Falls", madmack66, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/67038581@N00/957426441
+wz-sa-co.jpg: "Cocora Valley, Colombia", *rboed*, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/92082510@N04/53018300394
+wz-sa-py.jpg: "Ruinas de trinidad", Niels Mickers, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/51291250@N05/16590125756
+wz-sa-pe.jpg: "peru-cusco-rainbow mountains", Travelbusy.com, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/86829008@N03/34784431034
+wz-sa-sr.jpg: "Mt. Volzburg Suriname", Daveness_98, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/31216636@N00/3883690706
+wz-sa-uy.jpg: "Calle de los suspiros @ Colonia del sacramento | Uruguay", Andrés Moreira, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/83678015@N00/6378348811
+wz-sa-ve.jpg: "Salto Angel", Iñaki Lopez Goicoechea, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/94632270@N05/8635253452
+wz-oz-au.jpg: "Twelve Apostles - Great Ocean Road -Victoria, Australia", betsyweber, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/34666709@N00/6127067452
+wz-oz-fj.jpg: "Fiji Island daytrip on the Seaspray", Christian Haugen, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/34073237@N04/3526766899
+wz-oz-ki.jpg: "Butaritari, Kiribati", KevGuy4101, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/58644897@N08/6184297898
+wz-oz-mh.jpg: "Marshall Islands", keithpolya, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/102182523@N07/9811274503
+wz-oz-fm.jpg: "Pohnpei", Lel4nd, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/22779530@N02/4549939029
+wz-oz-nz.jpg: "Mitre Peak Milford Sound NZ", Bernard Spragg, Public Domain Mark 1.0, https://creativecommons.org/publicdomain/mark/1.0/, https://www.flickr.com/photos/88123769@N02/54324408104
+wz-oz-pw.jpg: "Rock Islands, Palau", mattk1979, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/24879135@N04/10059964185
+wz-oz-pg.jpg: "Rabaul", mtarlock, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/21503112@N07/4764873383
+wz-oz-sb.jpg: "Marovo Lagoon", Xplore Dive, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/53219302@N02/4949490557
+wz-oz-ws.jpg: "Return to Paradise Beach II", andryn2006, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/84985982@N00/7002527274
+wz-oz-to.jpg: "IMG_6184", clr_flickr, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/15150680@N08/3829273036
+wz-oz-tv.jpg: "Tuvalu - Funafuti - Beach #4", mrlins, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/68467272@N00/304273855
+wz-oz-vu.jpg: "Erakor Beach, Efate, Vanuatu, 2 June 2006", In Memoriam: PhillipC, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/42033648@N00/163476279
+wz-us-al.jpg: "Gulf Shores Alabama Beach", John W. Tuggle, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/22565768@N04/4761715282
+wz-us-ak.jpg: "Denali and Wonder Lake", stevehfung, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/189205350@N03/51585318189
+wz-us-az.jpg: "Grand Canyon 31 - Moran Point", hannes-flo, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/154788154@N04/52474974469
+wz-us-ar.jpg: "View of Ouachita Mountains from Hot Springs Mountain Tower, Hot Springs National Park, Arkansas (Looking North)", Ken Lund, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/75683070@N00/71855003
+wz-us-co.jpg: "Maroon Bells", danielle.brigida, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/13604536@N02/51510640415
+wz-us-ct.jpg: "Mystic Seaport - July 1984", Stabbur's Master, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/124651729@N04/52650621760
+wz-us-de.jpg: "Heron - Cape Henlopen State Park - Lewes Delaware", Richard Ricciardi, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/88634041@N02/51318087735
+wz-us-fl.jpg: "Sunset in Everglades National Park", eleephotography, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/47096398@N08/6597580531
+wz-us-ga.jpg: "Forsyth Park, Savannah, GA", erniedog1982, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/105563777@N06/52283327449
+wz-us-hi.jpg: "Na Pali coast", HockeyholicAZ, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/53484592@N05/51961603847
+wz-us-id.jpg: "Alpine Lake, Sawtooth Mountains", albategnius, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/42914481@N00/51402705871
+wz-us-il.jpg: "Chicago", concrete&fells, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/191796394@N08/51658246272
+wz-us-in.jpg: "Mount Baldy Beach, Indiana Dunes National Park", *rboed*, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/92082510@N04/53776256986
+wz-us-ia.jpg: "Corn Fields, Iowa Farm 7-13", inkknife_2000 (11.5 million views), CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/23155134@N06/15277889101
+wz-us-ca.jpg: "Yosemite National Park", concrete&fells, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/191796394@N08/51896716121
+wz-us-ks.jpg: "Natural arch developed in chalk & impure chalk (Smoky Hill Chalk Member, Niobrara Formation, Upper Cretaceous; Monument Rocks, Kansas, USA) 10", James St. John, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/47445767@N05/52460533045
+wz-us-ky.jpg: "Clemons Fork, Breathitt Co, KY", USFWS/Southeast, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/41464593@N02/20851963168
+wz-us-la.jpg: "St. Louis Cathedral, New Orleans - Cathedral_and_Jackson_Square", larrywkoester, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/126110866@N08/54412448603
+wz-us-me.jpg: "Portland Head Light House", zoso8203, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/192355779@N02/51080012101
+wz-us-md.jpg: "Assateague Island National Seashore", Stabbur's Master, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/124651729@N04/52482500760
+wz-us-ma.jpg: "Sunset on the Charles River", chris.rycroft, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/193316968@N06/51784058524
+wz-us-mi.jpg: "Chapel Beach, Pictured Rocks National Lakeshore 8/30/23", Sharon Mollerus, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/38315261@N00/53154896608
+wz-us-mn.jpg: "7-13-21 Split Rock Lighthouse by Chris Daniel", ruthdaniel3444, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/14935610@N00/51364459902
+wz-us-ms.jpg: "Columns of home built in 1860 burned in 1890 Windsor Ruins Natchez Trace Parkway Mississippi", amanderson2, Public Domain Mark 1.0, https://creativecommons.org/publicdomain/mark/1.0/, https://www.flickr.com/photos/49399018@N00/36398373844
+wz-us-mo.jpg: "Fort Leonard Wood - Missouri Ozarks", Richard Ricciardi, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/88634041@N02/50055426933
+wz-us-mt.jpg: "Wild Goose Island (Glacier National Park)", aparlette, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/9297241@N02/51479595115
+wz-us-ne.jpg: "Chimney Rock in Morrill County, Nebraska", larrywkoester, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/126110866@N08/53609323753
+wz-us-nv.jpg: "Valley of Fire Nevada.", Bernard Spragg, Public Domain Mark 1.0, https://creativecommons.org/publicdomain/mark/1.0/, https://www.flickr.com/photos/88123769@N02/51416917289
+wz-us-nh.jpg: "New Hampshire-00967 - The Basin", archer10 (Dennis), CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/22490717@N02/52593536900
+wz-us-nj.jpg: "Cape May Lighthouse", Jim, the Photographer, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/72744295@N00/7726941830
+wz-us-nm.jpg: "White Sands National Park", Stabbur's Master, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/124651729@N04/53707566341
+wz-us-nc.jpg: "Blue Ridge Parkway", pedrik, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/24388834@N04/52043745850
+wz-us-nd.jpg: "Theodore Roosevelt National Park 7/20/24", Sharon Mollerus, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/38315261@N00/54289000537
+wz-us-oh.jpg: "Old Man's Cave Upper Falls - Hocking Hills State Park", aparlette, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/9297241@N02/52404423535
+wz-us-ok.jpg: "Wichita Mountains Wildlife Refuge, May 14, 2022", gurdonark, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/46183897@N00/52074142936
+wz-us-or.jpg: "Crater Lake National Park", apasciuto, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/9462200@N08/51378852755
+wz-us-pa.jpg: "Independence Hall", bellemarematt, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/42595976@N06/51798160015
+wz-us-ri.jpg: "Castle Hill Newport Rhode Island", AndyS_Photography, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/8889340@N07/54151163137
+wz-us-sc.jpg: "20220226 17 Angel Oak Tree, Johns Island, SC", davidwilson1949, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/32693718@N07/52367444251
+wz-us-sd.jpg: "Badlands Wall - Badlands National Park", aparlette, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/9297241@N02/52643718369
+wz-us-tn.jpg: "Great Smoky Mountains Tennessee", paulmaraj, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/59301577@N03/23845381162
+wz-us-tx.jpg: "Big Bend National Park", lasjuly, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/64885769@N08/17115639961
+wz-us-ut.jpg: "Delicate Arch Dawn", toddwendy, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/58869428@N05/35330781286
+wz-us-vt.jpg: "Near Hogback Mountain", burch19958, CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/, https://www.flickr.com/photos/192021451@N07/52012631338
+wz-us-va.jpg: "Shenandoah's Skyline Drive", danielle.brigida, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/13604536@N02/51784397023
+wz-us-wa.jpg: "Mount Rainier, Washington", Thank You (23 Millions+) views, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/34128007@N04/52375626014
+wz-us-wv.jpg: "The New River Gorge Bridge", sf-dvs, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/46207792@N00/52425834428
+wz-us-wi.jpg: "Apostle Islands National Lakeshore - Ice Caves", The Cut, CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, https://www.flickr.com/photos/63875512@N04/16033494329
+wz-us-wy.jpg: "Grand Teton", szeke, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/, https://www.flickr.com/photos/43355249@N00/50396191426
+
+These photos were found using Openverse. This product is not endorsed or certified by Openverse.
